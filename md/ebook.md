@@ -1,6 +1,6 @@
 # Crypto Ebooks: Two 160-Page PDF Guides | CryptoBolt
 
-> Two 160-page PDF ebooks, $9 each: Crypto Clarity (crypto basics to risk management) and Candlestick Patterns (77 patterns). Free samples. Education only.
+> Two 160-page PDF ebooks, $5 each: Crypto Clarity (crypto basics to risk management) and Candlestick Patterns (77 patterns). Free samples. Education only.
 
 Source: https://cryptobolt.io/ebook
 
@@ -53,7 +53,7 @@ phone-friendly
 - Risk management, leverage and liquidation maths, scam patterns and a security checklist.
 - Key takeaways, "Try it" exercises and self-test questions in every chapter, plus a glossary of 100+ terms and a 90-day plan.
 
-$9 one-time · PDF
+$5 one-time · PDF
 
 [Order via contact form](https://cryptobolt.io/contact?topic=ebook&book=clarity)
 
@@ -85,7 +85,7 @@ phone-friendly
 - Six rule-based playbooks, position-sizing examples, backtesting pitfalls and trader-psychology habits.
 - A visual index of all 77 patterns, look-alike comparisons, a 20-question quiz, glossary, trade journal and pre-trade checklist.
 
-$9 one-time · PDF
+$5 one-time · PDF
 
 [Order via contact form](https://cryptobolt.io/contact?topic=ebook&book=candlestick)
 
@@ -269,6 +269,8 @@ You also get a crypto-specific note on every pattern: 24/7 trading means true pr
 
 Want to see the style first? [Download the free 18-page sample (PDF)](https://cryptobolt.io/assets/ebook/Candlestick-Patterns-Sample.pdf): the contents, Chapters 1 and 2 and five complete pattern pages (hammer, bullish engulfing, morning star, evening star and three black crows). Prefer to practise first? Try the free [lesson on reading candlestick charts](https://cryptobolt.io/course-how-to-read-candlestick-charts) and the [paper trading simulator](https://cryptobolt.io/crypto-paper-trading).
 
+Want a step-by-step process instead of a reference book? See [Trading Course Pro](https://cryptobolt.io/trading-course-pro): a $6 online course with a written plan, journal method and 30-day testing program.
+
 How to order
 
 ## Three simple steps
@@ -311,7 +313,7 @@ No. Patterns describe what buyers and sellers just did; they do not predict the 
 
 Can I buy both?
 
-Yes. Send one request naming both books. Each costs $9.
+Yes. Send one request naming both books. Each costs $5.
 
 What format is it?
 
@@ -319,7 +321,7 @@ A single PDF, designed at a book-like page size that reads well on phones and ta
 
 How do I pay?
 
-Each ebook costs $9. Send an order request and we will reply with the payment methods available for your country. Please never send payment to anyone who contacts you first; only use details sent in reply to your own request to info@cryptobolt.io.
+Each ebook costs $5. Send an order request and we will reply with the payment methods available for your country. Please never send payment to anyone who contacts you first; only use details sent in reply to your own request to info@cryptobolt.io.
 
 Crypto Clarity and Candlestick Patterns are for education only. It is not financial, investment, legal or tax advice, and crypto assets can lose all of their value. See our [terms](https://cryptobolt.io/terms) and [privacy policy](https://cryptobolt.io/privacy).
 

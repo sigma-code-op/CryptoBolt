@@ -149,5 +149,7 @@ No. It is educational content. Trading carries a high risk of loss, so only risk
 
 Educational content only, not financial advice. Trading carries a high risk of loss. Read how we write and review our guides in the [editorial policy](https://cryptobolt.io/editorial-policy).
 
+Finished the free course? [Trading Course Pro](https://cryptobolt.io/trading-course-pro) ($6, online) adds the next step: expectancy maths, a written plan, a journal method, testing and a 30-day program. [Try 2 lessons free](https://cryptobolt.io/course-pro).
+
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

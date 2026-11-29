@@ -1,0 +1,39 @@
+/* Trading Course Pro player (account-gated). Builds on css/course.css */
+.cp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--mk-text-dim)}
+.cp-status{margin:0;line-height:1.7}
+.cp-status a{color:var(--mk-cyan)}
+.cp-chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--mk-line);color:var(--mk-text-dim);margin-right:6px}
+.cp-chip-ok{border-color:var(--mk-green);color:var(--mk-green)}
+.cp-chip-warn{border-color:#ffb020;color:#ffb020}
+.cp-link{background:none;border:0;color:var(--mk-cyan);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.cp-box{border:1px solid var(--mk-line);border-radius:14px;padding:22px;background:var(--mk-surface);margin:0 0 18px}
+.cp-box h2{margin:0 0 8px;font-size:20px}
+.cp-box p{line-height:1.65}
+.cp-cert{border-color:var(--mk-green);background:rgba(20,211,138,.08)}
+.cp-lockbox{margin-top:22px}
+.cp-small{font-size:13.5px;color:var(--mk-text-dim);line-height:1.6}
+.cp-small a,.cp-box a:not(.mk-btn){color:var(--mk-cyan)}
+.cp-form{display:grid;gap:8px;max-width:360px;margin:14px 0}
+.cp-form label{font-size:13px;font-weight:600}
+.cp-form input{padding:10px 12px;border:1px solid var(--mk-line);border-radius:10px;background:var(--mk-bg);color:var(--mk-text);font:inherit}
+.cp-form input:focus-visible{outline:2px solid var(--mk-cyan);outline-offset:1px}
+.cp-form .mk-btn{margin-top:6px;justify-self:start}
+.cp-msg{min-height:1.4em;font-size:13.5px;color:#ffb020;margin:2px 0 0}
+.cp-badge{display:inline-block;vertical-align:middle;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:6px;border:1px solid var(--mk-line);color:var(--mk-text-dim);margin-left:6px}
+.cp-badge-free{border-color:var(--mk-green);color:var(--mk-green)}
+.cc-side-list a.is-current{background:rgba(79,216,232,.1)}
+.cp-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.cp-res>div{border:1px solid var(--mk-line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.cp-res span{font-size:12px;color:var(--mk-text-dim)}
+.cp-res b{font-size:18px}
+.cp-pos{color:var(--mk-green)}
+.cp-neg{color:var(--mk-red)}
+.cp-warnline{grid-column:1/-1;border:1px solid #ffb020!important;color:#ffb020;font-size:13px}
+.cp-note{display:block;margin:16px 0}
+.cp-note label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;line-height:1.5}
+.cp-note textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--mk-line);border-radius:10px;background:var(--mk-bg);color:var(--mk-text);font:inherit;line-height:1.5;resize:vertical}
+.cp-note textarea:focus-visible{outline:2px solid var(--mk-cyan);outline-offset:1px}
+.cp-note textarea:disabled{opacity:.6;cursor:not-allowed}
+.cp-saved{display:block;font-size:12px;color:var(--mk-text-dim);min-height:1.3em;margin-top:4px}
+.cp-title{font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+.cp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

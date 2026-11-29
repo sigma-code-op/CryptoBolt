@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Generate the two Trading Course Pro pages from the ebook.html shell (head, nav, footer, styles):
+
+  trading-course-pro.html  public sales page (indexable)
+  course-pro.html          the account-gated player (noindex; lessons are loaded from Supabase)
+
+  python3 scripts/build-course-pro-page.py
+
+Re-run after changing ebook.html's nav/footer so the pages stay in sync. Idempotent.
+"""
+import json
+import pathlib
+import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from course_pro_content import LESSONS  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = open(ROOT / 'ebook.html', encoding='utf-8', newline='').read()
+NL = '\r\n' if '\r\n' in SRC else '\n'
+SRC = SRC.replace('\r\n', '\n')
+head0, rest = SRC.split('<main id="main" tabindex="-1">', 1)
+_, tail0 = rest.split('</main>', 1)
+
+N_LESSONS = len(LESSONS)
+N_QUIZ = sum(len(L['quiz']) for L in LESSONS)
+N_PREVIEW = sum(1 for L in LESSONS if L['preview'])
+SALES = 'https://cryptobolt.io/trading-course-pro'
+PLAYER = 'https://cryptobolt.io/course-pro'
+OGT = 'Trading Course Pro: build a plan you can test'
+OGD = f'{N_LESSONS} lessons, quizzes, calculators and a 30-day program inside your account. $6 one-time. Free preview lessons. Education only.'
+DESC = f'An {N_LESSONS}-lesson online trading course in your CryptoBolt account: expectancy, position sizing, a written plan, playbooks, journaling and testing. $6 one-time.'
+ALT = 'Trading Course Pro cover with the text Build a plan you can test'
+
+faq = [
+    ('How does the course work?', f'It is an online course inside your free CryptoBolt account: {N_LESSONS} lessons with worked examples, two calculators, {N_QUIZ} quiz questions, saved plan notes and progress tracking. You can read it on your phone or computer, any time.'),
+    ('How do I get access after paying?', 'Create a free CryptoBolt account, send an order request with your account email, and pay using the details we reply with. As soon as the payment is confirmed we switch access on for your account, and every lesson unlocks the next time you open the course page. No download, no code to type.'),
+    ('Can I try it first?', f'Yes. {N_PREVIEW} lessons are free previews: the maths of an edge and risk and position sizing. Sign in or not, you can open them and judge the quality before you pay.'),
+    ('Is this a signal service or does it tell me what to buy?', 'No. It gives no signals, no price predictions and no profit promises. It teaches the process: measuring an edge, sizing risk, writing a plan, testing it and keeping honest records.'),
+    ('I already did the free course. Is this different?', 'Yes. The free course explains what trading is: charts, order types, fees, leverage and risk. Trading Course Pro turns that into a process, with expectancy maths, a plan saved to your account, three playbooks you can test, a journal method and a day-by-day 30-day program.'),
+    ('Do I need a paid tool or an exchange account?', 'No. The course uses the free CryptoBolt calculators, paper trading and backtester. You never need to deposit money anywhere to complete it.'),
+    ('Will I make money after finishing it?', 'No course can promise that, and most people who trade lose money. The course is designed to help you find out, with evidence and on paper first, whether an idea is worth risking real money on.'),
+    ('How do I pay, and is it safe?', 'We reply personally to your order request with the payment methods available for your country. Only use details sent in reply to your own request to info@cryptobolt.io, and never send money to anyone who contacts you first.'),
+    ('What if something goes wrong?', 'If you paid and a lesson does not unlock, email info@cryptobolt.io with your account email and we will fix it.'),
+]
+
+
+def rewrite_head(head, *, url, title, desc, ogt, ogd, noindex, ld_blocks, extra_css=''):
+    head = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', head, flags=re.S)
+    head = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + desc + m.group(2), head, count=1)
+    kw = ('trading course, trading course for beginners, crypto trading course, trading plan, position sizing course, '
+          'trading journal, risk management course, expectancy trading, how to build a trading plan, online trading course')
+    head = re.sub(r'(<meta name="keywords" content=")[^"]*(")', lambda m: m.group(1) + kw + m.group(2), head, count=1)
+    head = head.replace('https://cryptobolt.io/md/ebook.md', url.replace('cryptobolt.io/', 'cryptobolt.io/md/') + '.md')
+    head = head.replace('https://cryptobolt.io/ebook', url)
+    head = head.replace('https://cryptobolt.io/assets/og/ebook.png', 'https://cryptobolt.io/assets/og/trading-course-pro.png')
+    for pat in ('og:title', 'twitter:title'):
+        head = re.sub(rf'(<meta (?:property|name)="{pat}" content=")[^"]*(")', lambda m: m.group(1) + ogt + m.group(2), head)
+    for pat in ('og:description', 'twitter:description'):
+        head = re.sub(rf'(<meta (?:property|name)="{pat}" content=")[^"]*(")', lambda m: m.group(1) + ogd + m.group(2), head)
+    for pat in ('og:image:alt', 'twitter:image:alt'):
+        head = re.sub(rf'(<meta (?:property|name)="{pat}" content=")[^"]*(")', lambda m: m.group(1) + ALT + m.group(2), head)
+    if noindex:
+        head = re.sub(r'(<meta name="robots" content=")[^"]*(")', lambda m: m.group(1) + 'noindex, follow' + m.group(2), head, count=1)
+        head = re.sub(r'\s*<link rel="alternate" type="text/markdown"[^>]*>', '', head)
+    head = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', lambda m: m.group(0) if '"@type": "Organization"' in m.group(0) else '', head, flags=re.S)
+    ld_html = ''.join(f'\n    <script type="application/ld+json">\n    {json.dumps(b, ensure_ascii=False)}\n    </script>' for b in ld_blocks)
+    head = head.replace('<link rel="preload" href="/assets/fonts/inter-latin-wght.woff2"', ld_html + '\n\n    <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2"', 1)
+    if extra_css:
+        head = head.replace('        .eb-sticky { display: none; }', extra_css + '        .eb-sticky { display: none; }', 1)
+    return head
+
+
+# ====================================================================== sales page
+sales_ld = [
+    {"@context": "https://schema.org", "@type": "WebPage", "url": SALES, "name": OGT, "isPartOf": {"@type": "WebSite", "name": "CryptoBolt", "url": "https://cryptobolt.io/"}},
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "CryptoBolt", "item": "https://cryptobolt.io/"},
+        {"@type": "ListItem", "position": 2, "name": "Free course", "item": "https://cryptobolt.io/trading-course"},
+        {"@type": "ListItem", "position": 3, "name": "Trading Course Pro", "item": SALES}]},
+    {"@context": "https://schema.org", "@type": "Product", "name": "Trading Course Pro", "url": SALES,
+     "image": "https://cryptobolt.io/assets/ebook/trading-course-pro-cover.png", "sku": "trading-course-pro-online",
+     "description": f"An {N_LESSONS}-lesson online trading course for beginners inside a CryptoBolt account: expectancy, position sizing, a written trading plan, three testable playbooks, the pre-session routine, journaling, psychology rules, testing before trading and a 30-day program. Education only.",
+     "brand": {"@id": "https://cryptobolt.io/#organization"},
+     "offers": {"@type": "Offer", "url": SALES, "price": "6.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock",
+                "itemCondition": "https://schema.org/NewCondition", "seller": {"@id": "https://cryptobolt.io/#organization"}}},
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+]
+
+groups = []
+for L in LESSONS:
+    g = next((x for x in groups if x[0] == L['group']), None)
+    if not g:
+        g = (L['group'], [])
+        groups.append(g)
+    g[1].append(L)
+part_cards = ''
+n = 0
+for name, items in groups:
+    lis = ''
+    for L in items:
+        n += 1
+        tag = ' <small style="color:var(--mk-green)">(free preview)</small>' if L['preview'] else ''
+        lis += f'<li>{L["title"]}{tag}</li>'
+    part_cards += f'<article class="eb-part"><span class="eb-pt">{len(items)} lessons</span><h3>{name}</h3><ol start="{n - len(items) + 1}">{lis}</ol></article>'
+
+compare = [
+    ('Format', 'Online lessons, free', 'Online lessons in your account, with saved progress'),
+    ('Teaches', 'What trading is: charts, order types, fees, leverage, risk', 'How to run it: expectancy, sizing, plan, playbooks, journal, testing'),
+    ('Practice', 'Quiz after each lesson, completion certificate', f'{N_QUIZ} quiz questions, 2 calculators, a plan saved to your account, certificate'),
+    ('Plan', 'A first-30-days orientation', 'A day-by-day 30-day testing program with pass/fail criteria'),
+    ('Price', 'Free', '$6 one-time'),
+]
+cmp_rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in compare)
+faq_html = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
+A = 'style="color:var(--mk-cyan)"'
+
+sales_body = f'''<main id="main" tabindex="-1">
+
+<header class="mk-fhero">
+    <span class="mk-eyebrow">Trading Course Pro</span>
+    <h1>Build a trading plan you can actually test.</h1>
+    <p>An online course inside your CryptoBolt account for beginners who are done guessing: measure an edge, size every trade, write rules you can follow on a bad day, and prove the idea on paper before real money. $6, one time.</p>
+    <div class="eb-actions" style="justify-content:center;margin-top:18px;">
+        <a href="course-pro" class="mk-btn mk-btn-ghost">Try 2 lessons free</a>
+        <a href="contact?topic=course" class="mk-btn mk-btn-primary">Order for $6</a>
+    </div>
+</header>
+
+<section class="mk-section" id="course-pro" style="padding-top:0;">
+    <div class="eb-hero-grid">
+        <div class="eb-cover">
+            <img src="assets/ebook/trading-course-pro-cover.png" srcset="assets/ebook/trading-course-pro-cover-400.png 400w, assets/ebook/trading-course-pro-cover.png 800w" sizes="(max-width: 860px) 300px, 340px" width="800" height="1200" alt="Trading Course Pro cover">
+            <span class="eb-badge">ONLINE COURSE</span>
+        </div>
+        <article class="eb-card" aria-labelledby="cp-h">
+            <span class="mk-eyebrow">CryptoBolt &middot; Edition 1</span>
+            <h2 id="cp-h" class="eb-title">Trading Course Pro</h2>
+            <p class="eb-sub">The step after the free course: turn what you know about trading into a process you can measure, test and follow.</p>
+            <div class="eb-stats">
+                <div class="eb-stat"><b>{N_LESSONS}</b><span>lessons</span></div>
+                <div class="eb-stat"><b>{N_QUIZ}</b><span>quiz questions</span></div>
+                <div class="eb-stat"><b>2</b><span>calculators</span></div>
+                <div class="eb-stat"><b>30</b><span>day program</span></div>
+            </div>
+            <ul class="eb-list">
+                <li>Expectancy in R, break-even win rates and the cost of fees, with live calculators.</li>
+                <li>Position sizing from your stop, and how many losses in a row your risk setting can survive.</li>
+                <li>A written trading plan saved to your account, plus a pre-session routine, journal method and weekly review.</li>
+                <li>Three playbooks (trend pullback, range reaction, breakout retest) with entry, stop, targets and where each one fails.</li>
+                <li>How to backtest without fooling yourself, and clear pass/fail criteria before any real money.</li>
+            </ul>
+            <p style="font-size:30px;font-weight:800;margin:0 0 14px;">$6 <small style="font-size:12px;font-weight:500;color:var(--mk-text-dim);">one-time &middot; lifetime access to this edition</small></p>
+            <div class="eb-actions">
+                <a href="contact?topic=course" class="mk-btn mk-btn-primary">Order Trading Course Pro</a>
+                <a href="course-pro" class="mk-btn mk-btn-ghost">Try 2 lessons free</a>
+            </div>
+            <p class="eb-note">Already bought it? <a href="course-pro" {A}>Open your course</a>. Education only: no signals, no predictions, no profit promises. Most people who trade lose money.</p>
+        </article>
+    </div>
+</section>
+
+<section class="mk-section" style="padding-top:0;">
+    <div class="mk-section-head"><span class="mk-eyebrow">Free course vs Pro</span><h2>What Pro adds</h2></div>
+    <div class="eb-faq" style="max-width:860px;">
+        <div style="overflow-x:auto;">
+            <table class="cp-cmp">
+                <thead><tr><th></th><th>Free course</th><th>Trading Course Pro</th></tr></thead>
+                <tbody>{cmp_rows}</tbody>
+            </table>
+        </div>
+        <p class="eb-disc" style="margin-top:4px;">Start with the <a href="trading-course" {A}>free 12-lesson course</a>. Take Pro when you want a structured way to test and follow a plan.</p>
+    </div>
+</section>
+
+<section class="mk-section" style="padding-top:0;">
+    <div class="mk-section-head"><span class="mk-eyebrow">Inside</span><h2>{N_LESSONS} lessons, one process</h2></div>
+    <div class="eb-parts">{part_cards}</div>
+</section>
+
+<section class="mk-section" style="padding-top:0;">
+    <div class="mk-section-head"><span class="mk-eyebrow">A taste</span><h2>The kind of maths you get</h2></div>
+    <div class="eb-faq" style="max-width:760px;">
+        <details open><summary>Why a 65% win rate can still lose money</summary><p>Trader B wins 65% of trades but only makes +0.5R on a win and loses -1R on a loss. Expectancy = 0.65 x 0.5 - 0.35 x 1 = -0.025R per trade, before fees. Trader C wins only 35% but makes +3R on a win: 0.35 x 3 - 0.65 x 1 = +0.40R. Lesson 1 shows how to compute this for your own trades, with a calculator, and how a cost of just 0.10R per trade changes the answer.</p></details>
+        <details><summary>Why risk per trade matters more than the setup</summary><p>After ten losing trades in a row, an account risking 1% per trade still has about 90.4% of its money. At 10% risk per trade it has about 34.9%. Lesson 2 gives the full table, the recovery maths (a 50% loss needs a 100% gain) and a simulation of how often a positive-expectancy strategy still suffers a 30% drawdown.</p></details>
+        <p class="eb-disc" style="margin-top:10px;">Both of these lessons are free to open right now: <a href="course-pro" {A}>lesson 1</a> and <a href="course-pro?lesson=risk-and-position-sizing" {A}>lesson 2</a>.</p>
+    </div>
+</section>
+
+<section class="mk-section" style="padding-top:0;">
+    <div class="mk-section-head"><span class="mk-eyebrow">How to order</span><h2>Four simple steps</h2></div>
+    <div class="eb-steps">
+        <div class="eb-step"><b>1</b><h3>Create a free account</h3><p>Sign up on the <a href="account" {A}>account page</a>. This is where your course will live.</p></div>
+        <div class="eb-step"><b>2</b><h3>Send your request</h3><p>Use the <a href="contact?topic=course" {A}>contact form</a> (pre-selected) and include your account email.</p></div>
+        <div class="eb-step"><b>3</b><h3>Pay</h3><p>We reply personally with the payment options available for your country.</p></div>
+        <div class="eb-step"><b>4</b><h3>Lessons unlock</h3><p>Once payment is confirmed, we switch access on for your account. Open the <a href="course-pro" {A}>course page</a> and everything is there.</p></div>
+    </div>
+</section>
+
+<section class="mk-section" style="padding-top:0;">
+    <div class="mk-section-head"><span class="mk-eyebrow">FAQ</span><h2>Before you order</h2></div>
+    <div class="eb-faq">{faq_html}</div>
+</section>
+
+<section class="mk-section" style="padding-top:0;">
+    <p class="eb-disc">Trading Course Pro is for education only. It is not financial, investment, legal or tax advice, and crypto assets can lose all of their value. Leverage can lose more than you intended. Never trade with money you cannot afford to lose. See our <a href="terms" {A}>terms</a> and <a href="privacy" {A}>privacy policy</a>.</p>
+</section>
+
+<div class="eb-sticky"><div><b>$6 one-time</b><small>Online course</small></div><a href="contact?topic=course" class="mk-btn mk-btn-primary">Order now</a></div>
+
+</main>'''
+
+cmp_css = '''        .cp-cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .cp-cmp th, .cp-cmp td { border: 1px solid var(--mk-line); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.5; }
+        .cp-cmp thead th { background: var(--mk-surface); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--mk-text-dim); }
+        .cp-cmp tbody th { width: 18%; font-weight: 700; color: var(--mk-text); background: var(--mk-bg); }
+        .cp-cmp td { color: var(--mk-text-dim); }
+        .cp-cmp td:last-child { color: var(--mk-text); }
+'''
+sales_head = rewrite_head(head0, url=SALES, title='Trading Course Pro: Build a Plan You Can Test | CryptoBolt', desc=DESC, ogt=OGT, ogd=OGD,
+                          noindex=False, ld_blocks=sales_ld, extra_css=cmp_css)
+sales = sales_head + sales_body + tail0
+
+# ====================================================================== player page
+player_ld = [{"@context": "https://schema.org", "@type": "WebPage", "url": PLAYER, "name": "Trading Course Pro: your lessons"}]
+player_head = rewrite_head(head0, url=PLAYER, title='Trading Course Pro: Your Lessons | CryptoBolt',
+                           desc='Your Trading Course Pro lessons, quizzes and notes. Sign in to continue.', ogt='Trading Course Pro: your lessons',
+                           ogd='Your Trading Course Pro lessons, quizzes and notes.', noindex=True, ld_blocks=player_ld)
+player_head = player_head.replace('</head>', '    <link rel="stylesheet" href="css/course.css?v=20261115">\n    <link rel="stylesheet" href="css/course-pro.css?v=20261128">\n</head>', 1)
+player_body = '''<main id="main" tabindex="-1">
+<div class="cc-wrap">
+<nav class="cc-crumbs" aria-label="Breadcrumb"><a href="/">CryptoBolt</a> <span aria-hidden="true">/</span> <a href="trading-course-pro">Trading Course Pro</a> <span aria-hidden="true">/</span> <span>Your lessons</span></nav>
+<h1 class="cp-sr">Trading Course Pro: your lessons</h1>
+<div id="cp-app" aria-live="polite"><div class="cp-box"><p>Loading course...</p></div></div>
+<noscript><div class="cp-box"><p>The course needs JavaScript. Please enable it and reload this page.</p></div></noscript>
+</div>
+</main>'''
+scripts = '<script src="js/vendor/supabase-2.118.0.min.js"></script>\n<script src="js/00-config.js?v=20261128"></script>\n<script src="js/course-pro.js?v=20261128"></script>\n'
+player_tail = tail0.replace('</body>', scripts + '</body>', 1)
+player = player_head + player_body + player_tail
+
+
+def write(name, text):
+    with open(ROOT / name, 'w', encoding='utf-8', newline='') as f:
+        f.write(text.replace('\n', NL))
+    print('wrote', name, len(text) // 1024, 'KB')
+
+
+write('trading-course-pro.html', sales)
+write('course-pro.html', player)

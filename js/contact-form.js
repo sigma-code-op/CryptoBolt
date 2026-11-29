@@ -64,10 +64,11 @@ contactForm.addEventListener('submit', async (e) => {
     const name = document.getElementById('contact-name').value.trim();
     const email = document.getElementById('contact-email').value.trim();
     const topic = document.getElementById('contact-topic').value;
-    // The contact API only accepts its fixed topic list, so ebook orders are sent as "Something else"
+    // The contact API only accepts its fixed topic list, so ebook and course orders are sent as "Something else"
     // with a clear prefix; the mailto fallback keeps the real topic.
     const isEbook = topic === 'Ebook order';
-    const apiTopic = isEbook ? 'Something else' : topic;
+    const isCourse = topic === 'Course order';
+    const apiTopic = (isEbook || isCourse) ? 'Something else' : topic;
     const message = document.getElementById('contact-message').value.trim();
     const company = document.getElementById('contact-company').value; // honeypot
     if (!name || !email || !message) return;
@@ -81,7 +82,7 @@ contactForm.addEventListener('submit', async (e) => {
         const res = await fetch(`${apiBase}/api/contact`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, topic: apiTopic, message: isEbook ? `[EBOOK ORDER] ${message}` : message, company }),
+            body: JSON.stringify({ name, email, topic: apiTopic, message: isEbook ? `[EBOOK ORDER] ${message}` : (isCourse ? `[COURSE ORDER] ${message}` : message), company }),
         });
 
         if (res.ok) {
@@ -111,6 +112,14 @@ contactForm.addEventListener('submit', async (e) => {
     try {
         const params = new URLSearchParams(window.location.search);
         const wanted = params.get('topic');
+        if (wanted === 'course') {
+            const selC = document.getElementById('contact-topic');
+            const msgC = document.getElementById('contact-message');
+            if (selC) selC.value = 'Course order';
+            const acct = params.get('acct');
+            if (msgC && !msgC.value) msgC.value = 'I would like to order Trading Course Pro ($6, online course). My CryptoBolt account email is: ' + (acct || '[your account email]') + '. Please send the payment details for my country.';
+            return;
+        }
         if (wanted !== 'ebook') return;
         // ?book=clarity | candlestick | both (defaults to Crypto Clarity for old links)
         const titles = {
