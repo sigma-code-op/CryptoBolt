@@ -84,7 +84,7 @@ sales_ld = [
     {"@context": "https://schema.org", "@type": "Product", "name": "Trading Course Pro", "url": SALES,
      "image": "https://cryptobolt.io/assets/ebook/trading-course-pro-cover.png", "sku": "trading-course-pro-online",
      "description": f"An {N_LESSONS}-lesson online trading course for beginners inside a CryptoBolt account: expectancy, position sizing, a written trading plan, three testable playbooks, the pre-session routine, journaling, psychology rules, testing before trading and a 30-day program. Education only.",
-     "brand": {"@id": "https://cryptobolt.io/#organization"},
+     "brand": {"@type": "Brand", "name": "CryptoBolt"},
      "offers": {"@type": "Offer", "url": SALES, "price": "6.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition", "seller": {"@id": "https://cryptobolt.io/#organization"}}},
     {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
