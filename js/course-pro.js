@@ -5,6 +5,11 @@
 (function () {
     'use strict';
     const COURSE = 'pro';
+    const TOOLS = [
+        { id: 'tool-journal', title: 'Trade journal and Edge Report', short: 'Finds your leaks' },
+        { id: 'tool-simulator', title: 'Risk simulator', short: 'Your numbers, 800 futures' },
+        { id: 'tool-plan', title: 'Plan builder and checklist', short: 'Printable one-page plan' }
+    ];
     const app = document.getElementById('cp-app');
     if (!app) return;
 
@@ -70,6 +75,7 @@
         });
         const total = state.lessons.length;
         const done = doneCount();
+        const toolSide = '<p class="cc-side-mod">Your toolkit <span class="cp-badge cp-badge-new">Only in Pro</span></p><ol class="cc-side-list">' + TOOLS.map((t) => '<li><a href="#' + t.id + '" data-lesson-link="' + t.id + '"><span class="cc-side-n">T</span><span class="cc-side-t">' + esc(t.title) + (state.access ? '' : '<span class="cp-badge">Pro</span>') + '</span></a></li>').join('') + '</ol>';
         const side = groups.map((g) => '<p class="cc-side-mod">' + esc(g.name) + '</p><ol class="cc-side-list">' + g.items.map((l) => {
             const p = state.progress[l.id];
             const locked = !l.is_preview && !state.access;
@@ -81,7 +87,7 @@
             '<div id="cp-cert"></div>' +
             '<div class="cc-layout"><aside class="cc-side" aria-label="Course map"><details class="cc-side-box" open><summary>Course map</summary>' +
             '<div class="cc-bar" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + (total ? Math.round(100 * done / total) : 0) + '%"></i></div>' +
-            '<p class="cc-bar-t">' + done + ' of ' + total + ' lessons complete</p>' + side + '</details></aside>' +
+            '<p class="cc-bar-t">' + done + ' of ' + total + ' lessons complete</p>' + side + toolSide + '</details></aside>' +
             '<article class="cc-lesson" id="cp-lesson" tabindex="-1"></article></div>';
         const so = document.getElementById('cp-signout');
         if (so) so.addEventListener('click', async () => { await state.client.auth.signOut(); });
@@ -101,13 +107,14 @@
     function currentSlug() {
         let h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
         if (!h) h = new URLSearchParams(location.search).get('lesson') || '';
-        if (state.lessons.some((l) => l.id === h)) return h;
+        if (TOOLS.some((t) => t.id === h) || state.lessons.some((l) => l.id === h)) return h;
         const open = state.lessons.find((l) => (l.is_preview || state.access) && !(state.progress[l.id] && state.progress[l.id].completed));
         return (open || state.lessons[0] || {}).id;
     }
 
     async function showLesson() {
         const slug = currentSlug();
+        if (TOOLS.some((t) => t.id === slug)) return showTool(slug);
         const meta = state.lessons.find((l) => l.id === slug);
         const host = document.getElementById('cp-lesson');
         if (!meta || !host) return;
@@ -127,6 +134,28 @@
         renderQuiz(meta, data.quiz || []);
         renderComplete(meta);
         document.title = meta.title + ' | Trading Course Pro | CryptoBolt';
+        if (window.scrollY > 200) host.scrollIntoView({ block: 'start' });
+    }
+
+    async function saveNote(key, value) {
+        if (!state.user || !state.access) return;
+        await state.client.from('course_notes').upsert({ user_id: state.user.id, course: COURSE, note_key: key, content: value, updated_at: new Date().toISOString() }, { onConflict: 'user_id,course,note_key' });
+    }
+
+    async function showTool(slug) {
+        const host = document.getElementById('cp-lesson');
+        if (!host) return;
+        state.current = slug;
+        markActive();
+        const t = TOOLS.find((x) => x.id === slug);
+        document.title = t.title + ' | Trading Course Pro | CryptoBolt';
+        if (!state.user || !state.access || !window.CPTools) {
+            host.innerHTML = '<div class="cp-tool-head"><span class="cp-kicker">Only in Trading Course Pro</span><h2 class="cp-title">' + esc(t.title) + '</h2></div>' + (window.CPTools ? lockedPanel() : '<div class="cp-box"><p>Tools could not load. Please refresh.</p></div>');
+            bindAuthForm(host);
+            return;
+        }
+        host.innerHTML = '<div id="cp-tool"></div>';
+        window.CPTools.render(slug, document.getElementById('cp-tool'), { client: state.client, user: state.user, notes: state.notes, esc, saveNote });
         if (window.scrollY > 200) host.scrollIntoView({ block: 'start' });
     }
 

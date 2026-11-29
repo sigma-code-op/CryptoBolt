@@ -29,12 +29,14 @@ N_PREVIEW = sum(1 for L in LESSONS if L['preview'])
 SALES = 'https://cryptobolt.io/trading-course-pro'
 PLAYER = 'https://cryptobolt.io/course-pro'
 OGT = 'Trading Course Pro: build a plan you can test'
-OGD = f'{N_LESSONS} lessons, quizzes, calculators and a 30-day program inside your account. $6 one-time. Free preview lessons. Education only.'
-DESC = f'An {N_LESSONS}-lesson online trading course in your CryptoBolt account: expectancy, position sizing, a written plan, playbooks, journaling and testing. $6 one-time.'
+OGD = f'{N_LESSONS} lessons plus a trade journal that finds your leaks, a risk simulator and a plan builder. $6 one-time. 2 free lessons. Education only.'
+DESC = f'{N_LESSONS} lessons plus a trade journal that finds your leaks, a risk simulator and a plan builder, in your CryptoBolt account. $6 one-time. 2 free lessons.'
 ALT = 'Trading Course Pro cover with the text Build a plan you can test'
 
 faq = [
-    ('How does the course work?', f'It is an online course inside your free CryptoBolt account: {N_LESSONS} lessons with worked examples, two calculators, {N_QUIZ} quiz questions, saved plan notes and progress tracking. You can read it on your phone or computer, any time.'),
+    ('How does the course work?', f'It is an online course inside your free CryptoBolt account: {N_LESSONS} lessons with worked examples and annotated charts, {N_QUIZ} quiz questions, and a toolkit of three tools: a trade journal with an Edge Report, a risk simulator and a plan builder. Your progress, notes and trades are saved to your account. It works on your phone or computer, any time.'),
+    ('What is the Edge Report?', 'It is a feature of the trade journal. You log each trade in R. After 10 trades it compares your setups, moods, weekdays and rule-breaking, and tells you in plain English where your results leak, for example which setup loses money, or what happens to your results when you break a rule. It also checks whether you behave differently after a losing streak.'),
+    ('Is my journal private?', 'Yes. Your trades and notes are stored in your account and protected by database access rules so that only you can read them. Other students and the public cannot.'),
     ('How do I get access after paying?', 'Create a free CryptoBolt account, send an order request with your account email, and pay using the details we reply with. As soon as the payment is confirmed we switch access on for your account, and every lesson unlocks the next time you open the course page. No download, no code to type.'),
     ('Can I try it first?', f'Yes. {N_PREVIEW} lessons are free previews: the maths of an edge and risk and position sizing. Sign in or not, you can open them and judge the quality before you pay.'),
     ('Is this a signal service or does it tell me what to buy?', 'No. It gives no signals, no price predictions and no profit promises. It teaches the process: measuring an edge, sizing risk, writing a plan, testing it and keeping honest records.'),
@@ -109,7 +111,8 @@ for name, items in groups:
 compare = [
     ('Format', 'Online lessons, free', 'Online lessons in your account, with saved progress'),
     ('Teaches', 'What trading is: charts, order types, fees, leverage, risk', 'How to run it: expectancy, sizing, plan, playbooks, journal, testing'),
-    ('Practice', 'Quiz after each lesson, completion certificate', f'{N_QUIZ} quiz questions, 2 calculators, a plan saved to your account, certificate'),
+    ('Tools', 'Calculators inside the lessons', 'Trade journal with Edge Report, risk simulator on your own numbers, plan builder with printable plan and checklist'),
+    ('Practice', 'Quiz after each lesson, completion certificate', f'{N_QUIZ} quiz questions, annotated win-and-fail charts, saved notes, certificate'),
     ('Plan', 'A first-30-days orientation', 'A day-by-day 30-day testing program with pass/fail criteria'),
     ('Price', 'Free', '$6 one-time'),
 ]
@@ -122,7 +125,7 @@ sales_body = f'''<main id="main" tabindex="-1">
 <header class="mk-fhero">
     <span class="mk-eyebrow">Trading Course Pro</span>
     <h1>Build a trading plan you can actually test.</h1>
-    <p>An online course inside your CryptoBolt account for beginners who are done guessing: measure an edge, size every trade, write rules you can follow on a bad day, and prove the idea on paper before real money. $6, one time.</p>
+    <p>An online course for beginners who are done guessing. Measure an edge, size every trade, and use tools that work on <em>your own trades</em>: a journal that finds the habits costing you money, and a simulator that runs on your numbers. $6, one time.</p>
     <div class="eb-actions" style="justify-content:center;margin-top:18px;">
         <a href="course-pro" class="mk-btn mk-btn-ghost">Try 2 lessons free</a>
         <a href="contact?topic=course" class="mk-btn mk-btn-primary">Order for $6</a>
@@ -141,15 +144,15 @@ sales_body = f'''<main id="main" tabindex="-1">
             <p class="eb-sub">The step after the free course: turn what you know about trading into a process you can measure, test and follow.</p>
             <div class="eb-stats">
                 <div class="eb-stat"><b>{N_LESSONS}</b><span>lessons</span></div>
+                <div class="eb-stat"><b>3</b><span>tools</span></div>
+                <div class="eb-stat"><b>6</b><span>annotated charts</span></div>
                 <div class="eb-stat"><b>{N_QUIZ}</b><span>quiz questions</span></div>
-                <div class="eb-stat"><b>2</b><span>calculators</span></div>
-                <div class="eb-stat"><b>30</b><span>day program</span></div>
             </div>
             <ul class="eb-list">
+                <li><strong>Only in Pro:</strong> a trade journal with an Edge Report that finds <em>your</em> leaks, a risk simulator that runs on your own numbers, and a printable plan builder.</li>
                 <li>Expectancy in R, break-even win rates and the cost of fees, with live calculators.</li>
                 <li>Position sizing from your stop, and how many losses in a row your risk setting can survive.</li>
-                <li>A written trading plan saved to your account, plus a pre-session routine, journal method and weekly review.</li>
-                <li>Three playbooks (trend pullback, range reaction, breakout retest) with entry, stop, targets and where each one fails.</li>
+                <li>Three playbooks (trend pullback, range reaction, breakout retest), each drawn twice on annotated charts: working and failing.</li>
                 <li>How to backtest without fooling yourself, and clear pass/fail criteria before any real money.</li>
             </ul>
             <p style="font-size:30px;font-weight:800;margin:0 0 14px;">$6 <small style="font-size:12px;font-weight:500;color:var(--mk-text-dim);">one-time &middot; lifetime access to this edition</small></p>
@@ -159,6 +162,16 @@ sales_body = f'''<main id="main" tabindex="-1">
             </div>
             <p class="eb-note">Already bought it? <a href="course-pro" {A}>Open your course</a>. Education only: no signals, no predictions, no profit promises. Most people who trade lose money.</p>
         </article>
+    </div>
+</section>
+
+<section class="mk-section" style="padding-top:0;">
+    <div class="mk-section-head"><span class="mk-eyebrow">Only in Pro</span><h2>Most beginner courses explain risk. This one measures yours.</h2></div>
+    <div class="eb-parts">
+        <article class="eb-part"><span class="eb-pt">Journal and Edge Report</span><h3>It finds the leak in <em>your</em> trading</h3><p style="line-height:1.65;margin:0;">Log trades in R. You get your equity curve, drawdown and expectancy, then a plain-English report: which setup loses money, what your mood costs you, what happens when you break a rule, and whether you trade worse after a losing streak. Private to your account.</p></article>
+        <article class="eb-part"><span class="eb-pt">Risk simulator</span><h3>800 possible futures, on your numbers</h3><p style="line-height:1.65;margin:0;">Load your real win rate and average win and loss, and see how likely a 30% drawdown is at your risk level before you risk real money. Change one setting and watch the odds move.</p></article>
+        <article class="eb-part"><span class="eb-pt">Annotated charts</span><h3>Every playbook, working and failing</h3><p style="line-height:1.65;margin:0;">Trend pullback, range reaction and breakout retest are each drawn twice on candlestick charts: the setup working, and the same setup failing, with entry, stop and targets marked. You see the cost of being wrong before you trade it.</p></article>
+        <article class="eb-part"><span class="eb-pt">Plan builder</span><h3>A one-page plan you can print</h3><p style="line-height:1.65;margin:0;">Answer nine decisions and get a printable plan with your risk in dollars, plus a live ten-point pre-trade checklist that says NO TRADE until every box is ticked.</p></article>
     </div>
 </section>
 
@@ -228,7 +241,7 @@ player_ld = [{"@context": "https://schema.org", "@type": "WebPage", "url": PLAYE
 player_head = rewrite_head(head0, url=PLAYER, title='Trading Course Pro: Your Lessons | CryptoBolt',
                            desc='Your Trading Course Pro lessons, quizzes and notes. Sign in to continue.', ogt='Trading Course Pro: your lessons',
                            ogd='Your Trading Course Pro lessons, quizzes and notes.', noindex=True, ld_blocks=player_ld)
-player_head = player_head.replace('</head>', '    <link rel="stylesheet" href="css/course.css?v=20261115">\n    <link rel="stylesheet" href="css/course-pro.css?v=20261128">\n</head>', 1)
+player_head = player_head.replace('</head>', '    <link rel="stylesheet" href="css/course.css?v=20261115">\n    <link rel="stylesheet" href="css/course-pro.css?v=20261129">\n</head>', 1)
 player_body = '''<main id="main" tabindex="-1">
 <div class="cc-wrap">
 <nav class="cc-crumbs" aria-label="Breadcrumb"><a href="/">CryptoBolt</a> <span aria-hidden="true">/</span> <a href="trading-course-pro">Trading Course Pro</a> <span aria-hidden="true">/</span> <span>Your lessons</span></nav>
@@ -237,7 +250,7 @@ player_body = '''<main id="main" tabindex="-1">
 <noscript><div class="cp-box"><p>The course needs JavaScript. Please enable it and reload this page.</p></div></noscript>
 </div>
 </main>'''
-scripts = '<script src="js/vendor/supabase-2.118.0.min.js"></script>\n<script src="js/00-config.js?v=20261128"></script>\n<script src="js/course-pro.js?v=20261128"></script>\n'
+scripts = '<script src="js/vendor/supabase-2.118.0.min.js"></script>\n<script src="js/00-config.js?v=20261128"></script>\n<script src="js/course-pro-tools.js?v=20261129"></script>\n<script src="js/course-pro.js?v=20261129"></script>\n'
 player_tail = tail0.replace('</body>', scripts + '</body>', 1)
 player = player_head + player_body + player_tail
 

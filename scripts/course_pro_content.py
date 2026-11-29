@@ -10,6 +10,10 @@ All numbers in tables and examples are computed here. Education only: no signals
 import json
 import pathlib
 import random
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from course_pro_diagrams import FIGS  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'supabase' / 'course-pro-seed.sql'
@@ -120,6 +124,7 @@ lesson('risk-and-position-sizing', 'Edge and risk', 'Risk and position sizing: t
        + tbl(['Risk per trade', 'Chance of a 30% drawdown within 200 trades'], sim_rows)
        + '<p>This is a model, not a forecast. Real markets have gaps, slippage and changing conditions. It shows the shape of the problem: even with a positive edge, big risk per trade makes deep drawdowns likely.</p>'
        + callout('key-idea', '<strong>Rules of thumb while you learn:</strong> risk 0.25% to 1% per trade; set a daily loss limit (for example 2R or 3R) and stop for the day when you hit it; never move a stop further away; check that the liquidation price is far beyond your stop. The <a href="position-size-calculator">position size calculator</a> does the arithmetic with more options.')
+       + callout('key-idea', '<strong>Only in Pro:</strong> open the <a href="#tool-simulator">Risk simulator</a> to watch 800 possible futures for <em>your</em> win rate and risk, and see how often a deep drawdown happens before you risk real money.')
        + tryit('Write your account size, your risk % and a daily loss limit. Pick a coin and a stop you would really use and compute the size by hand, then check it with the calculator above.'),
        [Q('Account $2,000, risk 1%, stop 2% away. What is the position size?', ['$400', '$1,000', '$2,000', '$4,000'], 1, 'Risk = $20. Size = $20 ÷ 0.02 = $1,000, which is 0.5x leverage on a $2,000 account.'),
         Q('At 5% risk per trade, about how much of the account is left after 10 losses in a row?', ['About 95%', 'About 80%', 'About 60%', 'About 35%'], 2, '0.95^10 ≈ 0.599, so roughly 60% is left.'),
@@ -146,6 +151,7 @@ lesson('trading-plan', 'Your system', 'Your written trading plan',
        + notes('plan-review', '9. Review schedule. Example: journal every trade, review every Sunday, one decision per month.')
        + '<h2 id="changes">Changing your plan</h2>'
        '<p>Change at most one thing at a time, and only on your weekly review, never mid-session. Write the date and the reason when you change it. If you cannot say why in one sentence, do not change it.</p>'
+       + callout('key-idea', '<strong>Only in Pro:</strong> the <a href="#tool-plan">Plan builder</a> turns these answers into a one-page printable plan with your risk in dollars and a live pre-trade checklist.')
        + tryit('Complete all nine boxes. Then read the plan aloud. Anything you cannot say with a straight face is not a rule yet.'),
        [Q('Which entry rule is testable?', ['"Buy when it looks strong"', '"Buy when I feel confident"', '"Buy when the 15-minute candle closes above the last swing high and the 4-hour trend is up"', '"Buy when the news is good"'], 2, 'It is a set of yes/no checks that anyone, including a backtest, could verify.'),
         Q('When is the right time to change a rule in your plan?', ['Mid-session when a trade feels wrong', 'After one losing trade', 'On the weekly review, one change at a time', 'Whenever you have a new idea'], 2, 'Changes made in the heat of a session are emotional. Review days give you data and distance.'),
@@ -153,7 +159,7 @@ lesson('trading-plan', 'Your system', 'Your written trading plan',
 
 
 # ================================================================== 4-6 playbooks
-def playbook(slug, title, goal, minutes, concept, cond, entry, stop, target, fail, ex, quiz):
+def playbook(slug, title, goal, minutes, concept, cond, entry, stop, target, fail, ex, quiz, fig=None):
     ex_entry, ex_stop, ex_tgt, ex_note = ex
     acct_ = 1000; r_ = 0.01
     risk_d = acct_ * r_
@@ -167,6 +173,7 @@ def playbook(slug, title, goal, minutes, concept, cond, entry, stop, target, fai
             '<h2 id="conditions">Conditions: all must be true</h2>' + ul(cond)
             + '<h2 id="rules">Entry, stop and targets</h2>'
             + tbl(['Part', 'Rule'], [['Entry', entry], ['Stop', stop], ['Targets', target]])
+            + ('<h2 id="charts">What it looks like on a chart</h2><p>Two charts of made-up prices that match the worked example below: the setup working, and the <em>same</em> setup failing. Both are normal. A playbook is a bet with a known cost, not a promise.</p>' + FIGS[fig][0] + FIGS[fig][1] if fig else '')
             + '<h2 id="where-fails">Where it fails</h2>' + callout('example', '<strong>Know this before you trade it:</strong> ' + fail)
             + '<h2 id="worked">Worked example (made-up numbers)</h2>'
             f'<p>{ex_note} Account $1,000, risk 1% = ${risk_d:.0f}. Entry {ex_entry:g}, stop {ex_stop:g}, first target {ex_tgt:g}. The stop distance is {dist:g}, so size = ${risk_d:.0f} ÷ {dist:g} = <strong>{size:.2f} units</strong> (about ${ex_entry*size:,.0f} of position).</p>'
@@ -187,7 +194,7 @@ playbook('playbook-trend-pullback', 'Playbook 1: Trend pullback', 'Define a tren
          (100, 97, 106, 'Long in an uptrend after a pullback to a former breakout level.'),
          [Q('What makes a trend-pullback setup valid?', ['Any dip in price', 'A clear higher-timeframe trend, a pre-defined pullback area, and a calm pullback', 'A single green candle', 'A news headline'], 1, 'The playbook needs every condition to be true, defined in advance.'),
           Q('Where does the stop go on a long?', ['A fixed 1% below entry', 'Beyond the pullback low', 'At the previous high', 'Wherever matches your leverage'], 1, 'If price breaks the pullback low, the idea of a pause within the trend is wrong.'),
-          Q('What is the main risk of this playbook?', ['It never works', 'The trend can end, and a pullback that continues is a reversal', 'It needs a paid indicator', 'It only works on weekends'], 1, 'Trends end. A pullback that keeps going is the start of a reversal.')])
+          Q('What is the main risk of this playbook?', ['It never works', 'The trend can end, and a pullback that continues is a reversal', 'It needs a paid indicator', 'It only works on weekends'], 1, 'Trends end. A pullback that keeps going is the start of a reversal.')], fig='trend')
 
 playbook('playbook-range-reaction', 'Playbook 2: Range reaction', 'Trade the reaction at a range edge, never the touch alone, and know why ranges break.', 14,
          'When price repeats between a clear support and resistance, the edges attract buyers and sellers. You trade the reaction, never the touch alone.',
@@ -198,7 +205,7 @@ playbook('playbook-range-reaction', 'Playbook 2: Range reaction', 'Trade the rea
          (100, 98, 104, 'Long at the bottom edge of a range after a wick below support closed back inside.'),
          [Q('Why is the middle of a range a bad place to trade?', ['It has the highest fees', 'It offers no edge: stops are far and rewards are small', 'Exchanges block it', 'It is only for experts'], 1, 'Near the middle you get a poor reward-to-risk and no structural level for your stop.'),
           Q('What do you actually trade in this playbook?', ['The touch of the edge', 'The reaction after the touch', 'The breakout', 'The news'], 1, 'A touch alone is not a signal. A confirmed reaction (wick and close back inside) is.'),
-          Q('Rising volume as price approaches the edge usually suggests:', ['A safe entry', 'A likely break, so skip the trade', 'A guaranteed reversal', 'Nothing at all'], 1, 'Pressure building at an edge often precedes a break out of the range.')])
+          Q('Rising volume as price approaches the edge usually suggests:', ['A safe entry', 'A likely break, so skip the trade', 'A guaranteed reversal', 'Nothing at all'], 1, 'Pressure building at an edge often precedes a break out of the range.')], fig='range')
 
 playbook('playbook-breakout-retest', 'Playbook 3: Breakout and retest', 'Filter fake breakouts by waiting for a retest, and accept that you will miss some moves.', 14,
          'A break out of a range or level can be real or fake. Waiting for a retest filters some fakes at the cost of missing some moves.',
@@ -209,7 +216,7 @@ playbook('playbook-breakout-retest', 'Playbook 3: Breakout and retest', 'Filter 
          (100, 98, 106, 'Long after a close above a level that held for weeks, with a retest that held.'),
          [Q('Why wait for a retest?', ['It guarantees profit', 'It filters some fake breakouts, at the cost of missing some moves', 'It lowers fees', 'It is required by exchanges'], 1, 'A retest that holds is extra evidence. The price is that fast moves without a retest are missed.'),
           Q('There was no retest and price ran away. What does the plan say?', ['Chase it with a market order', 'Skip it: no setup, no trade', 'Double your size next time', 'Move the stop'], 1, 'Missing a move costs nothing. Chasing one can cost a lot.'),
-          Q('Where does the stop go on a long breakout-retest?', ['Above the breakout', 'Back inside the old range, past the retest low', 'At the all-time high', 'At break-even immediately'], 1, 'If price falls back inside the range, the breakout idea has failed.')])
+          Q('Where does the stop go on a long breakout-retest?', ['Above the breakout', 'Back inside the old range, past the retest low', 'At the all-time high', 'At break-even immediately'], 1, 'If price falls back inside the range, the breakout idea has failed.')], fig='breakout')
 
 # ================================================================== 7
 lesson('pre-session-routine', 'Your system', 'Market context and the pre-session routine',
@@ -260,6 +267,7 @@ lesson('journal-and-review', 'Discipline and proof', 'The journal and the weekly
        + ol(['Count trades, total R, expectancy and <strong>rule adherence</strong> (the percentage of trades where every rule was followed).', 'Sort trades by setup. Which one makes money and which one leaks?',
              'Find your single most costly mistake of the week and write one rule to prevent it.', 'Decide: continue unchanged, change <strong>one</strong> thing, or pause. Write the decision down.'])
        + key('Rule adherence is the most important number. If you break your rules on 30% of trades, you are not testing your strategy, you are testing your mood. Fix adherence before you fix the strategy.')
+       + callout('key-idea', '<strong>Only in Pro: your Trade journal and Edge Report.</strong> Log each trade in the <a href="#tool-journal">journal tool</a>. It calculates every metric above automatically, draws your equity curve and then does what a spreadsheet cannot: it finds <em>your</em> leaks, such as the setup, mood or rule-break that is costing you R. Not sure what it looks like? The tool has a sample report.')
        + notes('review-template', 'Your first weekly review (trades, total R, adherence, biggest mistake, decision)', 4),
        [Q('In the sample journal, what is the expectancy per trade?', ['+0.10R', '+0.25R', '+0.40R', '+2.50R'], 1, 'Total +2.5R over 10 trades is +0.25R per trade.'),
         Q('Why record results in R rather than dollars?', ['Dollars are not allowed', 'R lets you compare trades of different sizes and accounts', 'R includes taxes', 'It is shorter to write'], 1, 'R normalises for size so patterns are visible.'),
@@ -310,6 +318,7 @@ lesson('test-before-you-trade', 'Discipline and proof', 'Test before you trade',
        + notes('criteria', 'Write YOUR pass / fail criteria now, before you test anything', 4)
        + '<h2 id="live">Going live, carefully</h2>'
        '<p>If the criteria pass, the next step is not full size. Start with the smallest real size you can, at a quarter of your planned risk, for at least a month. The goal of this phase is to check that you behave the same with real money as you do on paper.</p>'
+       + callout('key-idea', '<strong>Use your own numbers:</strong> after you have logged 10 or more trades in the <a href="#tool-journal">journal</a>, press "Use my journal numbers" in the <a href="#tool-simulator">Risk simulator</a> to see how your real results could play out over the next 100 trades.')
        + tryit('Run your chosen playbook through the <a href="crypto-backtester">backtester</a> with fees and slippage on. Record the result on the first 70% of the data. Then check the remaining 30% once, and apply your criteria.'),
        [Q('Why keep out-of-sample data?', ['To make the backtest look better', 'To check the idea on data you did not tune on', 'Exchanges require it', 'To reduce fees'], 1, 'An idea that only works on the data it was tuned on is probably overfit.'),
         Q('Which sample size is the minimum sensible target?', ['5 trades', '20 trades', 'About 100 trades or more', 'Exactly 1,000'], 2, 'Small samples are mostly noise. Aim for 100 or more.'),
@@ -329,7 +338,7 @@ lesson('thirty-day-program', 'Discipline and proof', 'The 30-day program',
        '<p>A schedule you can follow without thinking. Each day takes 20 to 60 minutes. Treat it as an experiment: the goal is to finish with <em>evidence</em>, not to make money.</p>'
        + tbl(['Day', 'Task'], [[a, b] for a, b in plan])
        + key('After 30 days you will not be a profitable trader. You will have a written plan, a journal of real data and a clear answer to "does my idea hold up?". Most people skip that answer and find out with real money. You will not have to.')
-       + '<h2 id="finish">When you finish</h2><p>Complete this quiz and mark the lesson done. When every lesson is complete, your completion certificate appears at the top of the course page.</p>'
+       + '<h2 id="finish">When you finish</h2><p>Complete this quiz and mark the lesson done. When every lesson is complete, your completion certificate appears at the top of the course page. Keep using the toolkit after the course ends: your <a href="#tool-journal">journal</a>, <a href="#tool-simulator">simulator</a> and <a href="#tool-plan">plan builder</a> stay in your account.</p>'
        + '<p>Trading carries a high risk of loss and most people lose money. Nothing in this course is financial advice, a signal or a prediction.</p>',
        [Q('What is the main goal of the 30 days?', ['Make money quickly', 'Finish with evidence about whether your idea holds up', 'Win every trade', 'Find a secret indicator'], 1, 'The program is an experiment that produces evidence.'),
         Q('On decision day the criteria did NOT pass. What is a sensible choice?', ['Go live anyway', 'Adjust one thing and repeat, or continue paper trading', 'Double the risk', 'Delete the journal'], 1, 'Failing the criteria is information. Fix one thing and test again.'),

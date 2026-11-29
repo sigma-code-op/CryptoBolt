@@ -1,6 +1,6 @@
 # Trading Course Pro: Build a Plan You Can Test | CryptoBolt
 
-> An 11-lesson online trading course in your CryptoBolt account: expectancy, position sizing, a written plan, playbooks, journaling and testing. $6 one-time.
+> 11 lessons plus a trade journal that finds your leaks, a risk simulator and a plan builder, in your CryptoBolt account. $6 one-time. 2 free lessons.
 
 Source: https://cryptobolt.io/trading-course-pro
 
@@ -14,16 +14,16 @@ The step after the free course: turn what you know about trading into a process 
 
 lessons
 
+tools
+
+annotated charts
+
 quiz questions
 
-calculators
-
-day program
-
+- **Only in Pro:** a trade journal with an Edge Report that finds *your* leaks, a risk simulator that runs on your own numbers, and a printable plan builder.
 - Expectancy in R, break-even win rates and the cost of fees, with live calculators.
 - Position sizing from your stop, and how many losses in a row your risk setting can survive.
-- A written trading plan saved to your account, plus a pre-session routine, journal method and weekly review.
-- Three playbooks (trend pullback, range reaction, breakout retest) with entry, stop, targets and where each one fails.
+- Three playbooks (trend pullback, range reaction, breakout retest), each drawn twice on annotated charts: working and failing.
 - How to backtest without fooling yourself, and clear pass/fail criteria before any real money.
 
 $6 one-time · lifetime access to this edition
@@ -34,6 +34,34 @@ $6 one-time · lifetime access to this edition
 
 Already bought it? [Open your course](https://cryptobolt.io/course-pro). Education only: no signals, no predictions, no profit promises. Most people who trade lose money.
 
+Only in Pro
+
+## Most beginner courses explain risk. This one measures yours.
+
+Journal and Edge Report
+
+### It finds the leak in *your* trading
+
+Log trades in R. You get your equity curve, drawdown and expectancy, then a plain-English report: which setup loses money, what your mood costs you, what happens when you break a rule, and whether you trade worse after a losing streak. Private to your account.
+
+Risk simulator
+
+### 800 possible futures, on your numbers
+
+Load your real win rate and average win and loss, and see how likely a 30% drawdown is at your risk level before you risk real money. Change one setting and watch the odds move.
+
+Annotated charts
+
+### Every playbook, working and failing
+
+Trend pullback, range reaction and breakout retest are each drawn twice on candlestick charts: the setup working, and the same setup failing, with entry, stop and targets marked. You see the cost of being wrong before you trade it.
+
+Plan builder
+
+### A one-page plan you can print
+
+Answer nine decisions and get a printable plan with your risk in dollars, plus a live ten-point pre-trade checklist that says NO TRADE until every box is ticked.
+
 Free course vs Pro
 
 ## What Pro adds
@@ -42,7 +70,8 @@ Free course vs Pro
 | --- | --- | --- |
 | Format | Online lessons, free | Online lessons in your account, with saved progress |
 | Teaches | What trading is: charts, order types, fees, leverage, risk | How to run it: expectancy, sizing, plan, playbooks, journal, testing |
-| Practice | Quiz after each lesson, completion certificate | 37 quiz questions, 2 calculators, a plan saved to your account, certificate |
+| Tools | Calculators inside the lessons | Trade journal with Edge Report, risk simulator on your own numbers, plan builder with printable plan and checklist |
+| Practice | Quiz after each lesson, completion certificate | 37 quiz questions, annotated win-and-fail charts, saved notes, certificate |
 | Plan | A first-30-days orientation | A day-by-day 30-day testing program with pass/fail criteria |
 | Price | Free | $6 one-time |
 
@@ -118,7 +147,15 @@ FAQ
 
 How does the course work?
 
-It is an online course inside your free CryptoBolt account: 11 lessons with worked examples, two calculators, 37 quiz questions, saved plan notes and progress tracking. You can read it on your phone or computer, any time.
+It is an online course inside your free CryptoBolt account: 11 lessons with worked examples and annotated charts, 37 quiz questions, and a toolkit of three tools: a trade journal with an Edge Report, a risk simulator and a plan builder. Your progress, notes and trades are saved to your account. It works on your phone or computer, any time.
+
+What is the Edge Report?
+
+It is a feature of the trade journal. You log each trade in R. After 10 trades it compares your setups, moods, weekdays and rule-breaking, and tells you in plain English where your results leak, for example which setup loses money, or what happens to your results when you break a rule. It also checks whether you behave differently after a losing streak.
+
+Is my journal private?
+
+Yes. Your trades and notes are stored in your account and protected by database access rules so that only you can read them. Other students and the public cannot.
 
 How do I get access after paying?
 
