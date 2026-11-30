@@ -746,6 +746,19 @@ a.mk-trust-item-cta .mk-trust-num { color: var(--mk-green); }
     .mk-nav { gap: 6px; padding-left: 12px; padding-right: 12px; }
     .mk-burger { width: 32px; height: 32px; }
 }
+/* Text-scaling safe header. When a phone's font size is set larger (Android "Font size", Chrome text zoom),
+   the logo and the green button grow and used to push the menu (three lines) off the right edge of the screen.
+   Below 440px: drop the decorative arrow, tighten spacing, and let the green button shrink instead of the menu. */
+@media (max-width: 440px) {
+    .mk-nav { gap: 4px; }
+    .mk-logo { min-width: 0; flex-shrink: 1; overflow: hidden; }
+    .mk-nav-cta { min-width: 0; flex-shrink: 1; gap: 6px; }
+    .mk-nav-cta .mk-btn-icon { display: none; }
+    .mk-nav-cta .mk-btn-primary { min-width: 0; padding: 7px 10px; overflow: hidden; text-overflow: ellipsis; }
+    .mk-lang-btn { padding: 0 8px; }
+    .mk-lang-code { display: none; }
+    .mk-burger { flex: 0 0 32px; }
+}
 @media (prefers-reduced-motion: reduce) {
     .mk-live-dot span.dot { animation: none; }
     .mk-card, .mk-blog-card, .mk-btn-primary, .mk-btn-purple { transition: none !important; }
