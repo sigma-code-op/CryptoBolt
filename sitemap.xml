@@ -247,6 +247,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://cryptobolt.io/fet-profit-calculator</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cryptobolt.io/near-profit-calculator</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cryptobolt.io/ankr-profit-calculator</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cryptobolt.io/dogecoin-profit-calculator</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cryptobolt.io/funding-fee-calculator</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>monthly</changefreq>

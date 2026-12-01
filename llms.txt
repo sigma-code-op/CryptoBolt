@@ -43,6 +43,10 @@
   - [Hyperliquid Position Size Calculator](https://cryptobolt.io/hyperliquid-position-size-calculator) — Free calculator sizing a Hyperliquid perp trade from risk, stop and max leverage, with the liquidation price and hourly funding cost.
   - [Crypto Futures Profit Calculator](https://cryptobolt.io/crypto-profit-calculator) — Free calculator for net profit or loss, ROE and fees on a leveraged long or short trade.
   - [Crypto Profit Calculator by Coin](https://cryptobolt.io/altcoin-profit-calculator) — Free spot profit, ROI and break-even calculator for FET, NEAR, ANKR, SOL and any other coin, fees included.
+  - [FET Profit Calculator](https://cryptobolt.io/fet-profit-calculator) — Free spot profit, ROI and break-even calculator for Fetch.ai / ASI token, with worked examples, entry-price and profit-goal tables, and a FAQ.
+  - [NEAR Profit Calculator](https://cryptobolt.io/near-profit-calculator) — Free spot profit, ROI and break-even calculator for NEAR Protocol, with worked examples, entry-price and profit-goal tables, and a FAQ.
+  - [ANKR Profit Calculator](https://cryptobolt.io/ankr-profit-calculator) — Free spot profit, ROI and break-even calculator for Ankr, with worked examples, entry-price and profit-goal tables, and a FAQ.
+  - [DOGE Profit Calculator](https://cryptobolt.io/dogecoin-profit-calculator) — Free spot profit, ROI and break-even calculator for Dogecoin, with worked examples, entry-price and profit-goal tables, and a FAQ.
   - [Funding Fee Calculator](https://cryptobolt.io/funding-fee-calculator) — Free calculator for what a perpetual futures position pays or earns in funding per day, month and year.
   - [Risk-Reward Ratio Calculator](https://cryptobolt.io/risk-reward-calculator) — Free calculator for the risk-reward ratio, break-even win rate and expectancy of a long or short trade.
   - [Crypto DCA Calculator](https://cryptobolt.io/dca-calculator) — Free dollar-cost averaging calculator: average cost, coins bought and return versus a lump sum.

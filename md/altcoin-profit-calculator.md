@@ -86,9 +86,10 @@ Pick any of these in the selector above, or choose "Other coin" for anything els
 - **Bitcoin (BTC)** — Largest and most liquid coin, so spreads are tight and fees dominate small trades. [Live BTC page](https://cryptobolt.io/bitcoin).
 - **Ethereum (ETH)** — Second-largest by market value; the ETH/BTC ratio is a common way to judge it against Bitcoin. [Live ETH page](https://cryptobolt.io/ethereum).
 - **Solana (SOL)** — High-throughput smart-contract chain; futures funding and open interest give extra context. [Live SOL page](https://cryptobolt.io/solana).
-- **NEAR Protocol (NEAR)** — Layer-1 smart-contract network; mid-cap, so liquidity is thinner than the top ten.
-- **Fetch.ai (FET)** — Token tied to AI-agent projects; it trades with AI-sector sentiment and can swing hard.
-- **Ankr (ANKR)** — Infrastructure and staking-services token; small-cap pricing means wider spreads.
+- **NEAR Protocol (NEAR)** — Layer-1 smart-contract network; mid-cap, so liquidity is thinner than the top ten. [NEAR profit calculator](https://cryptobolt.io/near-profit-calculator).
+- **Fetch.ai (FET)** — Token tied to AI-agent projects; it trades with AI-sector sentiment and can swing hard. [FET profit calculator](https://cryptobolt.io/fet-profit-calculator).
+- **Ankr (ANKR)** — Infrastructure and staking-services token; small-cap pricing means wider spreads. [ANKR profit calculator](https://cryptobolt.io/ankr-profit-calculator).
+- **Dogecoin (DOGE)** — Liquid, attention-driven meme coin with no maximum supply. [Dogecoin profit calculator](https://cryptobolt.io/dogecoin-profit-calculator).
 - **Celer Network (CELR)** — Cross-chain scaling token; low unit price, so use the extra-decimal price fields.
 
 ## Before you trust a profit number
