@@ -52,7 +52,16 @@
         var invested = num('ap-amount'), buy = num('ap-buy'), sell = num('ap-sell');
         var feePct = num('ap-fee'), target = num('ap-target');
         var main = $('ap-out-profit');
-        if (!(invested > 0) || !(buy > 0) || !(sell > 0)) { clear(); showWarn(''); return; }
+        var bad = [];
+        if (!(invested > 0)) bad.push('amount invested');
+        if (!(buy > 0)) bad.push('buy price');
+        if (!(sell > 0)) bad.push('sell price');
+        if (bad.length) {
+            clear();
+            var typed = ['ap-amount', 'ap-buy', 'ap-sell'].some(function (id) { var el = $(id); return el && el.value !== ''; });
+            showWarn(typed ? 'Enter a number above 0 for: ' + bad.join(', ') + '.' : '');
+            return;
+        }
         if (!Number.isFinite(feePct) || feePct < 0) feePct = 0;
         if (feePct >= 50) { clear(); showWarn('Fee per side must be below 50%.'); return; }
         showWarn('');
@@ -85,6 +94,26 @@
         if (r) r.classList.toggle('lc-neg', profit < 0);
     }
 
+    // On coin change, fill buy/sell with the live Binance price so the numbers
+    // match the chosen coin (a $0.20 default makes no sense for BTC). Silent on failure.
+    var priceReq = 0;
+    function loadLivePrice(sym) {
+        if (!sym || sym === 'your coin' || typeof fetch !== 'function') return;
+        var id = ++priceReq;
+        fetch('https://api.binance.com/api/v3/ticker/price?symbol=' + encodeURIComponent(sym) + 'USDT')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                var p = d ? parseFloat(d.price) : NaN;
+                if (id !== priceReq || !(p > 0)) return;
+                var t = num('ap-target');
+                var digits = p >= 100 ? 2 : p >= 1 ? 4 : p >= 0.01 ? 5 : 8;
+                $('ap-buy').value = p.toFixed(digits);
+                $('ap-sell').value = (p * (1 + (t > 0 ? t : 50) / 100)).toFixed(digits);
+                calc();
+            })
+            .catch(function () {});
+    }
+
     function init() {
         if (!$('ap-amount')) return;
         var ids = ['ap-amount', 'ap-buy', 'ap-sell', 'ap-fee', 'ap-target'];
@@ -100,6 +129,7 @@
                 var opt = coin.options ? coin.options[coin.selectedIndex] : null;
                 setText('ap-out-coin', opt ? (opt.getAttribute('data-sym') || opt.value) : '');
                 calc();
+                loadLivePrice(opt ? (opt.getAttribute('data-sym') || '') : '');
             });
         }
         calc();

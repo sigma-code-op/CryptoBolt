@@ -2209,3 +2209,19 @@ button, [role="button"] { min-width: 24px; }
     .cw-app-hdr > div:first-child { flex: 0 0 auto; }
     .cw-app-hdr .cw-hdr-actions { justify-content: flex-start; }
 }
+
+/* ---------- Native dropdown lists (site-wide) ----------
+   The popup list of a <select> is drawn by the browser on a white background
+   while the options inherited our light text, so they were unreadable.
+   Force a dark list with light text everywhere. */
+select { color-scheme: dark; }
+select option,
+select optgroup {
+    background-color: #12151c !important;
+    color: #EDEFF3 !important;
+}
+select option:checked,
+select option:hover {
+    background-color: #22C58C !important;
+    color: #06130d !important;
+}
