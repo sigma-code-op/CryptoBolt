@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 ver = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().strftime('%Y%m%d')
 pat = re.compile(r'(css/dist/bundle-(?:marketing|home|ai)\.css\?v=)\d+')
 changed = 0
-for f in ROOT.glob('*.html'):
+for f in [*ROOT.glob('*.html'), *ROOT.glob('templates/*.html')]:
     s = open(f, encoding='utf-8', newline='').read()
     n = pat.sub(lambda m: m.group(1) + ver, s)
     if n != s:
