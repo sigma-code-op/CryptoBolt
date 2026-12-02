@@ -24,10 +24,10 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.0",
-    "tailwindcss": "^4.3.0",
     "postcss": "^8.5.0",
     "postcss-selector-parser": "^7.1.0",
-    "terser": "^5.36.0"
+    "tailwindcss": "^4.3.0",
+    "terser": "^5.51.3"
   },
   "overrides": {
     "source-map-js": "^1.2.2"
