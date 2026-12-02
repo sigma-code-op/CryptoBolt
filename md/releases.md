@@ -32,6 +32,151 @@ Behind-the-scenes tweaks are left out so the list stays useful.
 
 [Suggest a feature](https://cryptobolt.io/contact)
 
+v1.27.0
+
+December 2, 2026
+
+## Profit calculators for FET, NEAR, ANKR and Dogecoin.
+
+What's new
+
+- New coin profit calculators: [FET](https://cryptobolt.io/fet-profit-calculator), [NEAR](https://cryptobolt.io/near-profit-calculator), [ANKR](https://cryptobolt.io/ankr-profit-calculator) and [Dogecoin](https://cryptobolt.io/dogecoin-profit-calculator), each with worked examples, a FAQ and the coin's live price.
+- The altcoin calculator now fills the live price when you change coin and warns about invalid inputs.
+
+Fixes
+
+- Fixed dropdown lists that were hard to read (light text on a white list) across the whole site.
+
+Data sources
+
+- The coin calculators read the current price from Binance, already on our source list.
+
+v1.26.0
+
+November 29, 2026
+
+## Trading Course Pro, and ebooks now $5.
+
+What's new
+
+- New [Trading Course Pro](https://cryptobolt.io/trading-course-pro) ($6, one time): eleven lessons inside your CryptoBolt account, with two free lessons. It adds a trade journal that finds your leaks (an Edge Report), a risk simulator that can use your journal numbers, annotated win and fail charts and a plan builder with a printable checklist.
+- Both [ebooks](https://cryptobolt.io/ebook) are now $5 (previously $9).
+
+Fixes
+
+- No fixes in this release.
+
+Data sources
+
+- No change. Course progress and journal entries are stored in your CryptoBolt account.
+
+v1.25.0
+
+November 27, 2026
+
+## Richer articles, a course certificate and deeper lessons.
+
+What's new
+
+- All twenty articles gained an at-a-glance box, jump links, interactive “try the numbers” widgets, a myth-versus-reality card and a short quiz.
+- The landing page has a leverage reality-check slider and “Start here” paths. Worked examples, common mistakes and a rule of thumb were added to the calculators.
+- The [blog](https://cryptobolt.io/blog) and [calculators hub](https://cryptobolt.io/crypto-calculators) have search and category filters.
+- Finish the [free trading course](https://cryptobolt.io/trading-course) to earn a certificate with your name, downloadable as PNG or PDF. Your name and progress stay in your browser.
+- More depth added to the course lessons, with scenario cards.
+
+Fixes
+
+- No fixes in this release.
+
+Data sources
+
+- No change.
+
+v1.24.0
+
+November 25, 2026
+
+## Bot calculators and a strategy backtester.
+
+What's new
+
+- New [grid bot profit calculator](https://cryptobolt.io/grid-bot-profit-calculator) and [DCA bot safety order calculator](https://cryptobolt.io/dca-bot-safety-order-calculator).
+- New [crypto backtester](https://cryptobolt.io/crypto-backtester): seven strategies, up to 5,000 Binance candles, fees, slippage, leverage and liquidation, an automatic 70/30 out-of-sample split, a parameter optimizer, Monte Carlo runs and an optional AI review.
+- The [calculators hub](https://cryptobolt.io/crypto-calculators) lists the new tools.
+
+Fixes
+
+- Tightened titles and descriptions on twelve pages so they say what each page does.
+
+Data sources
+
+- The backtester downloads historical candles from Binance, already on our source list. Funding fees are not modelled in backtests.
+
+v1.23.0
+
+November 22, 2026
+
+## Five free pro trader tools and a Hyperliquid position size calculator.
+
+What's new
+
+- New [Pro Tools page](https://cryptobolt.io/crypto-pro-tools): a trade journal analyzer, a challenge pass-probability simulator, a safe leverage finder, a live slippage checker and a scale-in ladder planner. No signup.
+- New [Hyperliquid position size calculator](https://cryptobolt.io/hyperliquid-position-size-calculator).
+- New article: [the most useful free crypto tools in 2027](https://cryptobolt.io/most-useful-crypto-tools-2027).
+
+Fixes
+
+- Fixed trailing-slash glossary links so they redirect to one address.
+- Strengthened the site's security settings and updated a server dependency (express-rate-limit 8.7.5).
+
+Data sources
+
+- The slippage checker reads live order book depth from Binance, already on our source list. The journal analyzer, simulator and ladder work only on numbers you enter.
+
+v1.22.0
+
+November 18, 2026
+
+## A sharper terminal with a Pro Desk, and an altcoin profit calculator.
+
+What's new
+
+- The [terminal](https://cryptobolt.io/app) has a new Pro Desk: futures intel (basis, funding, open interest, long/short ratios), a live liquidation tape, a funding radar for the most crowded longs and shorts, order flow (volume delta and large trades) and a correlation view.
+- New command palette (Ctrl/Cmd+K or /) and keyboard shortcuts (press ?) to switch coins, timeframes, indicators and panels.
+- New [altcoin profit calculator](https://cryptobolt.io/altcoin-profit-calculator): profit, ROI and break-even for spot trades, with fees included.
+
+Fixes
+
+- Removed little-used terminal panels. Portfolio tracking and futures positions now live on the Trade page.
+- Fixed the terminal clipping at the right edge on narrow phone screens.
+
+Data sources
+
+- The Pro Desk uses Binance's free public spot and futures data, already on our source list. No new source.
+
+v1.21.0
+
+November 17, 2026
+
+## Two ebooks, a language selector and watch pages for every video.
+
+What's new
+
+- New [ebooks page](https://cryptobolt.io/ebook) with two 160-page PDF guides: *Crypto Clarity* (crypto basics to risk management) and *Candlestick Patterns* (all 77 patterns with crypto notes). Each has a free sample and an order button.
+- Language selector on the landing page: ten languages, remembered between visits. The terminal and account pages are never translated.
+- Every video now has its own watch page, and the [videos page](https://cryptobolt.io/videos) is a gallery that links to them. The new [position sizing video](https://cryptobolt.io/position-sizing-1-percent-rule-video) is included.
+- Softer motion across the public pages: scroll progress bar, card hover effects and page fades. All of it switches off if your device asks for reduced motion.
+
+Fixes
+
+- Fixed the [glossary](https://cryptobolt.io/glossary) returning an access error for some visitors.
+- Fixed navigation links wrapping and overflowing at tablet widths.
+- Corrected video upload dates that search engines flagged as invalid.
+
+Data sources
+
+- No change.
+
 v1.20.0
 
 November 15, 2026
