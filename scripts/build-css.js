@@ -58,6 +58,17 @@ const BUNDLES = {
     'page-extras.css',
   ],
   // ai.html
+  // Landing page only: same cascade as bundle-marketing.css, pruned against index.html alone.
+  'bundle-index.css': [
+    'tailwind.css',
+    'styles.css',
+    'ui-elevate.css',
+    'home.css',
+    'live.css',
+    'article-extras.css',
+    'home-extras.css',
+    'page-extras.css',
+  ],
   'bundle-ai.css': [
     'tailwind.css',
     'styles.css',

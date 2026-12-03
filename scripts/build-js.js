@@ -83,6 +83,21 @@ const BUNDLES = {
     '26-exchange-compare.js',
   ],
   // trade.html
+  // Landing page only: its deferred marketing scripts, in the original tag order, minified into one request.
+  'bundle-index.js': [
+    'lucide-slim.js',
+    'icons-init.js',
+    'marketing-motion.js',
+    'index-ticker-ribbon.js',
+    'index-ai-status.js',
+    'cookie-consent.js',
+    'live.js',
+    'engage.js',
+    'home-extras.js',
+    'mobile-nav.js',
+    'webmcp.js',
+    'lang-switcher.js',
+  ],
   'bundle-trade.js': [
     '00-config.js',
     '16-paper-trading.js',

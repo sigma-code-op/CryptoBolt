@@ -40,6 +40,7 @@ test('every public page loads webmcp.js and advertises its Markdown twin', () =>
   const pages = readdirSync(new URL('..', import.meta.url)).filter((f) => f.endsWith('.html') && f !== '404.html');
   for (const p of pages) {
     const html = readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-    assert.match(html, /js\/webmcp\.js/, p);
+    // index.html ships webmcp.js inside its minified landing-page bundle (see scripts/build-js.js)
+    assert.match(html, /js\/webmcp\.js|js\/dist\/bundle-index\.js/, p);
   }
 });

@@ -42,6 +42,7 @@ What's new
 
 - New coin profit calculators: [FET](https://cryptobolt.io/fet-profit-calculator), [NEAR](https://cryptobolt.io/near-profit-calculator), [ANKR](https://cryptobolt.io/ankr-profit-calculator) and [Dogecoin](https://cryptobolt.io/dogecoin-profit-calculator), each with worked examples, a FAQ and the coin's live price.
 - The altcoin calculator now fills the live price when you change coin and warns about invalid inputs.
+- Faster, steadier landing page: the page loads one smaller stylesheet and one minified script bundle, the ebook cover is a lighter WebP image, and the top menu no longer jumps while the page loads.
 
 Fixes
 

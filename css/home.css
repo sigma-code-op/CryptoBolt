@@ -946,3 +946,12 @@ main:focus { outline: none; }
 .mk-lang-menu li:hover, .mk-lang-menu li:focus { background: rgba(79,216,232,.14); color: #fff !important; }
 .mk-lang-menu li[aria-selected="true"] { color: #4fd8e8 !important; }
 @media (max-width: 880px) { .mk-lang-menu { position: fixed; top: 64px; inset-inline-end: 12px; inset-inline-start: auto; } }
+
+/* ---- Layout-shift guards (CLS) ----
+   The language picker is revealed by JS after load (its [hidden] attribute is forced to display:none by Tailwind's preflight);
+   a placeholder pseudo-element holds its slot until then so the nav doesn't jump.
+   The ticker time text and the arrow icon get fixed boxes for the same reason. */
+.mk-nav-cta:has(> .mk-lang[hidden])::before { content: ""; flex: none; width: 66px; height: 38px; }
+@media (max-width: 440px) { .mk-nav-cta:has(> .mk-lang[hidden])::before { width: 38px; } }
+#mk-ticker-updated { display: inline-block; min-width: 137px; text-align: right; }
+i[data-lucide].mk-btn-icon { display: inline-block; width: 15px; height: 15px; }
