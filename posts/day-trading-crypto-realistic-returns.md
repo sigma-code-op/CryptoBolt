@@ -7,20 +7,22 @@ readtime: 6 min read
 emoji: 🎲
 color: rgba(248,113,113,.08)
 summary: What research on day traders shows about win rates and returns, why a "$1000 in a day" goal is the wrong frame, and what the profitable minority do.
-card_summary: "Make $1000 a day" is everywhere. Here's what peer-reviewed research on day traders actually found — and a more honest way to test a strategy first.
+card_summary: "Make $1000 a day" is everywhere. Here's what published research on day traders actually found — and a more honest way to test a strategy first.
 keywords: how much can you realistically make day trading crypto, is day trading crypto profitable, day trading crypto income, realistic day trading returns, can you make 1000 a day trading crypto, day trading crypto success rate
-updated: 2026-10-04
+updated: 2026-12-03
 related: 1000-dollar-day-trap, spot-vs-futures, funding-rate-explained
 ---
 Search "day trading crypto" and you'll find no shortage of people implying you can turn a small account into $1000 a day if you just learn the right setup. It's worth pausing on that claim before acting on it, because it isn't a matter of opinion — it's been studied directly, repeatedly, across different markets, and the results are consistent.
 
 ## What the research actually found
 
-Day trading isn't crypto-specific, and most of the rigorous data comes from stock and futures markets rather than crypto exchanges — but the studies are large, and the pattern is remarkably stable across countries and time periods.
+Day trading isn't crypto-specific, and most of the rigorous data comes from stock and futures markets rather than crypto exchanges — but the studies are large, and they point the same way in both countries.
 
-- A study of everyone who began day trading Brazilian equity-index futures between 2013 and 2015 found that among those who kept trading for more than 300 days, 97% lost money, and only about 1% earned more than the local minimum wage.
-- An analysis of over 360,000 individual day traders in Taiwan, spanning more than a decade of complete market data, found that more than 80% lost money and less than 1% were able to earn consistent, fee-adjusted profits.
-- A separate five-year tracking study found that around 40% of new day traders quit within their first month, and roughly 93% had stopped trading entirely within five years.
+- A study by Chague, De-Losso and Giovannetti of everyone who began day trading Brazilian equity-index futures between 2013 and 2015 found that, among those who kept going for more than 300 days, 97% lost money, and only about 1% earned more than the local minimum wage.
+- Barber, Lee, Liu and Odean analysed every day trader on the Taiwan Stock Exchange from 1992 to 2006, roughly 450,000 people in an average year, and found that fewer than 1% could predictably earn positive returns after fees.
+- A follow-up on the same Taiwanese data (Barber, Lee, Liu, Odean and Zhang) found that more than 75% of day traders quit within two years, and that those who lost money were more likely to quit than those who made it.
+
+The full references are in the sources list at the end of this article.
 
 None of this is a crypto-specific curse. Crypto arguably stacks the odds worse in some respects — wider spreads on smaller pairs, 24/7 markets that erode discipline and sleep, and funding costs on leveraged futures positions that traditional day traders studied above didn't have to pay. There's no strong reason to expect crypto day trading beats these numbers, and some reasons to expect it doesn't.
 
@@ -73,3 +75,11 @@ For a look at why the headline numbers hook people in the first place, read [why
 This isn't financial advice, and nothing here predicts what any specific trade will do — it's a summary of what the published research on day traders has found, and a more realistic starting point than a dollar figure pulled from a headline.
 
 [Practice with real market data, zero real risk →](trade)
+
+## Sources
+
+- Chague, F., De-Losso, R. and Giovannetti, B. (2020). [Day Trading for a Living?](https://ssrn.com/abstract=3423101) SSRN working paper 3423101, Fundação Getulio Vargas.
+- Barber, B., Lee, Y.-T., Liu, Y.-J. and Odean, T. (2014). [The cross-section of speculator skill: Evidence from day trading](https://escholarship.org/uc/item/7k75v0qx). Journal of Financial Markets, 18, 1-24.
+- Barber, B., Lee, Y.-T., Liu, Y.-J., Odean, T. and Zhang, K. (2020). [Learning, Fast or Slow](https://ideas.repec.org/a/oup/rasset/v10y2020i1p61-93..html). Review of Asset Pricing Studies, 10(1), 61-93.
+
+These studies cover stock and futures markets, not crypto, which is why the article treats them as the closest rigorous evidence rather than a crypto-specific measurement.

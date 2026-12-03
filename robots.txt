@@ -11,4 +11,23 @@ Disallow: /
 User-agent: GeedoShopProductFinder
 Disallow: /
 
+# AI assistants that fetch pages to answer a person's question or to cite a source. Explicitly allowed.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 Sitemap: https://cryptobolt.io/sitemap.xml

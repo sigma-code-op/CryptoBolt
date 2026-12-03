@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/funding-rate-explained
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-09-16 · Last reviewed 2026-12-03
+
 ## At a glance
 
 - Funding is a payment between traders on perpetual contracts, not a fee paid to the exchange.
@@ -82,6 +84,13 @@ Funding settles on a fixed schedule, every eight hours on many venues (some cont
 
 **Go deeper.** Chapter 14 of our 160-page ebook [Crypto Clarity](https://cryptobolt.io/ebook) covers futures, leverage and liquidation, with worked examples and self-test questions. A free 16-page sample is available on the [ebook page](https://cryptobolt.io/ebook).
 
+## Sources
+
+- Binance Support, [Introduction to Binance Futures Funding Rates](https://www.binance.com/en/support/faq/360033525031): how funding works on Binance perpetual contracts.
+- Binance Support, [Important Updates on Funding Rate Settlement Frequency of USDⓈ-M Perpetual Contracts](https://www.binance.com/en/support/announcement/3243c81a35bd4f0c86a37315c3dc96cc) (2025-05-02): an example of an exchange changing a contract's funding interval.
+
+Funding intervals and caps differ by contract and can change, so always check the interval shown on your exchange before using the examples above.
+
 ### Myth
 
 Positive funding means the market is bullish and price must go up.
@@ -93,6 +102,10 @@ Positive funding means longs outnumber shorts. Crowded longs can be the fuel for
 ## Quick check
 
 Funding is positive. Who pays whom?
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 Keep reading
 

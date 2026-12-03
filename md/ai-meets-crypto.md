@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/ai-meets-crypto
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-09-11 · Last reviewed 2026-10-04
+
 ## At a glance
 
 - AI is most useful as an analyst: summarising, flagging and explaining data you can check.
@@ -88,6 +90,10 @@ A model cannot see the future and can be tricked by text it reads. Autonomy with
 ## Quick check
 
 Which is the safest first use of AI in crypto?
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 Keep reading
 

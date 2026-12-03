@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/dollar-cost-averaging-crypto
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-11-08 · Last reviewed 2026-11-08
+
 ## At a glance
 
 - DCA is a rule about when you buy, not about what is worth buying.
@@ -97,6 +99,10 @@ DCA protects you from regret about timing. If the asset keeps falling, you keep 
 ## Quick check
 
 You buy $100 at $10 and $100 at $5. What is your average cost per coin?
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 Keep reading
 

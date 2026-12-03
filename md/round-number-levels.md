@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/round-number-levels
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-09-11 · Last reviewed 2026-11-15
+
 ## At a glance
 
 - Round numbers matter because orders cluster there, not because the digits are special.
@@ -116,6 +118,10 @@ Levels get absorbed all the time. If buyers run out, price goes through and the 
 ## Quick check
 
 Why do round numbers sometimes act as support or resistance?
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 Keep reading
 

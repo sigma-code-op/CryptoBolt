@@ -16,7 +16,7 @@
     <title>{{META_TITLE}} | CryptoBolt</title>
     <meta name="description" content="{{SUMMARY}}">
     <meta name="keywords" content="{{KEYWORDS}}">
-    <meta name="author" content="CryptoBolt">
+    <meta name="author" content="Harman">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://cryptobolt.io/{{SLUG}}">
     <link rel="alternate" type="text/markdown" href="https://cryptobolt.io/md/{{SLUG}}.md">
@@ -68,7 +68,7 @@
       "dateModified": "{{UPDATED_DATE}}",
       "articleSection": "{{JSON_SECTION}}",
       "wordCount": {{WORD_COUNT}},
-      "author": { "@type": "Organization", "name": "CryptoBolt", "url": "https://cryptobolt.io/" },
+      "author": { "@type": "Person", "name": "Harman", "jobTitle": "Founder & Developer", "url": "https://cryptobolt.io/about" },
       "publisher": {
         "@type": "Organization",
         "name": "CryptoBolt",
@@ -87,11 +87,12 @@
       ]
     }
     </script>
+{{FAQ_SCHEMA}}
 
     <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="css/dist/bundle-marketing.css?v=20261202">
+        <link rel="stylesheet" href="css/dist/bundle-marketing.css?v=20261203">
 </head>
 <body class="mk">
 <a class="mk-skip" href="#main">Skip to main content</a>
@@ -148,9 +149,14 @@
 </header>
 
 <article class="mk-article" id="{{SLUG}}">
+<p class="tr-byline">By <a href="about">Harman</a>, founder and developer of CryptoBolt · Published <time datetime="{{DATE}}">{{DATE}}</time> · Last reviewed <time datetime="{{UPDATED_DATE}}">{{UPDATED_DATE}}</time></p>
 {{EXTRAS_TOP}}
 {{BODY_HTML}}
 {{EXTRAS_BOTTOM}}
+<aside class="tr-box" aria-label="About the author and this article">
+<p class="tr-line"><strong>Written and maintained by <a href="about">Harman</a></strong>, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.</p>
+<p class="tr-sub">Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the <a href="editorial-policy">editorial policy</a>. Found a mistake? <a href="contact">Tell us</a>.</p>
+</aside>
 </article>
 
 <section class="mk-section" aria-labelledby="related-heading">

@@ -2,7 +2,7 @@ title: Reading the Fear & Greed index without overreacting to it
 meta_title: Crypto Fear & Greed Index: How to Read It
 og_title: Fear & Greed Index Explained: How to Read It Without Overreacting
 date: 2026-08-24
-updated: 2026-11-15
+updated: 2026-12-03
 section: Sentiment
 readtime: 4 min read
 emoji: 😨
@@ -103,3 +103,9 @@ No. This is educational content about how an indicator works, not a recommendati
 - [Glossary](glossary): definitions for volatility, dominance and other terms used here.
 
 [See the live Fear & Greed reading in the terminal →](app)
+
+## Sources
+
+- Alternative.me, [Crypto Fear & Greed Index](https://alternative.me/crypto/fear-and-greed-index/): the daily score and the provider's own description of its inputs. CryptoBolt only displays this number and does not compute it.
+
+Other providers publish their own fear and greed indexes with different methods, so readings can differ on the same day.

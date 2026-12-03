@@ -56,6 +56,7 @@ const BUNDLES = {
     'article-extras.css',
     'home-extras.css',
     'page-extras.css',
+    'trust.css',
   ],
   // ai.html
   // Landing page only: same cascade as bundle-marketing.css, pruned against index.html alone.
@@ -68,6 +69,7 @@ const BUNDLES = {
     'article-extras.css',
     'home-extras.css',
     'page-extras.css',
+    'trust.css',
   ],
   'bundle-ai.css': [
     'tailwind.css',

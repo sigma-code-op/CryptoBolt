@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/how-to-read-an-order-book
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-11-05 · Last reviewed 2026-11-05
+
 ## At a glance
 
 - The book lists resting buy orders (bids) and sell orders (asks) at each price.
@@ -100,6 +102,10 @@ Orders can be pulled at any moment. A wall is a hint of interest, and it may van
 ## Quick check
 
 Asks: 2 coins at $100.00 and 3 at $100.10. You market-buy 4 coins. What is your average price?
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 Keep reading
 

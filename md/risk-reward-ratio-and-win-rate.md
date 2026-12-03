@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/risk-reward-ratio-and-win-rate
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-11-08 · Last reviewed 2026-11-08
+
 ## At a glance
 
 - Measure results in R, the multiples of what you risked per trade.
@@ -105,6 +107,10 @@ Many small wins can be erased by a few large losses. Win rate only means somethi
 
 What is the break-even win rate when you target 2R and risk 1R?
 
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
+
 Keep reading
 
 ## More from the blog
@@ -133,7 +139,7 @@ Reality Check · 6 min read
 
 ### How much can you realistically make day trading crypto?
 
-"Make $1000 a day" is everywhere. Here's what peer-reviewed research on day traders actually found — and a more honest way to test a strategy first.
+"Make $1000 a day" is everywhere. Here's what published research on day traders actually found — and a more honest way to test a strategy first.
 
 Read the post
 

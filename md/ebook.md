@@ -315,6 +315,10 @@ Can I buy both?
 
 Yes. Send one request naming both books. Each costs $5.
 
+Can I get a refund?
+
+No. These are digital products, so once you have bought one it is yours and the sale is final. That is why each ebook has a free sample you can read first, and you are welcome to ask questions through the contact page before you buy.
+
 What format is it?
 
 A single PDF, designed at a book-like page size that reads well on phones and tablets as well as laptops.

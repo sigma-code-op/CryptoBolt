@@ -145,6 +145,10 @@ FAQ
 
 ## Before you order
 
+Can I get a refund?
+
+No. This is a digital product, so once you have bought it, it is yours and the sale is final. The free first module and the free course are there so you can judge it first, and you can ask questions through the contact page before you buy.
+
 How does the course work?
 
 It is an online course inside your free CryptoBolt account: 11 lessons with worked examples and annotated charts, 37 quiz questions, and a toolkit of three tools: a trade journal with an Edge Report, a risk simulator and a plan builder. Your progress, notes and trades are saved to your account. It works on your phone or computer, any time.

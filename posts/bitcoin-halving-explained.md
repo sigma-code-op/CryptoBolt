@@ -76,3 +76,9 @@ The useful way to hold this is simple: the halving is a scheduled, known change 
 The halving is a useful fact for understanding Bitcoin's monetary design and miner economics. It is not a trading signal. If you follow the market around such events, the more practical tools are the ones that measure what is happening now: [volatility](glossary#volatility), the [funding rate](funding-rate-explained), and sentiment gauges like the [Fear & Greed index](fear-and-greed-index). Periods around big narratives tend to bring larger swings, so it is worth knowing your [liquidation price](glossary#liquidation-price) before you use leverage, not after. And if you want to test how you would behave in that kind of market, [paper trading](crypto-paper-trading) on live prices costs nothing. For live Bitcoin data, see the [Bitcoin page](bitcoin).
 
 **Go deeper.** Chapter 3 of our 160-page ebook [Crypto Clarity](ebook) covers how Bitcoin works and where it came from, with worked examples and self-test questions. A free 16-page sample is available on the [ebook page](ebook).
+
+## Sources
+
+- Bitcoin.org, [Vocabulary: halving](https://bitcoin.org/en/vocabulary): the halving as a scheduled reduction of the block subsidy every 210,000 blocks.
+
+Dates for future halvings are estimates, because the schedule is set by block count, not by the calendar.

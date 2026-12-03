@@ -163,5 +163,9 @@ Your progress is saved in this browser only.
 
 Educational content only, not financial advice. Trading carries a high risk of loss. Examples use made-up numbers. See our [editorial policy](https://cryptobolt.io/editorial-policy).
 
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt. Last reviewed 3 December 2026.
+
+This lesson is educational and does not promise profit. Nothing here is financial, investment, legal or tax advice. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
+
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

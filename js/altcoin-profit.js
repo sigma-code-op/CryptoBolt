@@ -114,6 +114,22 @@
             .catch(function () {});
     }
 
+    // ?coin=NEAR (used by the old per-coin page redirects) preselects that coin.
+    function applyCoinFromUrl(coin) {
+        if (!coin || !coin.options || typeof location === 'undefined' || typeof URLSearchParams === 'undefined') return;
+        var want = String(new URLSearchParams(location.search).get('coin') || '').toUpperCase();
+        if (!/^[A-Z0-9]{2,10}$/.test(want)) return;
+        for (var i = 0; i < coin.options.length; i++) {
+            var sym = String(coin.options[i].getAttribute('data-sym') || '').toUpperCase();
+            if (sym === want) {
+                coin.selectedIndex = i;
+                setText('ap-out-coin', coin.options[i].getAttribute('data-sym') || '');
+                loadLivePrice(coin.options[i].getAttribute('data-sym') || '');
+                return;
+            }
+        }
+    }
+
     function init() {
         if (!$('ap-amount')) return;
         var ids = ['ap-amount', 'ap-buy', 'ap-sell', 'ap-fee', 'ap-target'];
@@ -132,6 +148,7 @@
                 loadLivePrice(opt ? (opt.getAttribute('data-sym') || '') : '');
             });
         }
+        applyCoinFromUrl(coin);
         calc();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

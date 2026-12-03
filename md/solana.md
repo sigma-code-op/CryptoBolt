@@ -188,5 +188,9 @@ Understand the mechanics behind different SOL trade setups.
 
 Link: https://cryptobolt.io/spot-vs-futures
 
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt. Last reviewed 3 December 2026.
+
+Prices are read live from Binance and can be delayed or wrong; check the exchange before acting. Nothing here is financial, investment, legal or tax advice. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
+
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

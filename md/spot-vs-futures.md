@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/spot-vs-futures
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-08-24 · Last reviewed 2026-10-09
+
 ## At a glance
 
 - Spot means you own the coin. Perpetual futures mean you hold a leveraged contract on its price.
@@ -96,6 +98,10 @@ Futures add liquidation, funding and the risk of losing everything you posted, w
 
 You hold a 10x long and price falls about 10%. What most likely happens?
 
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
+
 Keep reading
 
 ## More from the blog
@@ -114,7 +120,7 @@ Reality Check · 6 min read
 
 ### How much can you realistically make day trading crypto?
 
-"Make $1000 a day" is everywhere. Here's what peer-reviewed research on day traders actually found — and a more honest way to test a strategy first.
+"Make $1000 a day" is everywhere. Here's what published research on day traders actually found — and a more honest way to test a strategy first.
 
 Read the post
 

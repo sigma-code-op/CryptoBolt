@@ -166,7 +166,7 @@ Reality Check · 6 min read
 
 ## How much can you realistically make day trading crypto?
 
-"Make $1000 a day" is everywhere. Here's what peer-reviewed research on day traders actually found — and a more honest way to test a strategy first.
+"Make $1000 a day" is everywhere. Here's what published research on day traders actually found — and a more honest way to test a strategy first.
 
 Read the post
 

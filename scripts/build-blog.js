@@ -178,7 +178,10 @@ function escapeAttr(text) {
 function inlineMarkdown(text) {
   return text
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, text, href) =>
+      /^https?:\/\//.test(href)
+        ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`
+        : `<a href="${href}">${text}</a>`);
 }
 
 function slugify(text) {
@@ -420,6 +423,21 @@ function renderExtrasBottom(slug) {
   return out.join('\n');
 }
 
+function renderFaqSchema(body) {
+  const m = body.match(/^## Frequently asked questions\s*\r?\n([\s\S]*?)(?=^## |\s*$(?![\s\S]))/m);
+  if (!m) return '';
+  const items = [];
+  const re = /^### (.+?)\r?\n+([\s\S]*?)(?=^### |(?![\s\S]))/gm;
+  let q;
+  while ((q = re.exec(m[1]))) {
+    const answer = q[2].replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`>]/g, '').replace(/\s+/g, ' ').trim();
+    if (answer) items.push({ '@type': 'Question', name: q[1].replace(/[*_`]/g, '').trim(), acceptedAnswer: { '@type': 'Answer', text: answer } });
+  }
+  if (items.length < 2) return '';
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items }, null, 2).replace(/</g, '\\u003c');
+  return '    <script type="application/ld+json">\n' + json + '\n    </script>';
+}
+
 function renderPostPage(template, post, related) {
   const relatedHtml = related
     .map((p) => renderBlogCard(p, 'h3'))
@@ -467,6 +485,8 @@ function renderPostPage(template, post, related) {
     .join(post.updated)
     .split('{{WORD_COUNT}}')
     .join(String(wordCount(post.body)))
+    .split('{{FAQ_SCHEMA}}')
+    .join(renderFaqSchema(post.body))
     .split('{{EXTRAS_TOP}}')
     .join(renderExtrasTop(post.slug, markdownToHtml(post.body)))
     .split('{{EXTRAS_BOTTOM}}')
@@ -496,7 +516,7 @@ function renderBlogSchema(posts) {
           `https://cryptobolt.io/${p.slug}`
         )},`,
         `          "datePublished": ${JSON.stringify(p.date)},`,
-        '          "author": { "@type": "Organization", "name": "CryptoBolt" }',
+        '          "author": { "@type": "Person", "name": "Harman", "url": "https://cryptobolt.io/about" }',
         '        }',
       ].join('\n')
     )
@@ -509,6 +529,7 @@ function renderBlogSchema(posts) {
     '  "@type": "Blog",',
     '  "name": "CryptoBolt Blog",',
     '  "url": "https://cryptobolt.io/blog.html",',
+    '  "publisher": { "@type": "Organization", "name": "CryptoBolt", "url": "https://cryptobolt.io/" },',
     '  "description": "Short, practical notes from CryptoBolt on reading the Fear & Greed index, spot vs futures mechanics, and how the AI research pass stays grounded in real data.",',
     '  "blogPost": [',
     entries,

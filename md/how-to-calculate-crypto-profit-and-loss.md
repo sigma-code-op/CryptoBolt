@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/how-to-calculate-crypto-profit-and-loss
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-11-08 · Last reviewed 2026-11-08
+
 ## At a glance
 
 - Fees apply on both entry and exit, so the break-even price is above your entry.
@@ -120,6 +122,10 @@ After fees (and spread, and funding on futures) the break-even is higher than yo
 ## Quick check
 
 With 0.1% fee on both the buy and the sell, roughly how much must price rise to break even?
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 Keep reading
 

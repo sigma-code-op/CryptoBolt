@@ -160,51 +160,11 @@ Free tool · no signup
 
 ### Profit calculator by coin
 
-Net profit, ROI and break-even for FET, NEAR, ANKR and any coin.
+Crypto profit calculator: net profit, ROI and break-even for FET, NEAR, ANKR, DOGE and more.
 
 Open calculator
 
 Link: https://cryptobolt.io/altcoin-profit-calculator
-
-Free tool · no signup
-
-### FET profit calculator
-
-Net profit, ROI and break-even for Fetch.ai / ASI token.
-
-Open calculator
-
-Link: https://cryptobolt.io/fet-profit-calculator
-
-Free tool · no signup
-
-### NEAR profit calculator
-
-Net profit, ROI and break-even for NEAR Protocol.
-
-Open calculator
-
-Link: https://cryptobolt.io/near-profit-calculator
-
-Free tool · no signup
-
-### ANKR profit calculator
-
-Net profit, ROI and break-even for Ankr.
-
-Open calculator
-
-Link: https://cryptobolt.io/ankr-profit-calculator
-
-Free tool · no signup
-
-### DOGE profit calculator
-
-Net profit, ROI and break-even for Dogecoin.
-
-Open calculator
-
-Link: https://cryptobolt.io/dogecoin-profit-calculator
 
 Free tool · no signup
 

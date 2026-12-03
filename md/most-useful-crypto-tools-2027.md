@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/most-useful-crypto-tools-2027
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-11-22 · Last reviewed 2026-11-22
+
 ## At a glance
 
 - The five tools cover edge, leverage safety, challenge odds, order cost and scaling in.
@@ -188,6 +190,10 @@ Tools measure risk and cost. An edge still has to exist in the strategy, and the
 ## Quick check
 
 In the safe-leverage table, what happens to the maximum safe leverage as the stop gets wider?
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 Keep reading
 

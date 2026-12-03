@@ -92,7 +92,11 @@ Trust and independence
 
 ### Free to use
 
-The terminal, calculators, guides and paper trading are free. The site shows ads on some article and calculator pages, and sells one paid product, the [Crypto Clarity ebook](https://cryptobolt.io/ebook).
+The terminal, calculators, guides and paper trading are free. The site shows ads on some article and calculator pages, and sells its own digital products: two [ebooks](https://cryptobolt.io/ebook) and an online [trading course](https://cryptobolt.io/trading-course-pro). Neither the ads nor the products change what the free pages say.
+
+### Who runs it
+
+CryptoBolt is operated by Harman, an individual based in Pakistan (see the [terms](https://cryptobolt.io/terms)). It is an independent project: it is not an exchange, broker or financial adviser, and it never holds or moves your money. Payments for the ebooks and course are handled by email, all sales are final (digital products, no refunds), so ask through the [contact page](https://cryptobolt.io/contact) if you want to check anything before you buy.
 
 ### Written with care
 

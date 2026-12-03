@@ -1,2 +1,5 @@
 Contact: mailto:info@cryptobolt.io
 Expires: 2027-09-06T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://cryptobolt.io/.well-known/security.txt
+Policy: https://cryptobolt.io/editorial-policy

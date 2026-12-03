@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/1000-dollar-day-trap
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-09-18 · Last reviewed 2026-10-04
+
 ## At a glance
 
 - A single screenshot shows the best day, not the average one.
@@ -103,6 +105,10 @@ One day is one sample. Without the account size, the leverage and every losing d
 
 A post shows +$1,000 in one day on a $2,000 account. What was the return that day?
 
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
+
 Keep reading
 
 ## More from the blog
@@ -111,7 +117,7 @@ Reality Check · 6 min read
 
 ### How much can you realistically make day trading crypto?
 
-"Make $1000 a day" is everywhere. Here's what peer-reviewed research on day traders actually found — and a more honest way to test a strategy first.
+"Make $1000 a day" is everywhere. Here's what published research on day traders actually found — and a more honest way to test a strategy first.
 
 Read the post
 

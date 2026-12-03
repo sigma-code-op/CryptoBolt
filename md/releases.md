@@ -32,6 +32,23 @@ Behind-the-scenes tweaks are left out so the list stays useful.
 
 [Suggest a feature](https://cryptobolt.io/contact)
 
+v1.28.0
+
+December 3, 2026
+
+## Sources, bylines and a clearer operator page.
+
+What's new
+
+- Every article now has a byline, a publish and last-reviewed date, and an author box that states the author is not a licensed adviser and how ads and products are separated from the content.
+- Articles that cite research now end with a Sources list linking the original papers or provider pages. Calculators, lessons and video pages show who maintains them and when they were last reviewed.
+- The About page, Terms (new section 8) and Editorial policy now say who operates CryptoBolt, how the ebooks and course are sold, and how citations are handled.
+
+Fixes
+
+- Corrected the day-trading article: statistics now match the cited studies, and one figure that could not be verified at its source was removed.
+- The four near-duplicate coin calculators (FET, NEAR, ANKR, Dogecoin) are merged into the [altcoin profit calculator](https://cryptobolt.io/altcoin-profit-calculator); the old addresses redirect there with the coin preselected.
+
 v1.27.0
 
 December 2, 2026
@@ -40,7 +57,7 @@ December 2, 2026
 
 What's new
 
-- New coin profit calculators: [FET](https://cryptobolt.io/fet-profit-calculator), [NEAR](https://cryptobolt.io/near-profit-calculator), [ANKR](https://cryptobolt.io/ankr-profit-calculator) and [Dogecoin](https://cryptobolt.io/dogecoin-profit-calculator), each with worked examples, a FAQ and the coin's live price.
+- New coin profit calculators: [FET](https://cryptobolt.io/altcoin-profit-calculator?coin=FET), [NEAR](https://cryptobolt.io/altcoin-profit-calculator?coin=NEAR), [ANKR](https://cryptobolt.io/altcoin-profit-calculator?coin=ANKR) and [Dogecoin](https://cryptobolt.io/altcoin-profit-calculator?coin=DOGE), each with worked examples, a FAQ and the coin's live price.
 - The altcoin calculator now fills the live price when you change coin and warns about invalid inputs.
 - Faster, steadier landing page: the page loads one smaller stylesheet and one minified script bundle, the ebook cover is a lighter WebP image, and the top menu no longer jumps while the page loads.
 

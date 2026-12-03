@@ -9,7 +9,7 @@ color: rgba(74,222,128,.08)
 summary: What the crypto funding rate on a perpetual contract measures, why it flips positive and negative, and how to read it alongside open interest.
 card_summary: The small percentage next to every perpetual contract quietly tells you which side of the market is crowded — here's how to actually read it.
 keywords: crypto funding rate, funding rate explained, perpetual futures funding, positive vs negative funding rate, funding rate arbitrage, crypto funding rate history
-updated: 2026-10-09
+updated: 2026-12-03
 related: spot-vs-futures, fear-and-greed-index, why-we-dont-predict-crypto-prices
 ---
 Open any [perpetual futures](glossary#perpetual-futures) contract and there's a small percentage sitting next to the price, updating every few hours. Most traders glance past it. It's worth slowing down on, because the [funding rate](glossary#funding-rate) is one of the few numbers on the screen that tells you what other traders are actually positioned for, not just where price has been.
@@ -73,3 +73,10 @@ Funding settles on a fixed schedule, every eight hours on many venues (some cont
 [See live funding rates next to open interest in the terminal →](app)
 
 **Go deeper.** Chapter 14 of our 160-page ebook [Crypto Clarity](ebook) covers futures, leverage and liquidation, with worked examples and self-test questions. A free 16-page sample is available on the [ebook page](ebook).
+
+## Sources
+
+- Binance Support, [Introduction to Binance Futures Funding Rates](https://www.binance.com/en/support/faq/360033525031): how funding works on Binance perpetual contracts.
+- Binance Support, [Important Updates on Funding Rate Settlement Frequency of USDⓈ-M Perpetual Contracts](https://www.binance.com/en/support/announcement/3243c81a35bd4f0c86a37315c3dc96cc) (2025-05-02): an example of an exchange changing a contract's funding interval.
+
+Funding intervals and caps differ by contract and can change, so always check the interval shown on your exchange before using the examples above.

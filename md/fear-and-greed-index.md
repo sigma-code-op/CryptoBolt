@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/fear-and-greed-index
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-08-24 · Last reviewed 2026-12-03
+
 ## At a glance
 
 - The index is a mood gauge built from several market inputs, not a forecast.
@@ -105,6 +107,12 @@ No. This is educational content about how an indicator works, not a recommendati
 
 [See the live Fear & Greed reading in the terminal →](https://cryptobolt.io/app)
 
+## Sources
+
+- Alternative.me, [Crypto Fear & Greed Index](https://alternative.me/crypto/fear-and-greed-index/): the daily score and the provider's own description of its inputs. CryptoBolt only displays this number and does not compute it.
+
+Other providers publish their own fear and greed indexes with different methods, so readings can differ on the same day.
+
 ### Myth
 
 Extreme fear means it is time to buy.
@@ -116,6 +124,10 @@ Extreme fear can last for weeks while price keeps falling. It is context that so
 ## Quick check
 
 The index reads 15 and price is still making new lows on rising volume. What does that most likely suggest?
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 Keep reading
 

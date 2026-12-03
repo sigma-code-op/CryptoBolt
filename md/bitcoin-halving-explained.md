@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/bitcoin-halving-explained
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-11-05 · Last reviewed 2026-11-05
+
 ## At a glance
 
 - Roughly every 210,000 blocks (about four years) the reward for mining a block is cut in half.
@@ -90,6 +92,12 @@ The halving is a useful fact for understanding Bitcoin's monetary design and min
 
 **Go deeper.** Chapter 3 of our 160-page ebook [Crypto Clarity](https://cryptobolt.io/ebook) covers how Bitcoin works and where it came from, with worked examples and self-test questions. A free 16-page sample is available on the [ebook page](https://cryptobolt.io/ebook).
 
+## Sources
+
+- Bitcoin.org, [Vocabulary: halving](https://bitcoin.org/en/vocabulary): the halving as a scheduled reduction of the block subsidy every 210,000 blocks.
+
+Dates for future halvings are estimates, because the schedule is set by block count, not by the calendar.
+
 ### Myth
 
 A halving makes the price go up automatically.
@@ -101,6 +109,10 @@ It slows new issuance on a schedule everyone already knows. Price depends on dem
 ## Quick check
 
 About how many blocks separate two Bitcoin halvings?
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 Keep reading
 

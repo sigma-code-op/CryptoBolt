@@ -27,8 +27,12 @@ CryptoBolt is an independent, self-funded project built and maintained by one pe
 - We explain mechanics (how a funding rate, a stop-loss or a liquidity pool works) rather than predict prices. We do not publish price targets or tell readers what to buy or sell.
 - Numbers in examples are calculated, not estimated, and are re-checked when a page is updated. Examples are labelled as illustrations, not historical results.
 - Claims about how an exchange or protocol works are based on its public documentation. Rules and fees change, so pages tell you to confirm the current terms with your exchange.
-- Pages show the date they were last reviewed. When we find an error we correct it and, for material changes, record it in the [changelog](https://cryptobolt.io/releases).
+- Pages show the date they were last reviewed. When we find an error we correct it and, for material changes, record it in the [changelog](https://cryptobolt.io/releases). "Last reviewed" means the formulas, figures and links on the page were checked against the calculators' automated tests and the cited sources on that date, not that the page was rewritten.
 - Some drafting and coding uses AI assistance. Every figure and formula is verified by calculation and testing, and the pages are reviewed by a person before they are published.
+
+## Sources and citations
+
+When an article states a statistic or describes research, we name the authors and link to the original paper or the provider's own page in a "Sources" list at the end of the article, and we state what the source does not cover (for example, that day-trading studies are about stock and futures markets, not crypto). Where we could not verify a figure at its source, we remove it rather than keep it. Secondary websites are not used as the only source for a statistic.
 
 ## Data sources
 
@@ -36,7 +40,7 @@ Live prices, funding rates and open interest come from Binance public market-dat
 
 ## Independence and advertising
 
-CryptoBolt shows Google AdSense advertising on some content pages to cover running costs. Advertisers do not influence what is written, and we do not accept payment to review, rank or recommend a coin, exchange or product. Where a page links to a third-party service, the link is there because it is relevant to the topic, and any commercial relationship is stated on that page.
+CryptoBolt shows Google AdSense advertising on some content pages to cover running costs. Advertisers do not influence what is written, and we do not accept payment to review, rank or recommend a coin, exchange or product. CryptoBolt also sells its own ebooks and an online course. They are clearly labelled, are never presented as part of the free tools, and are not used to steer what the free articles recommend. Where a page links to a third-party service, the link is there because it is relevant to the topic, and any commercial relationship is stated on that page.
 
 ## Risk warning
 

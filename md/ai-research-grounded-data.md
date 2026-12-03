@@ -4,6 +4,8 @@
 
 Source: https://cryptobolt.io/ai-research-grounded-data
 
+By [Harman](https://cryptobolt.io/about), founder and developer of CryptoBolt · Published 2026-08-24 · Last reviewed 2026-11-15
+
 ## At a glance
 
 - Pass one gathers live inputs (news, Fear & Greed, funding, multi-timeframe trend) before any writing happens.
@@ -102,6 +104,10 @@ It explains measured conditions. The trade levels come from arithmetic on live d
 ## Quick check
 
 In CryptoBolt's AI research, what produces the entry, stop and target numbers?
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt, an independent project based in Pakistan. The author is not a licensed financial adviser, and nothing here is financial, investment, legal or tax advice.
+
+Figures in worked examples are calculated, and claims about research are linked to the source where one exists. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 Keep reading
 

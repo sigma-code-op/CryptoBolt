@@ -1,6 +1,6 @@
 # Crypto Profit Calculator: FET, NEAR, ANKR, SOL & More
 
-> Free profit calculator for any coin: FET, NEAR, ANKR, SOL, XRP and more. Enter buy price, sell price and fees to see net profit, ROI and break-even.
+> Free crypto profit calculator: net profit, ROI, fees and break-even for FET, NEAR, ANKR, DOGE, SOL, XRP and more. Enter buy price, sell price and fees.
 
 Source: https://cryptobolt.io/altcoin-profit-calculator
 
@@ -32,7 +32,7 @@ Price move (buy to sell)
 
 The prices above are placeholders, not live quotes — type in your own buy and sell prices. Spot trades only; for leverage use the [futures profit calculator](https://cryptobolt.io/crypto-profit-calculator). Excludes taxes, slippage and withdrawal fees. Educational tool, not financial advice.
 
-## How to calculate crypto profit on any coin
+## How to calculate crypto profit and ROI on a coin
 
 The arithmetic is the same for every coin; only the price changes. For a spot trade in dollars:
 
@@ -86,10 +86,10 @@ Pick any of these in the selector above, or choose "Other coin" for anything els
 - **Bitcoin (BTC)** — Largest and most liquid coin, so spreads are tight and fees dominate small trades. [Live BTC page](https://cryptobolt.io/bitcoin).
 - **Ethereum (ETH)** — Second-largest by market value; the ETH/BTC ratio is a common way to judge it against Bitcoin. [Live ETH page](https://cryptobolt.io/ethereum).
 - **Solana (SOL)** — High-throughput smart-contract chain; futures funding and open interest give extra context. [Live SOL page](https://cryptobolt.io/solana).
-- **NEAR Protocol (NEAR)** — Layer-1 smart-contract network; mid-cap, so liquidity is thinner than the top ten. [NEAR profit calculator](https://cryptobolt.io/near-profit-calculator).
-- **Fetch.ai (FET)** — Token tied to AI-agent projects; it trades with AI-sector sentiment and can swing hard. [FET profit calculator](https://cryptobolt.io/fet-profit-calculator).
-- **Ankr (ANKR)** — Infrastructure and staking-services token; small-cap pricing means wider spreads. [ANKR profit calculator](https://cryptobolt.io/ankr-profit-calculator).
-- **Dogecoin (DOGE)** — Liquid, attention-driven meme coin with no maximum supply. [Dogecoin profit calculator](https://cryptobolt.io/dogecoin-profit-calculator).
+- **NEAR Protocol (NEAR)** — Layer-1 smart-contract network; mid-cap, so liquidity is thinner than the top ten. [Open with NEAR selected](https://cryptobolt.io/altcoin-profit-calculator?coin=NEAR).
+- **Fetch.ai (FET)** — Token tied to AI-agent projects; it trades with AI-sector sentiment and can swing hard. [Open with FET selected](https://cryptobolt.io/altcoin-profit-calculator?coin=FET).
+- **Ankr (ANKR)** — Infrastructure and staking-services token; small-cap pricing means wider spreads. [Open with ANKR selected](https://cryptobolt.io/altcoin-profit-calculator?coin=ANKR).
+- **Dogecoin (DOGE)** — Liquid, attention-driven meme coin with no maximum supply. [Open with DOGE selected](https://cryptobolt.io/altcoin-profit-calculator?coin=DOGE).
 - **Celer Network (CELR)** — Cross-chain scaling token; low unit price, so use the extra-decimal price fields.
 
 ## Before you trust a profit number
@@ -206,6 +206,10 @@ What a perpetual position costs or earns in funding.
 Open
 
 Link: https://cryptobolt.io/funding-fee-calculator
+
+**Written and maintained by [Harman](https://cryptobolt.io/about)**, founder and developer of CryptoBolt. Last reviewed 3 December 2026.
+
+The formulas on this page are recomputed by automated tests, and results are estimates for planning, not predictions. Nothing here is financial, investment, legal or tax advice. CryptoBolt shows ads on some pages and sells its own ebooks and course; neither changes what is written. See the [editorial policy](https://cryptobolt.io/editorial-policy). Found a mistake? [Tell us](https://cryptobolt.io/contact).
 
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

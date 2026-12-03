@@ -4,6 +4,8 @@
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
   Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains"
   Header always set X-Frame-Options "SAMEORIGIN"
+  # Header CSP carries only the directives a <meta> CSP cannot (frame-ancestors) plus safe lock-downs; scripts stay governed by each page's own meta CSP.
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
   Header always set Link '</sitemap.xml>; rel="sitemap", </privacy>; rel="privacy-policy"'
 </IfModule>
 
@@ -17,6 +19,10 @@ ErrorDocument 404 /404.html
   Redirect 301 /bitcoin-live-price.html https://cryptobolt.io/bitcoin
   Redirect 301 /ethereum-live-price.html https://cryptobolt.io/ethereum
   Redirect 301 /solana-live-price.html https://cryptobolt.io/solana
+  Redirect 301 /fet-profit-calculator https://cryptobolt.io/altcoin-profit-calculator?coin=FET
+  Redirect 301 /near-profit-calculator https://cryptobolt.io/altcoin-profit-calculator?coin=NEAR
+  Redirect 301 /ankr-profit-calculator https://cryptobolt.io/altcoin-profit-calculator?coin=ANKR
+  Redirect 301 /dogecoin-profit-calculator https://cryptobolt.io/altcoin-profit-calculator?coin=DOGE
 </IfModule>
 
 
@@ -29,6 +35,12 @@ AddType text/markdown .md
 AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Plain http -> https in one hop (skipped when a proxy/CDN already terminated TLS).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteCond %{HTTP_HOST} ^(www\.)?cryptobolt\.io$ [NC]
+  RewriteRule ^ https://cryptobolt.io%{REQUEST_URI} [R=301,L]
+
   # Scraper that made ~150 requests/day from one Latvian subnet (logs 2026-11-22); not a search engine.
   RewriteCond %{HTTP_USER_AGENT} GeedoShopProductFinder [NC]
   RewriteRule ^ - [F,L]

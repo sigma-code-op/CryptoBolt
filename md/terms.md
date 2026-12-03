@@ -4,7 +4,7 @@
 
 Source: https://cryptobolt.io/terms
 
-CryptoBolt (operated by NandLal, Pakistan, "we", "us") is a free market-data and research terminal available at cryptobolt.io. By using this site, you agree to the terms below.
+CryptoBolt (operated by Harman, Pakistan, "we", "us") is a free market-data and research terminal available at cryptobolt.io. By using this site, you agree to the terms below.
 
 ## 1. What the service is
 
@@ -34,11 +34,15 @@ Don't attempt to disrupt, scrape abusively, reverse-engineer for malicious purpo
 
 CryptoBolt is provided "as is" without warranties of any kind. To the maximum extent permitted by law, we are not liable for any losses — financial or otherwise — arising from your use of the site, reliance on displayed data or AI commentary, or third-party service outages.
 
-## 8. Changes
+## 8. Ebooks and course
+
+CryptoBolt also sells its own digital products: ebooks and an online trading course. They are sold by Harman (the operator named above, an individual based in Pakistan). Orders are requested through the [contact page](https://cryptobolt.io/contact) or by email to [info@cryptobolt.io](mailto:info@cryptobolt.io), and payment instructions are sent to you by email. These products are educational, are not financial advice, and do not promise profit. **No refunds:** these are digital products, so once you have bought one it is yours and the sale is final. Read the free sample (or the free lessons) first, and ask us any question before you buy. Everything on the free pages stays free, and buying a product does not change how those pages are written.
+
+## 9. Changes
 
 We may update these terms as the product evolves. Continued use after changes means you accept the updated terms.
 
-## 9. Contact
+## 10. Contact
 
 Questions about these terms: [info@cryptobolt.io](mailto:info@cryptobolt.io) or the [contact form](https://cryptobolt.io/contact).
 

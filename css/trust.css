@@ -1,0 +1,8 @@
+/* Trust blocks: article byline, author/disclosure box, page review line */
+.tr-byline { margin: 0 0 22px; font-size: 13.5px; line-height: 1.6; color: #98a3ad; }
+.tr-byline a { color: #cfd6dc; text-decoration: underline; text-underline-offset: 3px; }
+.tr-box { margin: 34px 0 8px; padding: clamp(16px, 2.4vw, 22px); border-radius: 14px; border: 1px solid #1c232b; background: #0b0f14; }
+.tr-box p { margin: 0; font-size: 14.5px; line-height: 1.65; color: #d3d9de; }
+.tr-box .tr-sub { margin-top: 8px; font-size: 13.5px; color: #98a3ad; }
+.tr-box a { color: #22d3ee; text-decoration: underline; text-underline-offset: 3px; }
+.tr-page { max-width: 1100px; margin: 0 auto; padding: 0 20px 28px; }
