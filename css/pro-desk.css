@@ -206,3 +206,76 @@ html, body { max-width: 100%; overflow-x: clip; }
   #market-heatmap { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   #market-heatmap > * { min-width: 0; padding-left: .2rem; padding-right: .2rem; }
 }
+/* =====================================================================================
+   Phone pass (Dec 2026): header, sign-in state, HUD and tab bar.
+   ===================================================================================== */
+/* 1. The utility `.hidden` lost to the header's `display:inline-flex` rules, so the Sign In button
+      stayed visible after login. Make hidden win for the two auth controls everywhere. */
+#auth-open-btn.hidden, #auth-user-chip.hidden, #cloud-sync-status.hidden { display: none !important; }
+
+/* 2. Header: no giant sticky panel covering the page on phones/tablets */
+@media (max-width: 1023px) {
+  header.cw-app-hdr { position: static !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: linear-gradient(180deg, #151923, #10131a) !important; box-shadow: none !important; border: 1px solid #232937 !important; border-radius: 16px; }
+}
+@media (max-width: 640px) {
+  header.cw-app-hdr { padding: .75rem !important; gap: .65rem !important; margin-bottom: .6rem !important; }
+  header.cw-app-hdr h1 { font-size: 1.35rem; }
+  .cw-app-hdr .cw-hdr-actions { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: .45rem !important; }
+  /* order: search, then the three actions, then the status pill */
+  .cw-app-hdr .cw-hdr-actions > .w-full { order: 0 !important; grid-column: 1 / -1; }
+  .cw-app-hdr .cw-hdr-actions > #pd-cmd-btn { order: 1; }
+  .cw-app-hdr .cw-hdr-actions > #screener-open-btn { order: 2; }
+  .cw-app-hdr .cw-hdr-actions > #auth-open-btn { order: 3; }
+  .cw-app-hdr .cw-hdr-actions > #auth-user-chip { order: 3; grid-column: 1 / -1; }
+  .cw-app-hdr .cw-hdr-actions > div:first-child { order: 4 !important; }
+  .cw-app-hdr .cw-hdr-actions > #pd-cmd-btn,
+  .cw-app-hdr .cw-hdr-actions > #screener-open-btn,
+  .cw-app-hdr .cw-hdr-actions > #auth-open-btn { min-height: 46px !important; font-size: .72rem !important; line-height: 1.15; padding: .35rem .3rem !important; gap: .3rem; flex-direction: row; }
+  #pd-cmd-btn kbd { display: none; }
+  #pd-cmd-btn { white-space: normal; }
+  .cw-app-hdr i[data-lucide], .cw-app-hdr svg.lucide { width: 15px !important; height: 15px !important; flex: none; }
+  #search-input { min-height: 46px !important; font-size: 16px !important; border-radius: 12px !important; padding-left: .85rem; }
+  /* signed-in row: sync dot | My Account (fills) | sign out */
+  #auth-user-chip { display: flex; width: 100%; align-items: stretch; gap: .45rem; }
+  #auth-user-chip.hidden { display: none !important; }
+  #auth-user-chip #auth-user-email { flex: 1 1 auto; min-width: 0; min-height: 46px; justify-content: center; font-size: .8rem !important; }
+  #auth-user-chip #auth-signout-btn { flex: 0 0 52px; min-height: 46px; font-size: 1rem; }
+  #auth-user-chip #cloud-sync-status { flex: 0 0 auto; min-height: 46px; padding: 0 .75rem !important; justify-content: center; }
+  /* the status pill: one tidy centered line */
+  .cw-app-hdr .cw-hdr-actions > div:first-child { justify-content: center; flex-wrap: wrap; gap: .4rem .9rem !important; padding: .4rem .6rem !important; }
+}
+
+/* 3. BTC/USDT card: price and 24h delta overlapped because three tiny columns could not hold a big price */
+@media (max-width: 640px) {
+  #chart-header-card div:has(> #hud-price), #chart-header-card div:has(> div > #hud-price) {
+    grid-template-columns: minmax(0, 1fr) auto !important; align-items: end; gap: .55rem .9rem !important; margin-left: 0 !important;
+  }
+  #chart-header-card div:has(> div > #hud-price) > div { min-width: 0; }
+  #chart-header-card div:has(> div > #hud-price) > div:nth-child(1) { grid-column: 1; }
+  #chart-header-card div:has(> div > #hud-price) > div:nth-child(2) { grid-column: 2; text-align: right !important; }
+  #chart-header-card div:has(> div > #hud-price) > div:nth-child(n+3) {
+    grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: .75rem;
+    padding-top: .5rem; border-top: 1px solid #232937;
+  }
+  #chart-header-card div:has(> div > #hud-price) > div:nth-child(n+3) > span { display: inline !important; }
+  #chart-header-card div:has(> div > #hud-price) > div:nth-child(n+3) > span:last-child { text-align: right; }
+  #hud-price { font-size: clamp(1.15rem, 6.4vw, 1.55rem) !important; line-height: 1.15; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #hud-change { font-size: 1rem !important; white-space: nowrap; }
+  #hud-funding, #hud-exchange-compare { font-size: .8rem !important; white-space: normal; }
+  .pd-hud-row { gap: .7rem 1rem; }
+  .pd-hud-range { flex-wrap: nowrap; }
+  .pd-hud-perf { flex-wrap: wrap; gap: .4rem .9rem; }
+}
+
+/* 4. Bottom tab bar: seven even slots (the last two icons were squeezed together) */
+@media (max-width: 900px) {
+  .cb-rail { justify-content: space-between; }
+  .cb-rail-nav, .cb-rail-foot { display: contents; }
+  .cb-rail .cb-rail-item { flex: 1 1 0; min-width: 0; width: auto; }
+}
+@media (max-width: 640px) {
+  /* stats the layout hides on phones (24h high/low/volume, shown in the range bar instead) must stay hidden */
+  #chart-header-card div:has(> div > #hud-price) > div.hidden { display: none !important; }
+  /* signed in: Commands + Screener share the row equally */
+  .cw-app-hdr .cw-hdr-actions:has(#auth-open-btn.hidden) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
