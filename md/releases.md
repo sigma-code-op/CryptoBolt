@@ -32,6 +32,24 @@ Behind-the-scenes tweaks are left out so the list stays useful.
 
 [Suggest a feature](https://cryptobolt.io/contact)
 
+v1.29.0
+
+December 4, 2026
+
+## New Year Offer, and a cleaner terminal on phones.
+
+What's new
+
+- New Year Offer, until January 3, 2027: both [ebooks](https://cryptobolt.io/ebook) are now $5 instead of $9 (44% off), and anyone who buys an ebook gets [Trading Course Pro](https://cryptobolt.io/trading-course-pro) free. The home and ebook pages show the price drop and a live countdown, and the offer ends on its own when the timer reaches zero.
+- Terminal header on phones: search comes first, then three equal buttons (commands, screener, sign in). After you sign in, a full-width row shows sync status, My Account and sign out.
+- The bottom tab bar on phones now spaces all seven icons evenly.
+
+Fixes
+
+- The Sign In button no longer stays visible on the terminal after you have signed in.
+- On phones, the price in the BTC/USDT card no longer overlaps the 24h change; funding and the 24h range now have their own rows.
+- The terminal header no longer sticks to the top of phone and tablet screens as a large panel covering the page.
+
 v1.28.0
 
 December 3, 2026
