@@ -131,6 +131,7 @@ contactForm.addEventListener('submit', async (e) => {
         const sel = document.getElementById('contact-topic');
         const msg = document.getElementById('contact-message');
         if (sel) sel.value = 'Ebook order';
-        if (msg && !msg.value) msg.value = 'I would like to order ' + which + '. Please send the payment details for my country.';
+        const offer = params.get('offer') === 'newyear' && Date.now() < new Date('2027-01-03T23:59:59+05:00').getTime();
+        if (msg && !msg.value) msg.value = 'I would like to order ' + which + '. Please send the payment details for my country.' + (offer ? '\n\nNew Year Offer: please also unlock Trading Course Pro for free. My CryptoBolt account email is: ' + (params.get('acct') || '[your account email]') : '');
     } catch { /* ignore malformed query strings */ }
 })();
