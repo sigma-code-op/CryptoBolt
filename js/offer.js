@@ -4,10 +4,12 @@
 (function () {
     'use strict';
     var END = new Date('2027-01-03T23:59:59+05:00').getTime();
+    var START = new Date('2026-12-04T00:00:00+05:00').getTime();
 
     var offers = document.querySelectorAll('[data-ny-offer]');
     var fulls = document.querySelectorAll('[data-ny-count]');
     var clocks = document.querySelectorAll('[data-ny-clock]');
+    var bars = document.querySelectorAll('[data-ny-bar]');
 
     function pad(n) { return n < 10 ? '0' + n : String(n); }
 
@@ -40,13 +42,18 @@
                 }
             });
         });
+        var pct = Math.max(0, Math.min(100, left / (END - START) * 100));
+        bars.forEach(function (bar) {
+            var f = bar.querySelector('.ny-bar-fill'); if (f) f.style.setProperty('--p', pct.toFixed(2) + '%');
+            var t = bar.querySelector('[data-ny-bar-text]'); if (t) t.textContent = Math.ceil(pct) + '% of the offer left';
+        });
         clocks.forEach(function (c) {
             c.textContent = d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's';
         });
         return true;
     }
 
-    if (!offers.length && !fulls.length && !clocks.length) return;
+    if (!offers.length && !fulls.length && !clocks.length && !bars.length) return;
     if (!tick()) return;
     var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000);
 })();
