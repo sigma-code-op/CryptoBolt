@@ -254,3 +254,69 @@ html:not(.mn-js) .mn-item:focus-within > .mn-panel {
 @media (prefers-reduced-motion: reduce) {
     .mn-panel, .mn-chev, .mn-scrim, .mn-mobile.is-open, .mn-acc.is-open > .mn-acc-body { transition: none; animation: none; }
 }
+
+/* ==========================================================================
+   Design polish pass (2026-12-05) - one shared left edge and a few glitches.
+   Loaded last on every marketing/content page, so these win the cascade.
+   ========================================================================== */
+:root { --cb-col: 1180px; --cb-gut: clamp(16px, 4vw, 48px); }
+
+/* 1. One content column. Heroes, articles, glossary, video blocks and the
+      trust panel used to each pick their own width (780 / 720 / 1040 / 1100 /
+      820) and centre it, so the left edge jumped 6 times down one page.
+      Every block now starts at the same left edge as .mk-section (178px on a
+      1440 screen); long-form text keeps its comfortable reading measure. */
+/* the bare `header { padding: 0 0 18px !important }` rule in styles.css was
+   also zeroing the page hero's top and side padding, so the title sat 14px
+   under the nav and the text touched the edge on phones */
+main > .mk-fhero,
+header.mk-fhero { max-width: var(--cb-col); padding: clamp(40px, 6vw, 72px) var(--cb-gut) 18px !important; }
+main .lc-calc { margin-left: 0; margin-right: 0; }
+main > .mk-article { max-width: var(--cb-col); padding-left: var(--cb-gut); padding-right: var(--cb-gut); }
+main > .mk-article > * { max-width: 720px; }
+main > .mk-article > .cb-glance,
+main > .mk-article > .cb-widget,
+main > .mk-article > table,
+main > .mk-article > .cb-table-wrap { max-width: 720px; }
+.mk-gloss { max-width: var(--cb-col); padding-left: var(--cb-gut); padding-right: var(--cb-gut); }
+.mk-gloss > * { max-width: 820px; }
+.tr-page { max-width: var(--cb-col); padding-left: var(--cb-gut); padding-right: var(--cb-gut); }
+.cb-vwrap { max-width: var(--cb-col); padding-left: var(--cb-gut); padding-right: var(--cb-gut); }
+.cb-vwrap > * { max-width: 1040px; }
+
+/* 2. "Written and checked by..." byline sat flush against the screen edge on
+      phones because its own inline rule had auto margins and no padding. */
+.lc-meta { padding-left: var(--cb-gut); padding-right: var(--cb-gut); box-sizing: border-box; }
+
+/* 3. Landing-hero 3D scene was clipped by the 1180px hero box, leaving a
+      visible vertical seam on both sides. Fade it out sideways as well. */
+#mk-hero-canvas {
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 88%), linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 88%), linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
+}
+
+/* 4. New Year banner: same width as the ebook card under it, and the giant
+      "2027" no longer shows through the bonus card text. */
+.ny-banner { max-width: min(1084px, 100%); }
+.ny-year { -webkit-text-stroke-color: rgba(255,198,92,.07) !important; top: 34% !important; }
+@media (max-width: 640px) { .ny-year { font-size: clamp(110px, 38vw, 170px) !important; top: 26% !important; } }
+
+/* 5. The same bare `header {...}` rules gave every page hero (.mk-hero on the
+      landing page, .mk-fhero everywhere else) a dark translucent panel and a
+      full-width border. On top of the page glow that read as a box with
+      visible seams on both sides. Heroes now sit directly on the page, with a
+      divider line that matches the content column instead. */
+header.mk-hero,
+header.mk-fhero {
+    background: none !important;
+    border-bottom-width: 0 !important;
+    box-shadow: none !important;
+}
+header.mk-fhero {
+    background-image: linear-gradient(90deg, transparent, rgba(127,158,169,.28) 12%, rgba(127,158,169,.28) 88%, transparent) !important;
+    background-repeat: no-repeat !important;
+    background-position: center bottom !important;
+    background-size: calc(100% - 2 * var(--cb-gut)) 1px !important;
+}

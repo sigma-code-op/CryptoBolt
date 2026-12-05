@@ -1,0 +1,22 @@
+#!/usr/bin/env node
+// Bumps the ?v= cache-buster on the assets changed in the 2026-12-05 design polish
+// (css/mega-nav.css, js/lucide-slim.js, js/dist/bundle-index.js) in every HTML page and template.
+// Usage: node scripts/bump-asset-version.mjs [version]   (default 20261205b)
+import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
+const V = process.argv[2] || '20261205b';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+const dirs = [root, path.join(root, 'templates')];
+const re = /(mega-nav\.css|lucide-slim\.js|bundle-index\.js)\?v=[0-9a-z]+/g;
+let changed = 0;
+for (const d of dirs) {
+  if (!existsSync(d)) continue;
+  for (const f of readdirSync(d)) {
+    if (!/\.(html|tmpl|htm)$/.test(f)) continue;
+    const p = path.join(d, f);
+    const t = readFileSync(p, 'utf8');
+    const n = t.replace(re, `$1?v=${V}`);
+    if (n !== t) { writeFileSync(p, n); changed++; }
+  }
+}
+console.log(`Updated ${changed} files to ?v=${V}`);
