@@ -188,7 +188,7 @@ def mark(name, body):
 # ---------------------------------------------------------------- page rewriting
 NAV_RE = re.compile(r'(<nav class="mk-nav"[^>]*>)(.*?)(</nav>)', re.S)
 LINKS_OLD = re.compile(r'<div class="mk-nav-links">.*?</div>', re.S)
-BURGER_OLD = re.compile(r'[ \t]*<button type="button" class="mk-burger"[^>]*>.*?</button>[ \t]*\n?', re.S)
+BURGER_OLD = re.compile(r'[ \t]*<button type="button" class="mk-burger"[^>]*>.*?</button>[ \t]*(?:\r?\n)?', re.S)
 PANEL_OLD = re.compile(r'<div class="mk-mobile-panel" id="mk-mobile-panel">.*?<div class="mk-mobile-panel-cta">.*?</div>\s*</div>', re.S)
 
 
@@ -207,40 +207,53 @@ def put(text, name, body, old_re, insert_at):
     return insert_at(text, block)
 
 
+def eol_at(t, i):
+    """Line ending of the line that contains index i (files here mix CRLF and LF)."""
+    j = t.find("\n", i)
+    return "\r\n" if j > 0 and t[j - 1] == "\r" else "\n"
+
+
+def fit(block, eol):
+    return block.replace("\n", eol)
+
+
 def process(text):
-    nl = "\r\n" if "\r\n" in text else "\n"
-    t = text.replace("\r\n", "\n")
-    if '<nav class="mk-nav"' not in t:
+    t = text
+    start = t.find('<nav class="mk-nav"')
+    if start < 0:
         return text
+    eol = eol_at(t, start)
 
     m = NAV_RE.search(t)
     head, inner, tail = m.group(1), m.group(2), m.group(3)
 
-    inner = put(inner, "links", desktop_block(), LINKS_OLD,
-                lambda s, b: s.replace('<div class="mk-nav-cta">', b + "\n    <div class=\"mk-nav-cta\">", 1))
+    inner = put(inner, "links", fit(desktop_block(), eol), LINKS_OLD,
+                lambda s, b: s.replace('<div class="mk-nav-cta">', b + eol + '    <div class="mk-nav-cta">', 1))
     # drop a legacy burger, then place the generated one at the end of the nav
     inner = BURGER_OLD.sub("", inner)
-    inner = put(inner, "burger", burger_block(), None, lambda s, b: s.rstrip() + "\n    " + b + "\n")
+    inner = put(inner, "burger", burger_block(), None, lambda s, b: s.rstrip() + eol + "    " + b + eol)
     t = t[:m.start()] + head + inner + tail + t[m.end():]
 
     # mobile sheet sits right after </nav>
-    t = put(t, "mobile", mobile_block(), PANEL_OLD,
-            lambda s, b: s.replace("</nav>", "</nav>\n" + b, 1))
+    t = put(t, "mobile", fit(mobile_block(), eol), PANEL_OLD,
+            lambda s, b: s.replace("</nav>", "</nav>" + eol + b, 1))
 
     css = '<link rel="stylesheet" href="css/mega-nav.css?v=%s">' % VERSION
     js = '<script src="js/mega-nav.js?v=%s" defer></script>' % VERSION
     if "css/mega-nav.css" in t:
         t = re.sub(r'<link rel="stylesheet" href="css/mega-nav\.css[^"]*">', css, t)
     elif "</head>" in t:
-        t = t.replace("</head>", "    " + css + "\n</head>", 1)
+        i = t.index("</head>")
+        t = t[:i] + "    " + css + eol_at(t, i) + t[i:]
     else:  # a few legacy pages never close <head>; the link still lands in the head, before <body>
-        t = t.replace("<body", css + "\n<body", 1)
+        i = t.index("<body")
+        t = t[:i] + css + eol_at(t, i) + t[i:]
     if "js/mega-nav.js" in t:
         t = re.sub(r'<script src="js/mega-nav\.js[^"]*" defer></script>', js, t)
     else:
-        t = t.replace("</body>", js + "\n</body>", 1)
-
-    return t.replace("\n", nl)
+        i = t.index("</body>")
+        t = t[:i] + js + eol_at(t, i) + t[i:]
+    return t
 
 
 def main():
