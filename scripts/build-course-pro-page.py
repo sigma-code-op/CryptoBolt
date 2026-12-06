@@ -26,16 +26,19 @@ _, tail0 = rest.split('</main>', 1)
 N_LESSONS = len(LESSONS)
 N_QUIZ = sum(len(L['quiz']) for L in LESSONS)
 N_PREVIEW = sum(1 for L in LESSONS if L['preview'])
+N_MODULES = len({L['group'] for L in LESSONS})
+HOURS = round(sum(L['minutes'] for L in LESSONS) / 60)
 SALES = 'https://cryptobolt.io/trading-course-pro'
 PLAYER = 'https://cryptobolt.io/course-pro'
 OGT = 'Trading Course Pro: build a plan you can test'
-OGD = f'{N_LESSONS} lessons plus a trade journal that finds your leaks, a risk simulator and a plan builder. $6 one-time. 2 free lessons. Education only.'
-DESC = f'{N_LESSONS} lessons plus a trade journal that finds your leaks, a risk simulator and a plan builder, in your CryptoBolt account. $6 one-time. 2 free lessons.'
+OGD = f'{N_LESSONS} lessons in {N_MODULES} modules, a trade journal that finds your leaks, a risk simulator, a plan builder and a certificate of completion. $6 one-time. 2 free lessons.'
+DESC = f'{N_LESSONS} lessons, a trade journal, risk simulator, plan builder and certificate of completion in your CryptoBolt account. $6 one-time. 2 free lessons.'
 ALT = 'Trading Course Pro cover with the text Build a plan you can test'
 
 faq = [
-    ('How does the course work?', f'It is an online course inside your free CryptoBolt account: {N_LESSONS} lessons with worked examples and annotated charts, {N_QUIZ} quiz questions, and a toolkit of three tools: a trade journal with an Edge Report, a risk simulator and a plan builder. Your progress, notes and trades are saved to your account. It works on your phone or computer, any time.'),
+    ('How does the course work?', f'It is an online course inside your free CryptoBolt account: {N_LESSONS} lessons in {N_MODULES} modules (about {HOURS} hours of study) with worked examples and annotated charts, {N_QUIZ} quiz questions, interactive calculators, and a toolkit of three tools: a trade journal with an Edge Report, a risk simulator and a plan builder. When every lesson is complete you can download a Certificate of Completion. Your progress, notes and trades are saved to your account. It works on your phone or computer, any time.'),
     ('What is the Edge Report?', 'It is a feature of the trade journal. You log each trade in R. After 10 trades it compares your setups, moods, weekdays and rule-breaking, and tells you in plain English where your results leak, for example which setup loses money, or what happens to your results when you break a rule. It also checks whether you behave differently after a losing streak.'),
+    ('What do I get when I finish?', f'A written trading plan and system document, three playbooks you have defined and tested on paper, a journal with your own data, a day-by-day 30-day testing program, and a Certificate of Completion (image and PDF, with a With Distinction version for a {90}% or higher quiz average). The certificate shows that you finished an educational course. It is not a professional qualification.'),
     ('Is my journal private?', 'Yes. Your trades and notes are stored in your account and protected by database access rules so that only you can read them. Other students and the public cannot.'),
     ('How do I get access after paying?', 'Create a free CryptoBolt account, send an order request with your account email, and pay using the details we reply with. As soon as the payment is confirmed we switch access on for your account, and every lesson unlocks the next time you open the course page. No download, no code to type.'),
     ('Can I try it first?', f'Yes. {N_PREVIEW} lessons are free previews: the maths of an edge and risk and position sizing. Sign in or not, you can open them and judge the quality before you pay.'),
@@ -83,7 +86,7 @@ sales_ld = [
         {"@type": "ListItem", "position": 3, "name": "Trading Course Pro", "item": SALES}]},
     {"@context": "https://schema.org", "@type": "Product", "name": "Trading Course Pro", "url": SALES,
      "image": "https://cryptobolt.io/assets/ebook/trading-course-pro-cover.png", "sku": "trading-course-pro-online",
-     "description": f"An {N_LESSONS}-lesson online trading course for beginners inside a CryptoBolt account: expectancy, position sizing, a written trading plan, three testable playbooks, the pre-session routine, journaling, psychology rules, testing before trading and a 30-day program. Education only.",
+     "description": f"An {N_LESSONS}-lesson online trading course for beginners inside a CryptoBolt account: expectancy and drawdown maths, costs, perpetual futures, funding, liquidation, order books, market structure, a written trading plan, three testable playbooks, trade management, journaling, psychology, security, records, testing before trading, a 30-day program and a certificate of completion. Education only.",
      "brand": {"@type": "Brand", "name": "CryptoBolt"},
      "offers": {"@type": "Offer", "url": SALES, "price": "6.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock",
                 "itemCondition": "https://schema.org/NewCondition", "seller": {"@id": "https://cryptobolt.io/#organization"}}},
@@ -110,9 +113,11 @@ for name, items in groups:
 
 compare = [
     ('Format', 'Online lessons, free', 'Online lessons in your account, with saved progress'),
-    ('Teaches', 'What trading is: charts, order types, fees, leverage, risk', 'How to run it: expectancy, sizing, plan, playbooks, journal, testing'),
+    ('Teaches', 'What trading is: charts, order types, fees, leverage, risk', 'How to run it: expectancy, drawdowns, costs, sizing, plan, playbooks, management, journal, testing'),
+    ('Length', '12 short lessons', f'{N_LESSONS} lessons, about {HOURS} hours'),
     ('Tools', 'Calculators inside the lessons', 'Trade journal with Edge Report, risk simulator on your own numbers, plan builder with printable plan and checklist'),
-    ('Practice', 'Quiz after each lesson, completion certificate', f'{N_QUIZ} quiz questions, annotated win-and-fail charts, saved notes, certificate'),
+    ('Practice', 'Quiz after each lesson, completion certificate', f'{N_QUIZ} quiz questions, annotated win-and-fail charts, saved notes, certificate of completion with a With Distinction level'),
+    ('Crypto mechanics', 'Leverage and fees at an introductory level', 'Perpetual futures, funding, open interest, liquidation maths, order books, security and records'),
     ('Plan', 'A first-30-days orientation', 'A day-by-day 30-day testing program with pass/fail criteria'),
     ('Price', 'Free', '$6 one-time'),
 ]
@@ -125,7 +130,7 @@ sales_body = f'''<main id="main" tabindex="-1">
 <header class="mk-fhero">
     <span class="mk-eyebrow">Trading Course Pro</span>
     <h1>Build a trading plan you can actually test.</h1>
-    <p>An online course for beginners who are done guessing. Measure an edge, size every trade, and use tools that work on <em>your own trades</em>: a journal that finds the habits costing you money, and a simulator that runs on your numbers. $6, one time.</p>
+    <p>An online course for beginners who are done guessing. {N_LESSONS} lessons that take you from the maths of an edge to a tested, written system: measure an edge, size every trade, understand how crypto markets really work, and use tools that run on <em>your own trades</em>. Finish with a certificate. $6, one time.</p>
     <div class="eb-actions" style="justify-content:center;margin-top:18px;">
         <a href="course-pro" class="mk-btn mk-btn-ghost">Try 2 lessons free</a>
         <a href="contact?topic=course" class="mk-btn mk-btn-primary">Order for $6</a>
@@ -144,17 +149,21 @@ sales_body = f'''<main id="main" tabindex="-1">
             <p class="eb-sub">The step after the free course: turn what you know about trading into a process you can measure, test and follow.</p>
             <div class="eb-stats">
                 <div class="eb-stat"><b>{N_LESSONS}</b><span>lessons</span></div>
-                <div class="eb-stat"><b>3</b><span>tools</span></div>
-                <div class="eb-stat"><b>6</b><span>annotated charts</span></div>
+                <div class="eb-stat"><b>~{HOURS}h</b><span>of study</span></div>
                 <div class="eb-stat"><b>{N_QUIZ}</b><span>quiz questions</span></div>
+                <div class="eb-stat"><b>3</b><span>pro tools</span></div>
             </div>
+            <h3 class="cp-gets">What you get</h3>
             <ul class="eb-list">
-                <li><strong>Only in Pro:</strong> a trade journal with an Edge Report that finds <em>your</em> leaks, a risk simulator that runs on your own numbers, and a printable plan builder.</li>
-                <li>Expectancy in R, break-even win rates and the cost of fees, with live calculators.</li>
-                <li>Position sizing from your stop, and how many losses in a row your risk setting can survive.</li>
-                <li>Three playbooks (trend pullback, range reaction, breakout retest), each drawn twice on annotated charts: working and failing.</li>
-                <li>How to backtest without fooling yourself, and clear pass/fail criteria before any real money.</li>
+                <li><strong>{N_LESSONS} lessons in {N_MODULES} modules:</strong> edge and risk, how crypto markets work, your system, discipline and proof, staying safe, and a finishing capstone.</li>
+                <li><strong>Know your numbers before every trade:</strong> expectancy in R, drawdown and losing-streak odds, the real cost of fees and funding, and your liquidation price.</li>
+                <li><strong>Understand the market you trade:</strong> perpetual futures, funding rates, open interest, order books, slippage, market structure and volatility.</li>
+                <li><strong>A written, testable plan:</strong> a nine-point trading plan, three playbooks drawn working and failing on annotated charts, and trade-management rules.</li>
+                <li><strong>Only in Pro:</strong> a trade journal with an Edge Report that finds <em>your</em> leaks, a risk simulator on your own numbers, and a printable plan builder.</li>
+                <li><strong>Protect yourself:</strong> a security and scam checklist, records and tax basics, and a trading budget with rules for when not to trade.</li>
+                <li><strong>A Certificate of Completion</strong> you can download as an image or PDF and share, with a With Distinction level.</li>
             </ul>
+            <p class="eb-note" style="margin:0 0 14px;"><strong>The result:</strong> a plan you wrote, a setup you tested on paper, a journal full of your own data and a clear yes or no on whether your idea is worth real money. No signals, no profit promises.</p>
             <p style="font-size:30px;font-weight:800;margin:0 0 14px;">$6 <small style="font-size:12px;font-weight:500;color:var(--mk-text-dim);">one-time &middot; lifetime access to this edition</small></p>
             <div class="eb-actions">
                 <a href="contact?topic=course" class="mk-btn mk-btn-primary">Order Trading Course Pro</a>
@@ -162,6 +171,30 @@ sales_body = f'''<main id="main" tabindex="-1">
             </div>
             <p class="eb-note">Already bought it? <a href="course-pro" {A}>Open your course</a>. Education only: no signals, no predictions, no profit promises. Most people who trade lose money.</p>
         </article>
+    </div>
+</section>
+
+<section class="mk-section" style="padding-top:0;">
+    <div class="mk-section-head"><span class="mk-eyebrow">Benefits</span><h2>After this course you will be able to</h2></div>
+    <div class="eb-parts">
+        <article class="eb-part"><span class="eb-pt">Measure</span><h3>Tell if an idea has an edge</h3><p style="line-height:1.65;margin:0;">Compute expectancy in R after fees, slippage and funding, and know how many trades you need before a result means anything.</p></article>
+        <article class="eb-part"><span class="eb-pt">Survive</span><h3>Size every trade from the stop</h3><p style="line-height:1.65;margin:0;">Set risk per trade, daily and weekly limits and a circuit-breaker, and keep your liquidation price far behind your stop.</p></article>
+        <article class="eb-part"><span class="eb-pt">Understand</span><h3>Read the market you trade</h3><p style="line-height:1.65;margin:0;">Use funding, open interest, order-book depth and ATR to decide how much risk to take, instead of guessing.</p></article>
+        <article class="eb-part"><span class="eb-pt">Execute</span><h3>Follow a written system</h3><p style="line-height:1.65;margin:0;">Trade three defined playbooks with clear entries, stops, targets and management, and a pre-session routine.</p></article>
+        <article class="eb-part"><span class="eb-pt">Improve</span><h3>Learn from your own data</h3><p style="line-height:1.65;margin:0;">Journal in R, run weekly reviews and post-mortems, and let the Edge Report show which habit costs you most.</p></article>
+        <article class="eb-part"><span class="eb-pt">Stay safe</span><h3>Avoid the losses that are not trading</h3><p style="line-height:1.65;margin:0;">Lock down accounts, spot scams, keep records and separate trading money from the money you live on.</p></article>
+    </div>
+</section>
+
+<section class="mk-section" style="padding-top:0;">
+    <div class="mk-section-head"><span class="mk-eyebrow">Certificate</span><h2>Finish the course, get your certificate</h2></div>
+    <div class="cp-certsec">
+        <img src="assets/ebook/pro-certificate-sample.png" width="1000" height="707" loading="lazy" alt="Sample Certificate of Completion for Trading Course Pro with the name Your Name Here">
+        <div>
+            <p style="line-height:1.7;margin:0 0 10px;">Complete all {N_LESSONS} lessons and a certificate unlocks in your course page. Add your name, then download it as a PNG image or a PDF, print it, or share it on X or LinkedIn.</p>
+            <ul class="eb-list"><li>Your name, completion date and a unique certificate ID.</li><li>The six skill areas you finished.</li><li><strong>With Distinction</strong> when your quiz average is 90% or higher.</li></ul>
+            <p class="eb-disc" style="margin:0;">It shows you finished an educational course. It is not a professional qualification, an accreditation or financial advice.</p>
+        </div>
     </div>
 </section>
 
@@ -198,7 +231,8 @@ sales_body = f'''<main id="main" tabindex="-1">
     <div class="eb-faq" style="max-width:760px;">
         <details open><summary>Why a 65% win rate can still lose money</summary><p>Trader B wins 65% of trades but only makes +0.5R on a win and loses -1R on a loss. Expectancy = 0.65 x 0.5 - 0.35 x 1 = -0.025R per trade, before fees. Trader C wins only 35% but makes +3R on a win: 0.35 x 3 - 0.65 x 1 = +0.40R. Lesson 1 shows how to compute this for your own trades, with a calculator, and how a cost of just 0.10R per trade changes the answer.</p></details>
         <details><summary>Why risk per trade matters more than the setup</summary><p>After ten losing trades in a row, an account risking 1% per trade still has about 90.4% of its money. At 10% risk per trade it has about 34.9%. Lesson 2 gives the full table, the recovery maths (a 50% loss needs a 100% gain) and a simulation of how often a positive-expectancy strategy still suffers a 30% drawdown.</p></details>
-        <p class="eb-disc" style="margin-top:10px;">Both of these lessons are free to open right now: <a href="course-pro" {A}>lesson 1</a> and <a href="course-pro?lesson=risk-and-position-sizing" {A}>lesson 2</a>.</p>
+        <details><summary>Why 20x leverage with a 3% stop is a trap</summary><p>At 20x leverage an isolated long is liquidated roughly 4.5% below entry (1/20 = 5%, minus a 0.5% maintenance margin). With a 3% stop, liquidation is only 1.5 times as far away as your stop. A fast wick, slippage or a stop-market fill can carry the price through both. The leverage lesson gives a rule (liquidation at least 3 times as far as the stop), a table of maximum leverage for each stop distance, and a calculator.</p></details>
+        <p class="eb-disc" style="margin-top:10px;">The first two lessons are free to open right now: <a href="course-pro" {A}>lesson 1</a> and <a href="course-pro?lesson=risk-and-position-sizing" {A}>lesson 2</a>.</p>
     </div>
 </section>
 
@@ -231,6 +265,10 @@ cmp_css = '''        .cp-cmp { width: 100%; border-collapse: collapse; font-size
         .cp-cmp tbody th { width: 18%; font-weight: 700; color: var(--mk-text); background: var(--mk-bg); }
         .cp-cmp td { color: var(--mk-text-dim); }
         .cp-cmp td:last-child { color: var(--mk-text); }
+        .cp-gets { margin: 6px 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--mk-cyan); }
+        .cp-certsec { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; max-width: 1000px; margin: 0 auto; }
+        .cp-certsec img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--mk-line); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+        @media (max-width: 820px) { .cp-certsec { grid-template-columns: 1fr; } }
 '''
 sales_head = rewrite_head(head0, url=SALES, title='Trading Course Pro: Build a Plan You Can Test | CryptoBolt', desc=DESC, ogt=OGT, ogd=OGD,
                           noindex=False, ld_blocks=sales_ld, extra_css=cmp_css)
@@ -241,7 +279,7 @@ player_ld = [{"@context": "https://schema.org", "@type": "WebPage", "url": PLAYE
 player_head = rewrite_head(head0, url=PLAYER, title='Trading Course Pro: Your Lessons | CryptoBolt',
                            desc='Your Trading Course Pro lessons, quizzes and notes. Sign in to continue.', ogt='Trading Course Pro: your lessons',
                            ogd='Your Trading Course Pro lessons, quizzes and notes.', noindex=True, ld_blocks=player_ld)
-player_head = player_head.replace('</head>', '    <link rel="stylesheet" href="css/course.css?v=20261115">\n    <link rel="stylesheet" href="css/course-pro.css?v=20261129">\n</head>', 1)
+player_head = player_head.replace('</head>', '    <link rel="stylesheet" href="css/course.css?v=20261115">\n    <link rel="stylesheet" href="css/course-pro.css?v=20261206">\n</head>', 1)
 player_body = '''<main id="main" tabindex="-1">
 <div class="cc-wrap">
 <nav class="cc-crumbs" aria-label="Breadcrumb"><a href="/">CryptoBolt</a> <span aria-hidden="true">/</span> <a href="trading-course-pro">Trading Course Pro</a> <span aria-hidden="true">/</span> <span>Your lessons</span></nav>
@@ -250,7 +288,7 @@ player_body = '''<main id="main" tabindex="-1">
 <noscript><div class="cp-box"><p>The course needs JavaScript. Please enable it and reload this page.</p></div></noscript>
 </div>
 </main>'''
-scripts = '<script src="js/vendor/supabase-2.118.0.min.js"></script>\n<script src="js/00-config.js?v=20261128"></script>\n<script src="js/course-pro-tools.js?v=20261129"></script>\n<script src="js/course-pro.js?v=20261129"></script>\n'
+scripts = '<script src="js/vendor/supabase-2.118.0.min.js"></script>\n<script src="js/00-config.js?v=20261128"></script>\n<script src="js/course-pro-tools.js?v=20261129"></script>\n<script src="js/certificate-pro.js?v=20261206"></script>\n<script src="js/course-pro.js?v=20261206"></script>\n'
 player_tail = tail0.replace('</body>', scripts + '</body>', 1)
 player = player_head + player_body + player_tail
 

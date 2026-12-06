@@ -4,6 +4,50 @@
 
 Source: https://cryptobolt.io/
 
+2027
+
+✨ New Year Offer · Limited time
+
+## Start the year smarter, not poorer.
+
+Both ebooks are now **$5** instead of $9, and every ebook order comes with **Trading Course Pro free**. One purchase, a full learning kit.
+
+$9
+
+$5per ebook
+
+**44%***OFF*
+
+*📘* 2 ebooks · 160 pages each
+
+*🎓* Course Pro included
+
+*💰* Save $4 per book
+
+25 online lessons, a certificate of completion, a trade journal that finds your leaks, a risk simulator and a plan builder, unlocked in your CryptoBolt account when you buy any ebook.
+
+Days
+
+:
+
+Hours
+
+:
+
+Min
+
+:
+
+Sec
+
+Offer time remaining
+
+[Get the ebooks + free course →](https://cryptobolt.io/ebook?offer=newyear#crypto-clarity)
+
+[See Trading Course Pro](https://cryptobolt.io/trading-course-pro)
+
+Order any ebook before the timer ends and Trading Course Pro is added free to your account. One free course per customer. Education only, not financial advice.
+
 NEW EBOOK · 160 PAGES
 
 ## Don’t learn crypto
@@ -11,7 +55,7 @@ from your losses.
 
 Crypto has no refund button. Most beginners lose money to the same few mistakes: **no risk plan, too much leverage, and scams they could have spotted.** Crypto Clarity teaches you all three in plain English, before they cost you real money.
 
-$5one-time · PDF
+$9$5one-time · PDF · **44% off**
 
 [Get Crypto Clarity](https://cryptobolt.io/ebook)
 

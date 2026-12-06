@@ -63,3 +63,30 @@
 .cp-verdict{font-weight:700;padding:10px 14px;border-radius:10px;border:1px solid var(--mk-line)}
 .cp-v-go{border-color:var(--mk-green);color:var(--mk-green)}
 .cp-v-stop{border-color:#ffb020;color:#ffb020}
+
+/* Certificate of completion (Pro) */
+.cpc-status{margin:0 0 8px}
+.cpc-dots{list-style:none;margin:10px 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cpc-dots .cert-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--mk-line-hi,rgba(255,255,255,.25));color:var(--mk-text-dim);font-size:13px;font-weight:600;text-decoration:none;transition:transform .15s}
+.cpc-dots .cert-dot:hover{transform:translateY(-2px);color:#fff}
+.cpc-dots .cert-dot.is-on{background:var(--mk-green);border-color:var(--mk-green);color:#04150d}
+.cpc-wrap{position:relative;border:1px solid var(--mk-line);border-radius:14px;overflow:hidden;background:#07070f;margin:0 0 16px}
+.cpc-canvas{display:block;width:100%;height:auto}
+.cpc-wrap.is-locked .cpc-canvas{filter:blur(5px) saturate(.6);opacity:.55}
+.cpc-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;background:rgba(7,7,15,.45)}
+.cpc-lock b{font-size:22px}
+.cpc-lock a{color:var(--mk-cyan)}
+.cpc-form{display:grid;grid-template-columns:1fr;gap:6px;max-width:420px;margin:0 0 14px}
+.cpc-form label{font-size:13px;font-weight:600}
+.cpc-form input,.cpc-form select{padding:10px 12px;border:1px solid var(--mk-line);border-radius:10px;background:var(--mk-bg);color:var(--mk-text);font:inherit}
+.cpc-form input:focus-visible,.cpc-form select:focus-visible{outline:2px solid var(--mk-cyan);outline-offset:1px}
+.cpc-form.is-off{opacity:.55}
+.cpc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.cpc-actions .mk-btn:disabled{opacity:.5;cursor:not-allowed}
+.cpc-msg{min-height:1.4em}
+.cpc-what{margin-top:16px}
+.cpc-what h3{margin:0 0 8px;font-size:17px}
+.cpc-what ul{margin:0 0 8px;padding-left:20px;line-height:1.7}
+.cert-print-img{display:none}
+@media print{html.cert-printing body>*:not(.cert-print-img){display:none!important}html.cert-printing body{background:#fff!important}html.cert-printing .cert-print-img{display:block!important;width:100vw;height:auto;max-height:100vh;object-fit:contain}}
+@media (prefers-reduced-motion:reduce){.cpc-dots .cert-dot{transition:none}}

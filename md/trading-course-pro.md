@@ -1,6 +1,6 @@
 # Trading Course Pro: Build a Plan You Can Test | CryptoBolt
 
-> 11 lessons plus a trade journal that finds your leaks, a risk simulator and a plan builder, in your CryptoBolt account. $6 one-time. 2 free lessons.
+> 25 lessons (about 6 hours), a trade journal that finds your leaks, a risk simulator, a plan builder and a certificate of completion, in your CryptoBolt account. $6 one-time. 2 free lessons.
 
 Source: https://cryptobolt.io/trading-course-pro
 
@@ -14,17 +14,23 @@ The step after the free course: turn what you know about trading into a process 
 
 lessons
 
-tools
-
-annotated charts
+of study
 
 quiz questions
 
-- **Only in Pro:** a trade journal with an Edge Report that finds *your* leaks, a risk simulator that runs on your own numbers, and a printable plan builder.
-- Expectancy in R, break-even win rates and the cost of fees, with live calculators.
-- Position sizing from your stop, and how many losses in a row your risk setting can survive.
-- Three playbooks (trend pullback, range reaction, breakout retest), each drawn twice on annotated charts: working and failing.
-- How to backtest without fooling yourself, and clear pass/fail criteria before any real money.
+pro tools
+
+### What you get
+
+- **25 lessons in 6 modules:** edge and risk, how crypto markets work, your system, discipline and proof, staying safe, and a finishing capstone.
+- **Know your numbers before every trade:** expectancy in R, drawdown and losing-streak odds, the real cost of fees and funding, and your liquidation price.
+- **Understand the market you trade:** perpetual futures, funding rates, open interest, order books, slippage, market structure and volatility.
+- **A written, testable plan:** a nine-point trading plan, three playbooks drawn working and failing on annotated charts, and trade-management rules.
+- **Only in Pro:** a trade journal with an Edge Report that finds *your* leaks, a risk simulator on your own numbers, and a printable plan builder.
+- **Protect yourself:** a security and scam checklist, records and tax basics, and a trading budget with rules for when not to trade.
+- **A Certificate of Completion** you can download as an image or PDF and share, with a With Distinction level.
+
+**The result:** a plan you wrote, a setup you tested on paper, a journal full of your own data and a clear yes or no on whether your idea is worth real money. No signals, no profit promises.
 
 $6 one-time · lifetime access to this edition
 
@@ -33,6 +39,58 @@ $6 one-time · lifetime access to this edition
 [Try 2 lessons free](https://cryptobolt.io/course-pro)
 
 Already bought it? [Open your course](https://cryptobolt.io/course-pro). Education only: no signals, no predictions, no profit promises. Most people who trade lose money.
+
+Benefits
+
+## After this course you will be able to
+
+Measure
+
+### Tell if an idea has an edge
+
+Compute expectancy in R after fees, slippage and funding, and know how many trades you need before a result means anything.
+
+Survive
+
+### Size every trade from the stop
+
+Set risk per trade, daily and weekly limits and a circuit-breaker, and keep your liquidation price far behind your stop.
+
+Understand
+
+### Read the market you trade
+
+Use funding, open interest, order-book depth and ATR to decide how much risk to take, instead of guessing.
+
+Execute
+
+### Follow a written system
+
+Trade three defined playbooks with clear entries, stops, targets and management, and a pre-session routine.
+
+Improve
+
+### Learn from your own data
+
+Journal in R, run weekly reviews and post-mortems, and let the Edge Report show which habit costs you most.
+
+Stay safe
+
+### Avoid the losses that are not trading
+
+Lock down accounts, spot scams, keep records and separate trading money from the money you live on.
+
+Certificate
+
+## Finish the course, get your certificate
+
+Complete all 25 lessons and a certificate unlocks in your course page. Add your name, then download it as a PNG image or a PDF, print it, or share it on X or LinkedIn.
+
+- Your name, completion date and a unique certificate ID.
+- The six skill areas you finished.
+- **With Distinction** when your quiz average is 90% or higher.
+
+It shows you finished an educational course. It is not a professional qualification, an accreditation or financial advice.
 
 Only in Pro
 
@@ -69,9 +127,11 @@ Free course vs Pro
 |  | Free course | Trading Course Pro |
 | --- | --- | --- |
 | Format | Online lessons, free | Online lessons in your account, with saved progress |
-| Teaches | What trading is: charts, order types, fees, leverage, risk | How to run it: expectancy, sizing, plan, playbooks, journal, testing |
+| Teaches | What trading is: charts, order types, fees, leverage, risk | How to run it: expectancy, drawdowns, costs, sizing, plan, playbooks, management, journal, testing |
+| Length | 12 short lessons | 25 lessons, about 6 hours |
 | Tools | Calculators inside the lessons | Trade journal with Edge Report, risk simulator on your own numbers, plan builder with printable plan and checklist |
-| Practice | Quiz after each lesson, completion certificate | 37 quiz questions, annotated win-and-fail charts, saved notes, certificate |
+| Practice | Quiz after each lesson, completion certificate | 93 quiz questions, annotated win-and-fail charts, saved notes, certificate of completion with a With Distinction level |
+| Crypto mechanics | Leverage and fees at an introductory level | Perpetual futures, funding, open interest, liquidation maths, order books, security and records |
 | Plan | A first-30-days orientation | A day-by-day 30-day testing program with pass/fail criteria |
 | Price | Free | $6 one-time |
 
@@ -79,33 +139,62 @@ Start with the [free 12-lesson course](https://cryptobolt.io/trading-course). Ta
 
 Inside
 
-## 11 lessons, one process
+## 25 lessons, one process
 
-2 lessons
+4 lessons
 
 ### Edge and risk
 
 1. The maths of an edge: R, win rate and expectancy (free preview)
 2. Risk and position sizing: the numbers that keep you alive (free preview)
+3. Drawdowns, losing streaks and the maths of ruin
+4. Fees, slippage and funding: the costs that quietly decide results
 
-5 lessons
+4 lessons
+
+### How crypto markets work
+
+1. Perpetual futures, funding rates and open interest
+2. Leverage and liquidation: what actually happens
+3. The order book, liquidity and slippage
+4. Market structure and volatility: trend, range and ATR
+
+7 lessons
 
 ### Your system
 
 1. Your written trading plan
-2. Playbook 1: Trend pullback
-3. Playbook 2: Range reaction
-4. Playbook 3: Breakout and retest
-5. Market context and the pre-session routine
+2. Choosing a timeframe and a trading style that fits your life
+3. Playbook 1: Trend pullback
+4. Playbook 2: Range reaction
+5. Playbook 3: Breakout and retest
+6. Trade management: stops, targets, partials and trails
+7. Market context and the pre-session routine
 
 4 lessons
 
 ### Discipline and proof
 
 1. The journal and the weekly review
-2. Psychology: rules for the bad days
-3. Test before you trade
-4. The 30-day program
+2. Post-mortems: learning from wins and losses
+3. Psychology: rules for the bad days
+4. Test before you trade
+
+4 lessons
+
+### Staying safe and in business
+
+1. Security, custody and scams: protecting the account you are trading
+2. Records, taxes and the business side of trading
+3. Core and satellite: how trading fits with the rest of your money
+4. News, narratives and market cycles without chasing
+
+2 lessons
+
+### Finish
+
+1. Capstone: assemble your complete trading system document
+2. The 30-day program
 
 A taste
 
@@ -119,7 +208,11 @@ Why risk per trade matters more than the setup
 
 After ten losing trades in a row, an account risking 1% per trade still has about 90.4% of its money. At 10% risk per trade it has about 34.9%. Lesson 2 gives the full table, the recovery maths (a 50% loss needs a 100% gain) and a simulation of how often a positive-expectancy strategy still suffers a 30% drawdown.
 
-Both of these lessons are free to open right now: [lesson 1](https://cryptobolt.io/course-pro) and [lesson 2](https://cryptobolt.io/course-pro?lesson=risk-and-position-sizing).
+Why 20x leverage with a 3% stop is a trap
+
+At 20x leverage an isolated long is liquidated roughly 4.5% below entry (1/20 = 5%, minus a 0.5% maintenance margin). With a 3% stop, liquidation is only 1.5 times as far away as your stop. A fast wick, slippage or a stop-market fill can carry the price through both. The leverage lesson gives a rule (liquidation at least 3 times as far as the stop), a table of maximum leverage for each stop distance, and a calculator.
+
+The first two lessons are free to open right now: [lesson 1](https://cryptobolt.io/course-pro) and [lesson 2](https://cryptobolt.io/course-pro?lesson=risk-and-position-sizing).
 
 How to order
 
@@ -145,17 +238,17 @@ FAQ
 
 ## Before you order
 
-Can I get a refund?
-
-No. This is a digital product, so once you have bought it, it is yours and the sale is final. The free first module and the free course are there so you can judge it first, and you can ask questions through the contact page before you buy.
-
 How does the course work?
 
-It is an online course inside your free CryptoBolt account: 11 lessons with worked examples and annotated charts, 37 quiz questions, and a toolkit of three tools: a trade journal with an Edge Report, a risk simulator and a plan builder. Your progress, notes and trades are saved to your account. It works on your phone or computer, any time.
+It is an online course inside your free CryptoBolt account: 25 lessons in 6 modules (about 6 hours of study) with worked examples and annotated charts, 93 quiz questions, interactive calculators, and a toolkit of three tools: a trade journal with an Edge Report, a risk simulator and a plan builder. When every lesson is complete you can download a Certificate of Completion. Your progress, notes and trades are saved to your account. It works on your phone or computer, any time.
 
 What is the Edge Report?
 
 It is a feature of the trade journal. You log each trade in R. After 10 trades it compares your setups, moods, weekdays and rule-breaking, and tells you in plain English where your results leak, for example which setup loses money, or what happens to your results when you break a rule. It also checks whether you behave differently after a losing streak.
+
+What do I get when I finish?
+
+A written trading plan and system document, three playbooks you have defined and tested on paper, a journal with your own data, a day-by-day 30-day testing program, and a Certificate of Completion (image and PDF, with a With Distinction version for a 90% or higher quiz average). The certificate shows that you finished an educational course. It is not a professional qualification.
 
 Is my journal private?
 

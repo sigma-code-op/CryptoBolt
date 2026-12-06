@@ -153,11 +153,13 @@ Next step
 
 ## Trading Course Pro: tools that work on your own trades
 
-The free course teaches what trading is. Pro adds what other beginner courses leave out:
+The free course teaches what trading is. Pro is 25 lessons (about 6 hours) that teach how to run it, and adds what other beginner courses leave out:
 
+- **Crypto market mechanics:** perpetual futures, funding, open interest, liquidation maths, order books and security.
 - **A trade journal with an Edge Report** that finds the setup, mood or broken rule costing you money.
 - **A risk simulator** that runs 800 possible futures on your own win rate.
 - **Annotated charts** of each playbook working and failing, and a **printable plan builder**.
+- **A Certificate of Completion** when you finish all 25 lessons.
 
 [See Trading Course Pro ($6)](https://cryptobolt.io/trading-course-pro) [Try 2 lessons free](https://cryptobolt.io/course-pro)
 

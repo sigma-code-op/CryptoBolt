@@ -169,7 +169,7 @@ def playbook(slug, title, goal, minutes, concept, cond, entry, stop, target, fai
     r_mult = abs(ex_tgt - ex_entry) / dist
     fee = ex_entry * size * 0.001
     body = (f'<p>{concept}</p>'
-            '<div class="mk-callout mk-callout-key-idea" role="note"><strong>A study framework, not a recommendation.</strong> No playbook works all the time. Your job is to define it precisely, test it (lesson 10) and discover when it fails.</div>'
+            '<div class="mk-callout mk-callout-key-idea" role="note"><strong>A study framework, not a recommendation.</strong> No playbook works all the time. Your job is to define it precisely, test it (lesson 19) and discover when it fails.</div>'
             '<h2 id="conditions">Conditions: all must be true</h2>' + ul(cond)
             + '<h2 id="rules">Entry, stop and targets</h2>'
             + tbl(['Part', 'Rule'], [['Entry', entry], ['Stop', stop], ['Targets', target]])
@@ -178,7 +178,7 @@ def playbook(slug, title, goal, minutes, concept, cond, entry, stop, target, fai
             + '<h2 id="worked">Worked example (made-up numbers)</h2>'
             f'<p>{ex_note} Account $1,000, risk 1% = ${risk_d:.0f}. Entry {ex_entry:g}, stop {ex_stop:g}, first target {ex_tgt:g}. The stop distance is {dist:g}, so size = ${risk_d:.0f} ÷ {dist:g} = <strong>{size:.2f} units</strong> (about ${ex_entry*size:,.0f} of position).</p>'
             + tbl(['Outcome', 'Result', 'In R'], [['Stopped out', f'-${risk_d:.2f}, plus about ${fee:.2f} in costs (0.1% round trip)', '-1.00R, plus costs'], ['Target hit', f'+${reward:.2f}, minus about ${fee:.2f} in costs', f'+{r_mult:.2f}R, minus costs']])
-            + f'<p>With a reward-to-risk of {r_mult:.1f}:1, you only need to win about {be_winrate(r_mult):.0f}% of the time to break even before costs. Whether this setup really wins that often is exactly what lesson 10 teaches you to find out.</p>'
+            + f'<p>With a reward-to-risk of {r_mult:.1f}:1, you only need to win about {be_winrate(r_mult):.0f}% of the time to break even before costs. Whether this setup really wins that often is exactly what lesson 19 teaches you to find out.</p>'
             + tryit('Open a chart, scroll back and mark ten examples where <em>every</em> condition was met. For each, write entry, stop and result in R honestly, including the failures. This is the start of a manual backtest.'))
     lesson(slug, 'Your system', title, goal, minutes, False, body, quiz)
 
@@ -262,7 +262,7 @@ lesson('journal-and-review', 'Discipline and proof', 'The journal and the weekly
            ['Total', f'{sum(trades):+g}R', 'Net result in risk units'], ['Win rate', f'{100*len(wins)/len(trades):.0f}%', 'Only useful next to the next two lines'],
            ['Average win', f'{sum(wins)/len(wins):+.3f}R', 'Size of winners'], ['Average loss', f'{sum(losses)/len(losses):+.1f}R', 'Size of losers (should be about -1R)'],
            ['Expectancy', f'{exp_:+.2f}R per trade', 'The average result of a typical trade'], ['Longest losing streak', f'{longest}', 'What to expect, and prepare for']])
-       + '<p>Ten trades is far too few to trust. It is a sample for learning the arithmetic. You need a hundred or more trades before the numbers say much, which is why lesson 10 uses backtests and paper trading to build the sample faster.</p>'
+       + '<p>Ten trades is far too few to trust. It is a sample for learning the arithmetic. You need a hundred or more trades before the numbers say much, which is why lesson 19 uses backtests and paper trading to build the sample faster.</p>'
        '<h2 id="weekly">The weekly review (30 minutes, same time every week)</h2>'
        + ol(['Count trades, total R, expectancy and <strong>rule adherence</strong> (the percentage of trades where every rule was followed).', 'Sort trades by setup. Which one makes money and which one leaks?',
              'Find your single most costly mistake of the week and write one rule to prevent it.', 'Decide: continue unchanged, change <strong>one</strong> thing, or pause. Write the decision down.'])
@@ -327,18 +327,18 @@ lesson('test-before-you-trade', 'Discipline and proof', 'Test before you trade',
 
 # ================================================================== 11
 plan = [('1-2', 'Finish the free course lessons you skipped. Write your account size, risk % and daily loss limit.'), ('3-4', 'Lessons 1 and 2 exercises: compute 5 position sizes by hand and check them with the calculator.'),
-        ('5-6', 'Fill in your trading plan (lesson 3). Read it aloud.'), ('7', 'First weekly review, even with no trades. Fix anything vague in the plan.'),
-        ('8-10', 'Choose ONE playbook. Mark 10 historical examples on the chart (lessons 4 to 6).'), ('11-12', 'Run the pre-session routine for two days with no trading. Log Green / Amber / Red.'),
+        ('5-6', 'Fill in your trading plan (lesson 9). Read it aloud.'), ('7', 'First weekly review, even with no trades. Fix anything vague in the plan.'),
+        ('8-10', 'Choose ONE playbook. Mark 10 historical examples on the chart (lessons 11 to 13).'), ('11-12', 'Run the pre-session routine for two days with no trading. Log Green / Amber / Red.'),
         ('13-14', 'Automated backtest of your playbook with fees. Record the result on the first 70% of the data.'), ('15', 'Check the held-out 30% once. Apply your criteria. Weekly review.'),
         ('16-21', 'Paper trade the plan: at most 2 trades a day. Journal every one in R with a screenshot.'), ('22', 'Weekly review: expectancy, rule adherence, biggest mistake. Change at most one rule.'),
-        ('23-28', 'Keep paper trading. Practise the daily loss limit and the cooldown rules from lesson 9.'), ('29', 'Count: at least 30 paper trades? Rule adherence above 90%? Expectancy above 0 after fees?'),
+        ('23-28', 'Keep paper trading. Practise the daily loss limit and the cooldown rules from lesson 18.'), ('29', 'Count: at least 30 paper trades? Rule adherence above 90%? Expectancy above 0 after fees?'),
         ('30', 'Decision day: continue paper trading, adjust one thing and repeat, or (only if the criteria pass) go live at a quarter of planned risk.')]
 lesson('thirty-day-program', 'Discipline and proof', 'The 30-day program',
        'Follow a day-by-day schedule that ends with evidence, not hope.', 10, False,
        '<p>A schedule you can follow without thinking. Each day takes 20 to 60 minutes. Treat it as an experiment: the goal is to finish with <em>evidence</em>, not to make money.</p>'
        + tbl(['Day', 'Task'], [[a, b] for a, b in plan])
        + key('After 30 days you will not be a profitable trader. You will have a written plan, a journal of real data and a clear answer to "does my idea hold up?". Most people skip that answer and find out with real money. You will not have to.')
-       + '<h2 id="finish">When you finish</h2><p>Complete this quiz and mark the lesson done. When every lesson is complete, your completion certificate appears at the top of the course page. Keep using the toolkit after the course ends: your <a href="#tool-journal">journal</a>, <a href="#tool-simulator">simulator</a> and <a href="#tool-plan">plan builder</a> stay in your account.</p>'
+       + '<h2 id="finish">When you finish</h2><p>Complete this quiz and mark the lesson done. When every lesson is complete, your Certificate of Completion unlocks: add your name and download it as an image or PDF from the Your certificate section. Keep using the toolkit after the course ends: your <a href="#tool-journal">journal</a>, <a href="#tool-simulator">simulator</a> and <a href="#tool-plan">plan builder</a> stay in your account.</p>'
        + '<p>Trading carries a high risk of loss and most people lose money. Nothing in this course is financial advice, a signal or a prediction.</p>',
        [Q('What is the main goal of the 30 days?', ['Make money quickly', 'Finish with evidence about whether your idea holds up', 'Win every trade', 'Find a secret indicator'], 1, 'The program is an experiment that produces evidence.'),
         Q('On decision day the criteria did NOT pass. What is a sensible choice?', ['Go live anyway', 'Adjust one thing and repeat, or continue paper trading', 'Double the risk', 'Delete the journal'], 1, 'Failing the criteria is information. Fix one thing and test again.'),
@@ -347,6 +347,18 @@ lesson('thirty-day-program', 'Discipline and proof', 'The 30-day program',
 
 # ------------------------------------------------------------------ SQL output
 def q(s): return "$cb$" + s + "$cb$"
+
+
+def _expand():
+    """Add the new lessons, extend the originals and put everything in course order (runs at import, so every importer sees the full course)."""
+    import types
+    from course_pro_more import finalize
+    H = types.SimpleNamespace(tbl=tbl, key=key, example=example, definition=definition, warn=warn, tryit=tryit, widget=widget, notes=notes,
+                              ul=ul, ol=ol, callout=callout, Q=Q, be_winrate=be_winrate, expectancy=expectancy, sim_hit_dd=sim_hit_dd)
+    LESSONS[:] = finalize(LESSONS, H)
+
+
+_expand()
 
 
 def main():

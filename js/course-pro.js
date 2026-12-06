@@ -10,6 +10,7 @@
         { id: 'tool-simulator', title: 'Risk simulator', short: 'Your numbers, 800 futures' },
         { id: 'tool-plan', title: 'Plan builder and checklist', short: 'Printable one-page plan' }
     ];
+    const QUIZ_QUESTIONS = 93;
     const app = document.getElementById('cp-app');
     if (!app) return;
 
@@ -76,6 +77,8 @@
         const total = state.lessons.length;
         const done = doneCount();
         const toolSide = '<p class="cc-side-mod">Your toolkit <span class="cp-badge cp-badge-new">Only in Pro</span></p><ol class="cc-side-list">' + TOOLS.map((t) => '<li><a href="#' + t.id + '" data-lesson-link="' + t.id + '"><span class="cc-side-n">T</span><span class="cc-side-t">' + esc(t.title) + (state.access ? '' : '<span class="cp-badge">Pro</span>') + '</span></a></li>').join('') + '</ol>';
+        const certDone = state.lessons.length && doneCount() === state.lessons.length;
+        const certSide = '<p class="cc-side-mod">Your certificate</p><ol class="cc-side-list"><li><a href="#certificate" data-lesson-link="certificate"><span class="cc-side-n">&#9733;</span><span class="cc-side-t">Certificate of completion' + (certDone ? ' <span class="cp-badge cp-badge-free">Ready</span>' : '') + '</span></a></li></ol>';
         const side = groups.map((g) => '<p class="cc-side-mod">' + esc(g.name) + '</p><ol class="cc-side-list">' + g.items.map((l) => {
             const p = state.progress[l.id];
             const locked = !l.is_preview && !state.access;
@@ -87,7 +90,7 @@
             '<div id="cp-cert"></div>' +
             '<div class="cc-layout"><aside class="cc-side" aria-label="Course map"><details class="cc-side-box" open><summary>Course map</summary>' +
             '<div class="cc-bar" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><i style="width:' + (total ? Math.round(100 * done / total) : 0) + '%"></i></div>' +
-            '<p class="cc-bar-t">' + done + ' of ' + total + ' lessons complete</p>' + side + toolSide + '</details></aside>' +
+            '<p class="cc-bar-t">' + done + ' of ' + total + ' lessons complete</p>' + side + toolSide + certSide + '</details></aside>' +
             '<article class="cc-lesson" id="cp-lesson" tabindex="-1"></article></div>';
         const so = document.getElementById('cp-signout');
         if (so) so.addEventListener('click', async () => { await state.client.auth.signOut(); });
@@ -107,13 +110,14 @@
     function currentSlug() {
         let h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
         if (!h) h = new URLSearchParams(location.search).get('lesson') || '';
-        if (TOOLS.some((t) => t.id === h) || state.lessons.some((l) => l.id === h)) return h;
+        if (h === 'certificate' || TOOLS.some((t) => t.id === h) || state.lessons.some((l) => l.id === h)) return h;
         const open = state.lessons.find((l) => (l.is_preview || state.access) && !(state.progress[l.id] && state.progress[l.id].completed));
         return (open || state.lessons[0] || {}).id;
     }
 
     async function showLesson() {
         const slug = currentSlug();
+        if (slug === 'certificate') return showCertificate();
         if (TOOLS.some((t) => t.id === slug)) return showTool(slug);
         const meta = state.lessons.find((l) => l.id === slug);
         const host = document.getElementById('cp-lesson');
@@ -140,6 +144,21 @@
     async function saveNote(key, value) {
         if (!state.user || !state.access) return;
         await state.client.from('course_notes').upsert({ user_id: state.user.id, course: COURSE, note_key: key, content: value, updated_at: new Date().toISOString() }, { onConflict: 'user_id,course,note_key' });
+    }
+
+    function showCertificate() {
+        const host = document.getElementById('cp-lesson');
+        if (!host) return;
+        state.current = 'certificate';
+        markActive();
+        document.title = 'Certificate of completion | Trading Course Pro | CryptoBolt';
+        if (!state.user || !state.access || !window.CPCert) {
+            host.innerHTML = '<div class="cp-tool-head"><span class="cp-kicker">Trading Course Pro</span><h2 class="cp-title">Your certificate of completion</h2></div>' + (window.CPCert ? lockedPanel() : '<div class="cp-box"><p>The certificate could not load. Please refresh the page.</p></div>');
+            bindAuthForm(host);
+            return;
+        }
+        window.CPCert.mount(host, { lessons: state.lessons, progress: state.progress, user: state.user, questions: QUIZ_QUESTIONS });
+        if (window.scrollY > 200) host.scrollIntoView({ block: 'start' });
     }
 
     async function showTool(slug) {
@@ -247,27 +266,7 @@
         if (!host) return;
         const all = state.lessons.length && doneCount() === state.lessons.length;
         if (!(state.user && state.access && all)) { host.innerHTML = ''; return; }
-        host.innerHTML = '<div class="cp-box cp-cert"><h2>You finished Trading Course Pro</h2><p>All lessons are complete. Open your completion certificate and use your browser\'s print function to save it as a PDF.</p><p><button type="button" class="mk-btn mk-btn-primary" id="cp-cert-btn">Open certificate</button></p></div>';
-        host.querySelector('#cp-cert-btn').addEventListener('click', openCertificate);
-    }
-
-    function openCertificate() {
-        const meta = (state.user && state.user.user_metadata) || {};
-        const name = meta.username || meta.full_name || (state.user.email || 'Student').split('@')[0];
-        let h = 5381; const idSrc = state.user.id + '|' + COURSE;
-        for (let i = 0; i < idSrc.length; i++) h = ((h << 5) + h + idSrc.charCodeAt(i)) >>> 0;
-        const certId = 'CB-PRO-' + h.toString(16).toUpperCase().padStart(8, '0');
-        const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-        const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Certificate of completion</title><style>' +
-            'body{margin:0;font-family:Inter,Arial,sans-serif;background:#fff;color:#111}.c{box-sizing:border-box;width:1040px;max-width:100%;margin:24px auto;padding:56px 64px;border:6px double #0a7a96;text-align:center}' +
-            'h1{font-size:40px;margin:8px 0 28px;letter-spacing:.02em}.k{letter-spacing:.2em;font-size:13px;color:#0a7a96;font-weight:700}.n{font-size:34px;font-weight:800;margin:10px 0;border-bottom:2px solid #111;display:inline-block;padding:0 24px 6px}' +
-            'p{font-size:16px;line-height:1.6}.s{font-size:12px;color:#555;margin-top:36px}.np{color:#b00;font-size:13px}@media print{.np{display:none}body{margin:0}.c{margin:0 auto}}</style></head><body><div class="c">' +
-            '<div class="k">CRYPTOBOLT</div><h1>Certificate of Completion</h1><p>This certifies that</p><div class="n">' + esc(name) + '</div>' +
-            '<p>completed all ' + state.lessons.length + ' lessons of<br><strong>Trading Course Pro</strong><br>(expectancy, risk, a written plan, playbooks, journaling and testing)</p>' +
-            '<p>' + esc(date) + '</p><p class="s">Certificate ID ' + certId + '. This is a course-completion certificate, not a financial qualification or licence. Educational content only, not financial advice.<br>cryptobolt.io</p>' +
-            '<p class="np">Press Ctrl+P (or Cmd+P) and choose "Save as PDF" to keep this certificate.</p></div></body></html>';
-        const blob = new Blob([html], { type: 'text/html' });
-        window.open(URL.createObjectURL(blob), '_blank', 'noopener');
+        host.innerHTML = '<div class="cp-box cp-cert"><h2>You finished Trading Course Pro</h2><p>All lessons are complete. Your certificate is ready: add your name and download it as an image or a PDF, or share it.</p><p><a class="mk-btn mk-btn-primary" href="#certificate">Get my certificate</a></p></div>';
     }
 
     // ---------- widgets ----------
@@ -276,6 +275,9 @@
             const kind = w.getAttribute('data-widget');
             if (kind === 'expectancy') expectancyWidget(w);
             if (kind === 'sizing') sizingWidget(w);
+            if (kind === 'liq') liqWidget(w);
+            if (kind === 'costs') costsWidget(w);
+            if (kind === 'streak') streakWidget(w);
         });
     }
 
@@ -307,6 +309,63 @@
             const risk = a * r, size = risk / dist, value = size * e, lev = value / a;
             out.innerHTML = '<div><span>Risk if stopped out</span><b>$' + fmt(risk) + '</b></div><div><span>Stop distance</span><b>' + fmt(100 * dist / e) + '%</b></div><div><span>Position size</span><b>' + fmt(size, 4) + ' units</b></div><div><span>Position value</span><b>$' + fmt(value) + '</b></div><div><span>Leverage this implies</span><b>' + fmt(lev, 1) + 'x</b></div>' +
                 (r > 0.02 ? '<div class="cp-warnline">Risking more than 2% per trade is aggressive while you are learning.</div>' : '');
+        };
+        w.addEventListener('input', run); run();
+    }
+
+    function liqWidget(w) {
+        w.className = 'cc-tool';
+        w.innerHTML = '<div class="cc-fields"><div class="cc-field"><label for="lq-side">Direction</label><span class="cc-input"><select id="lq-side"><option value="long">Long</option><option value="short">Short</option></select></span></div>' +
+            field('lq-e', 'Entry price', 100) + field('lq-s', 'Stop price', 97) + field('lq-l', 'Leverage (x)', 10) + field('lq-m', 'Maintenance margin (%)', 0.5) + '</div><div class="cp-res" id="lq-out" role="status"></div>';
+        const out = w.querySelector('#lq-out');
+        const run = () => {
+            const long = w.querySelector('#lq-side').value === 'long';
+            const e = num(w.querySelector('#lq-e').value), s = num(w.querySelector('#lq-s').value), l = num(w.querySelector('#lq-l').value), m = num(w.querySelector('#lq-m').value) / 100;
+            const dist = 1 / l - m;
+            if (!(e > 0 && l >= 1 && dist > 0)) { out.innerHTML = '<div><span>Enter an entry price, leverage of 1x or more and a maintenance margin below 1/leverage.</span></div>'; return; }
+            const liq = long ? e * (1 - dist) : e * (1 + dist);
+            const stopOk = long ? s < e : s > e;
+            const stopPct = stopOk ? Math.abs(e - s) / e : NaN;
+            const ratio = stopPct > 0 ? dist / stopPct : NaN;
+            let line = '';
+            if (!stopOk) line = '<div class="cp-warnline">The stop must be on the losing side of the entry.</div>';
+            else if (ratio < 1) line = '<div class="cp-warnline">Liquidation comes BEFORE your stop. The exchange, not you, will close this trade.</div>';
+            else if (ratio < 3) line = '<div class="cp-warnline">Liquidation is only ' + fmt(ratio, 1) + 'x as far as your stop. The working rule in this lesson is at least 3x.</div>';
+            out.innerHTML = '<div><span>Approx. liquidation price</span><b>' + fmt(liq, 4) + '</b></div><div><span>Move that liquidates you</span><b>' + fmt(dist * 100) + '%</b></div><div><span>Stop distance</span><b>' + (stopOk ? fmt(stopPct * 100) + '%' : '-') + '</b></div><div><span>Liquidation / stop distance</span><b class="' + (ratio >= 3 ? 'cp-pos' : 'cp-neg') + '">' + (Number.isFinite(ratio) ? fmt(ratio, 1) + 'x' : '-') + '</b></div>' + line +
+                '<div class="cp-small" style="grid-column:1/-1;border:0;padding:0">An approximation for an isolated position. Your exchange shows the exact number and it also depends on fees, funding and position tiers.</div>';
+        };
+        w.addEventListener('input', run); w.addEventListener('change', run); run();
+    }
+
+    function costsWidget(w) {
+        w.className = 'cc-tool';
+        w.innerHTML = '<div class="cc-fields">' + field('cs-st', 'Stop distance (%)', 1) + field('cs-fee', 'Round-trip fees (%)', 0.1) + field('cs-sl', 'Slippage, both sides (%)', 0.03) + field('cs-fr', 'Funding per 8h (%)', 0.01) + field('cs-h', 'Hours held', 24) + field('cs-ex', 'Gross expectancy (R)', 0.25) + '</div><div class="cp-res" id="cs-out" role="status"></div>';
+        const out = w.querySelector('#cs-out');
+        const run = () => {
+            const st = num(w.querySelector('#cs-st').value), fee = num(w.querySelector('#cs-fee').value), sl = num(w.querySelector('#cs-sl').value), fr = num(w.querySelector('#cs-fr').value), h = num(w.querySelector('#cs-h').value), ex = num(w.querySelector('#cs-ex').value);
+            if (!(st > 0)) { out.innerHTML = '<div><span>Enter a stop distance above zero.</span></div>'; return; }
+            const f = fee / st, s2 = sl / st, fu = (fr * Math.floor(h / 8)) / st, tot = f + s2 + fu, net = ex - tot;
+            out.innerHTML = '<div><span>Fees</span><b>' + fmt(f, 3) + 'R</b></div><div><span>Slippage</span><b>' + fmt(s2, 3) + 'R</b></div><div><span>Funding (payments in the hold)</span><b>' + fmt(fu, 3) + 'R</b></div><div><span>Total cost per trade</span><b class="cp-neg">' + fmt(tot, 3) + 'R</b></div><div><span>Net expectancy</span><b class="' + (net >= 0 ? 'cp-pos' : 'cp-neg') + '">' + sgn(net) + 'R</b></div>' + (tot > 0.15 ? '<div class="cp-warnline">Costs above 0.15R per trade eat most realistic edges. Widen the stop, hold less, or use a more liquid coin.</div>' : '');
+        };
+        w.addEventListener('input', run); run();
+    }
+
+    function streakWidget(w) {
+        w.className = 'cc-tool';
+        w.innerHTML = '<div class="cc-fields">' + field('st-w', 'Win rate (%)', 45) + field('st-n', 'Number of trades', 100, 1) + '</div><div class="cp-res" id="st-out" role="status"></div>';
+        const out = w.querySelector('#st-out');
+        const pRun = (n, pl, k) => {
+            let state = new Array(k).fill(0); state[0] = 1; let hit = 0;
+            for (let t = 0; t < n; t++) {
+                const nx = new Array(k).fill(0);
+                for (let i = 0; i < k; i++) { const pr = state[i]; if (!pr) continue; nx[0] += pr * (1 - pl); if (i + 1 === k) hit += pr * pl; else nx[i + 1] += pr * pl; }
+                state = nx;
+            }
+            return hit;
+        };
+        const run = () => {
+            const wr = Math.min(100, Math.max(0, num(w.querySelector('#st-w').value))) / 100, n = Math.min(2000, Math.max(1, Math.round(num(w.querySelector('#st-n').value))));
+            out.innerHTML = [3, 5, 7, 10].map((k) => '<div><span>At least one run of ' + k + ' losses</span><b>' + Math.round(100 * pRun(n, 1 - wr, k)) + '%</b></div>').join('') + '<div class="cp-small" style="grid-column:1/-1;border:0;padding:0">Assumes independent trades with a fixed win rate. Real results cluster a little more.</div>';
         };
         w.addEventListener('input', run); run();
     }
