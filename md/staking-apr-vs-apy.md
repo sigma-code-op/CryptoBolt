@@ -1,4 +1,4 @@
-# Crypto Staking: APR vs APY and the Real Risks | CryptoBolt
+# Highest APY Crypto Staking: APR vs APY & Risks | CryptoBolt
 
 > What crypto staking is, where rewards come from, APR vs APY, why a staking yield can still lose money, and what to ask before locking tokens up.
 
@@ -79,6 +79,26 @@ The differences here are small, which is a useful lesson in itself: compounding 
 The bigger question is the price of the coin. If you stake a token for a year, earn 5% in new tokens, and the token falls by 20%, your position is worth less in dollars even though the number of tokens went up. Staking rewards are paid in the asset, so they do not protect you from its price.
 
 Also check whether the quoted rate is fixed or variable. Many networks adjust rewards based on how much is staked overall, so a number that looks attractive today can change next month. The [staking calculator](https://cryptobolt.io/crypto-staking-calculator) lets you test different rates and compounding periods.
+
+## Highest APY crypto staking: how to compare yields without chasing them
+
+When people search for the highest APY crypto staking, they usually want a ranked list. A ranked list goes stale within days, because staking rates move with how much is staked, with token issuance and with platform promotions. What stays useful is a way to judge any rate you are shown.
+
+**Start with where the yield comes from.** A rate paid from transaction fees and modest, scheduled issuance is a different thing from a rate paid by a project handing out its own token to attract deposits. The second kind can look huge and fade as soon as the incentive budget runs out.
+
+**Then subtract dilution.** Real yield is roughly the quoted staking rate minus the rate at which the network creates new tokens. If a token pays 12% to stakers while its supply grows 10% a year, holders are only about 2% ahead of dilution.
+
+**Then price in the token itself.** A 60% APY on a token that falls 50% in the year leaves you behind in dollars. Using the same method as the example above: stake $1,000 of a token at 60% APY and you hold about 1.6 times as many tokens at year end. If the price has halved, that position is worth about $800, a 20% loss despite the headline yield. At a 6% APY on a token that holds its price, the position ends near $1,060. The higher number was the worse outcome.
+
+| What you see | What it can mean | What to check |
+| --- | --- | --- |
+| A rate far above its peers | Temporary incentives, high inflation, or extra risk | How long the rate is guaranteed and what happens when it ends |
+| Rate quoted as APY | Compounding is already included | Whether you can actually compound (some products pay out, some auto-compound) |
+| Rate quoted as APR | Compounding is not included | Convert to APY with the [staking calculator](https://cryptobolt.io/crypto-staking-calculator) before comparing |
+| "Flexible" versus "locked" products | Locked terms usually pay more | Unbonding time and what you give up if you need to sell |
+| A platform promising a fixed high rate | The platform is taking risk with your tokens | Who holds the tokens and how the yield is generated |
+
+A practical order for comparing options: first compare after-fee rates on the same measure (APR to APR or APY to APY), then compare lock-up terms, then compare who holds your tokens, and only then compare the headline number. If one product is far ahead of the others on the headline, treat that as a reason to ask more questions, not a reason to deposit faster.
 
 ## Questions to ask before you stake
 
