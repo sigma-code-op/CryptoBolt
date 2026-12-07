@@ -179,7 +179,7 @@ function priceOrNull(v) {
 // fence, sometimes bare — often after a lead-in like "Proposed actions (...):". Those copies are
 // removed from the text (the app shows real confirm cards instead), and if the model forgot the
 // <cw-actions> tags entirely, the first such copy is used as the payload.
-const ACTION_TYPES_RE = '(?:set_tp_sl|cancel_order|close_futures)';
+const ACTION_TYPES_RE = '(?:set_tp_sl|cancel_order|close_futures|open_daytrade)';
 const FENCED_ACTIONS_RE = new RegExp('```[a-z]*\\s*(\\[[\\s\\S]*?"type"\\s*:\\s*"' + ACTION_TYPES_RE + '"[\\s\\S]*?\\])\\s*```', 'gi');
 const BARE_ACTIONS_RE = new RegExp('(\\[\\s*\\{[^\\[\\]]*?"type"\\s*:\\s*"' + ACTION_TYPES_RE + '"[\\s\\S]*?\\}\\s*\\])', 'gi');
 const LEAD_IN_RE = /^[ \t>*_#-]*(?:proposed|suggested|recommended)\s+(?:actions?|changes?|proposals?)\b[^\n]*:\s*\**\s*$/gim;
@@ -200,7 +200,7 @@ function stripPrintedActions(text) {
 // the visible text (even when it can't be parsed), and every proposal is checked against the
 // snapshot the request carried — proposals that reference an id/symbol that isn't in it, use an
 // unknown type or carry bad numbers are silently dropped.
-export function extractActions(rawAnswer, trades) {
+export function extractActions(rawAnswer, trades, dayTrader) {
   const answer = String(rawAnswer ?? '');
   const blockRe = /<cw-actions>([\s\S]*?)<\/cw-actions>/gi;
 
@@ -219,7 +219,8 @@ export function extractActions(rawAnswer, trades) {
   text = printed.text;
   if (payload === null) payload = printed.fallbackPayload;
 
-  if (!trades || payload === null) return { text, actions: [] };
+  if ((!trades && !dayTrader) || payload === null) return { text, actions: [] };
+  trades = trades || { futuresPositions: [], holdings: [], pendingOrders: [] };
 
   let parsed;
   try {
@@ -273,6 +274,9 @@ export function extractActions(rawAnswer, trades) {
       const id = cleanId(item.id);
       if (!id || !futuresIds.has(id)) continue;
       action = { type: 'close_futures', id };
+    } else if (item.type === 'open_daytrade') {
+      action = dayTradeAction(item, dayTrader);
+      if (!action) continue;
     } else {
       continue;
     }
@@ -287,3 +291,157 @@ export function extractActions(rawAnswer, trades) {
   if (!text && actions.length) text = "Here's what I'd suggest for your practice account:";
   return { text, actions };
 }
+
+// ---------------------------------------------------------------------------
+// Day Trader (paper only). The browser runs the day-trading chain (scanner, entry, exit plan,
+// Time Machine, budget, risk gate) on live public data and sends the result as "dayTrader".
+// Here it is sanitised before it reaches the model, and any "open_daytrade" proposal must match
+// the plan in that report (same coin, side, entry, stop and target) or it is dropped, so the
+// model cannot invent a trade. The browser re-runs the risk gate with the visitor's real account
+// and live price when they click Confirm.
+// ---------------------------------------------------------------------------
+
+const STATUSES = new Set(['waiting', 'none', 'triggered', 'expired']);
+const VERDICTS = new Set(['positive-edge', 'coin-flip', 'negative-edge', 'not-enough-history']);
+const MARKETS = new Set(['spot', 'futures']);
+
+function cleanText(v, max = 160) {
+  return String(v ?? '').replace(/[<>`]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
+}
+
+export function sanitizeDayTraderContext(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const sel = raw.selected;
+  if (!sel || typeof sel !== 'object') return null;
+  const symbol = cleanSymbol(sel.symbol);
+  if (!symbol) return null;
+  const status = STATUSES.has(sel.status) ? sel.status : null;
+  if (!status) return null;
+
+  const range = sel.range && typeof sel.range === 'object'
+    ? { high: num(sel.range.high), low: num(sel.range.low), mid: num(sel.range.mid) }
+    : null;
+
+  let plan = null;
+  if (sel.plan && typeof sel.plan === 'object') {
+    plan = {
+      stop: num(sel.plan.stop), target: num(sel.plan.target), riskPerUnit: num(sel.plan.riskPerUnit),
+      rewardRisk: num(sel.plan.rewardRisk), flatByTs: num(sel.plan.flatByTs),
+    };
+  }
+
+  let timeMachine = null;
+  const tm = sel.timeMachine;
+  if (tm && typeof tm === 'object') {
+    const h = tm.history && typeof tm.history === 'object' ? tm.history : {};
+    timeMachine = {
+      sims: num(tm.sims), lookbackSessions: num(tm.lookbackSessions),
+      targetFirstPct: num(tm.targetFirstPct), stopFirstPct: num(tm.stopFirstPct),
+      openAtCloseSharePct: num(tm.openAtCloseSharePct), expectancyR: num(tm.expectancyR), feeR: num(tm.feeR),
+      history: { sessions: num(h.sessions), fired: num(h.fired), target: num(h.target), stop: num(h.stop), neither: num(h.neither), expectancyR: num(h.expectancyR) },
+      verdict: VERDICTS.has(tm.verdict) ? tm.verdict : null,
+    };
+  }
+
+  let sizing = null;
+  if (sel.sizing && typeof sel.sizing === 'object') {
+    const z = sel.sizing;
+    sizing = {
+      market: MARKETS.has(z.market) ? z.market : null, leverage: num(z.leverage), qty: num(z.qty),
+      notionalUsd: num(z.notionalUsd), marginUsd: num(z.marginUsd), lossAtStopUsd: num(z.lossAtStopUsd),
+      gainAtTargetUsd: num(z.gainAtTargetUsd), maxLossUsd: num(z.maxLossUsd), liqPrice: num(z.liqPrice),
+    };
+  }
+
+  let risk = null;
+  if (sel.risk && typeof sel.risk === 'object' && Array.isArray(sel.risk.checks)) {
+    risk = {
+      pass: sel.risk.pass === true,
+      checks: sel.risk.checks.slice(0, 12).map((c) => ({ name: cleanText(c && c.name, 60), ok: !!(c && c.ok), detail: cleanText(c && c.detail) })),
+    };
+  }
+
+  const selected = {
+    symbol, status, range,
+    side: sel.side === 'long' || sel.side === 'short' ? sel.side : null,
+    entry: num(sel.entry), overRangePct: num(sel.overRangePct), plan, timeMachine, sizing, risk,
+  };
+
+  const scanRaw = raw.scan && typeof raw.scan === 'object' ? raw.scan : {};
+  const setups = (Array.isArray(scanRaw.setups) ? scanRaw.setups : []).slice(0, 8).map((r) => {
+    const s = cleanSymbol(r && r.symbol);
+    if (!s) return null;
+    return { symbol: s, side: r.side === 'short' ? 'short' : 'long', overRangePct: num(r.overRangePct), volumeUsd: num(r.volumeUsd) };
+  }).filter(Boolean);
+
+  const lim = raw.limits && typeof raw.limits === 'object' ? raw.limits : {};
+  const today = raw.today && typeof raw.today === 'object' ? raw.today : {};
+  return {
+    asOfTs: num(raw.asOfTs),
+    sessionNote: 'Crypto trades 24/7, so the session is the UTC day. Opening range = first 15 minutes after 00:00 UTC; flat by 23:55 UTC.',
+    limits: {
+      maxLossPct: num(lim.maxLossPct), dailyLossLimitPct: num(lim.dailyLossLimitPct),
+      maxTradesPerDay: num(lim.maxTradesPerDay), positionCapPct: num(lim.positionCapPct), maxLeverage: num(lim.maxLeverage),
+    },
+    today: { tradesOpened: num(today.tradesOpened), realizedPnlUsd: num(today.realizedPnlUsd) },
+    scan: { universe: num(scanRaw.universe), setups },
+    selected,
+  };
+}
+
+const near = (a, b) => a !== null && b !== null && Math.abs(a - b) <= Math.abs(b) * 0.0005;
+
+// Returns a clean open_daytrade action, or null when it doesn't match the report's plan.
+function dayTradeAction(item, dt) {
+  if (!dt || !dt.selected || !dt.selected.plan || dt.selected.status !== 'triggered') return null;
+  const sel = dt.selected;
+  if (!sel.risk || sel.risk.pass !== true) return null;
+  if (sel.timeMachine && sel.timeMachine.verdict === 'negative-edge') return null;
+  const symbol = cleanSymbol(item.symbol);
+  if (!symbol || symbol !== sel.symbol || item.side !== sel.side) return null;
+  const entry = num(item.entry), stop = num(item.stop), target = num(item.target);
+  if (!near(entry, sel.entry) || !near(stop, sel.plan.stop) || !near(target, sel.plan.target)) return null;
+  const market = MARKETS.has(item.market) ? item.market : sel.sizing && sel.sizing.market;
+  if (!market || (sel.side === 'short' && market !== 'futures')) return null;
+  const action = { type: 'open_daytrade', symbol, side: sel.side, market, entry: sel.entry, stop: sel.plan.stop, target: sel.plan.target };
+  if (market === 'futures') {
+    const lev = num(item.leverage) ?? (sel.sizing && sel.sizing.leverage) ?? 3;
+    action.leverage = Math.min(5, Math.max(1, Math.round(lev)));
+  }
+  return action;
+}
+
+export const CHAT_DAYTRADER_PROMPT = `
+DAY TRADER MODE (paper trading only)
+
+The context includes "dayTrader": the result of CryptoBolt's day-trading method, run by the user's
+browser on live public data against their PRACTICE account (virtual money). The method is a chain:
+scanner (which coins closed outside today's opening range) -> entry timer (waiting / none /
+triggered / expired) -> exit plan (stop and target set before entry) -> Time Machine (10,000
+simulated rest-of-day paths plus the same rule re-run on past real days) -> budget (position size
+from a maximum loss) -> risk gate (PASS or BLOCK per check). Crypto trades 24/7, so the "day" is
+the UTC day.
+
+HOW TO ANSWER
+- Use only the numbers in dayTrader. Never invent prices, percentages or ids.
+- Walk through the chain in plain language for the selected coin: what the opening range was, whether
+  there is a trigger, where the stop and target sit and why, what the Time Machine says (the share
+  of paths that hit the target first vs the stop first, expectancy in R after fees, and how the same
+  rule did on past days), the position size and the loss at the stop, and which risk checks passed
+  or blocked.
+- The Time Machine is a simulation of what the last few weeks did, NOT a forecast. Say so. Never
+  promise profit, never say a trade "will" work, and never encourage more risk than the checks allow.
+- If status is not "triggered", say there is no setup yet, what would trigger one, and do not propose a trade.
+- If verdict is "negative-edge", or any risk check is blocked, recommend skipping and explain why.
+- Other coins in scan.setups are only leads; to plan one the user must ask for that coin.
+
+PROPOSING A PAPER TRADE
+Only when selected.status is "triggered", selected.risk.pass is true, the verdict is not
+"negative-edge", and the user asked to place or plan the trade, you may propose ONE trade as a card
+the user must click Confirm on. Nothing happens until then, and the app re-runs every risk check with
+live prices at that moment. After your written answer, append exactly one block (omit it otherwise):
+<cw-actions>[{"type":"open_daytrade","symbol":"<selected.symbol>","side":"<selected.side>","market":"<selected.sizing.market>","leverage":<selected.sizing.leverage or omit for spot>,"entry":<selected.entry>,"stop":<selected.plan.stop>,"target":<selected.plan.target>,"reason":"<one short sentence>"}]</cw-actions>
+Copy symbol, side, entry, stop and target exactly from dayTrader. The block is read by the app and hidden
+from the user: never print the JSON anywhere else, never use a code fence, keep "reason" plain text.
+Say clearly that this is practice money and that the trade must be closed before 23:55 UTC.
+`;

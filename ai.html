@@ -581,12 +581,21 @@
                     <button>What's the current market risk?</button>
                     <button>Explain this market simply</button>
                     <button>Review my open paper trades</button>
+                    <button>Scan for day-trade setups</button>
+                    <button>Plan a paper day trade</button>
                 </div>
 
                 <label id="ai-web-row" class="ai-trades-row ai-web-row" for="ai-web-toggle">
                     <input type="checkbox" id="ai-web-toggle" checked>
                     <span>
                         <strong>Web research</strong> — lets the AI search the web for the coin (news, announcements, updates) before it answers. Slower, but better researched.
+                    </span>
+                </label>
+
+                <label id="ai-daytrader-row" class="ai-trades-row" for="ai-daytrader-toggle">
+                    <input type="checkbox" id="ai-daytrader-toggle" checked>
+                    <span>
+                        <strong>Day Trader (paper only)</strong> — for day-trade questions the AI scans coins, checks the entry, plans the stop and target, runs a Time Machine simulation, sizes the position and applies risk limits. It can propose a practice trade that only happens after you confirm.
                     </span>
                 </label>
 
@@ -772,8 +781,9 @@
 </div>
 
 <script src="js/market-conditions-gauge.js?v=20260906"></script>
-<script src="js/ai-trades.js?v=20260930"></script>
-<script src="js/ai-chat.js?v=20261027"></script>
+<script src="js/ai-trades.js?v=20261207"></script>
+<script src="js/ai-daytrader.js?v=20261207"></script>
+<script src="js/ai-chat.js?v=20261207"></script>
 <script src="js/ai-research.js?v=20261027"></script>
 
     <script src="js/shadcn-ui.js?v=20260823" defer></script>

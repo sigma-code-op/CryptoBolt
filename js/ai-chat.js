@@ -568,6 +568,11 @@
             const tradesContext = await collectTradesContext();
             if (tradesContext) payload.trades = tradesContext;
 
+            // Day Trader (paper only): for day-trade questions the browser runs the scanner, entry
+            // timer, exit plan, Time Machine, sizing and risk gate on live public data first.
+            const dayTraderContext = await collectDayTraderContext(question);
+            if (dayTraderContext) payload.dayTrader = dayTraderContext;
+
             // Web research: the server lets the model search the web for this question.
             const webSearch = webResearchOn();
             if (webSearch) payload.webSearch = true;
@@ -630,6 +635,43 @@
             return null;
         }
     }
+
+    /* -----------------------------
+       DAY TRADER (paper only) — see js/ai-daytrader.js
+    ----------------------------- */
+    const DAYTRADER_KEY = "cw_ai_daytrader";
+    const dayTraderApi = () => window.cwDayTrader || null;
+    const dayTraderOn = () => localStorage.getItem(DAYTRADER_KEY) !== "0";
+    const DAYTRADE_INTENT = /(day[\s-]?trad|\bscan\b|set-?ups?\b|breakout|opening range|time machine|plan (?:a |the |my )?(?:paper )?(?:trade|entry)|(?:place|open|take) (?:a |the )?(?:paper )?(?:day )?trade|risk check|stop and target|position size)/i;
+    const COIN_WORDS = {
+        bitcoin: "BTC", btc: "BTC", ethereum: "ETH", eth: "ETH", solana: "SOL", sol: "SOL", bnb: "BNB", xrp: "XRP",
+        doge: "DOGE", dogecoin: "DOGE", ada: "ADA", cardano: "ADA", avax: "AVAX", link: "LINK", chainlink: "LINK",
+        ton: "TON", dot: "DOT", ltc: "LTC", litecoin: "LTC", near: "NEAR", sui: "SUI", pepe: "PEPE", fet: "FET",
+        ankr: "ANKR", arb: "ARB", op: "OP", atom: "ATOM", trx: "TRX", shib: "SHIB", apt: "APT", inj: "INJ",
+    };
+
+    async function collectDayTraderContext(question) {
+        const dt = dayTraderApi();
+        const ai = tradesApi();
+        if (!dt || !ai || !dayTraderOn() || !DAYTRADE_INTENT.test(question || "")) return null;
+        try {
+            const words = (question.toLowerCase().match(/[a-z]{2,10}/g) || []);
+            const hit = words.find((w) => COIN_WORDS[w]);
+            const coin = hit ? COIN_WORDS[hit] : (marketData?.asset || symbol().replace("USDT", "")).toUpperCase();
+            return await dt.buildContext(coin, ai);
+        } catch (err) {
+            console.warn("[CryptoBolt AI] day-trader scan failed:", err);
+            return null;
+        }
+    }
+
+    (() => {
+        const box = $("ai-daytrader-toggle");
+        if (!box) return;
+        if (!dayTraderApi()) { $("ai-daytrader-row")?.classList.add("hidden"); return; }
+        box.checked = dayTraderOn();
+        box.addEventListener("change", (e) => localStorage.setItem(DAYTRADER_KEY, e.target.checked ? "1" : "0"));
+    })();
 
     function syncTradesToggle() {
         const box = $("ai-trades-toggle");
@@ -699,7 +741,7 @@
             dismissBtn.textContent = "Dismiss";
             buttons.append(confirmBtn, dismissBtn);
 
-            const label = { set_tp_sl: "Update exits", cancel_order: "Cancel order", close_futures: "Close position" }[action.type] || "Change";
+            const label = { set_tp_sl: "Update exits", cancel_order: "Cancel order", close_futures: "Close position", open_daytrade: "Open paper day trade" }[action.type] || "Change";
             title.textContent = label;
             detail.textContent = "Checking the current account…";
             if (action.reason) reason.textContent = `Why: ${action.reason}`;
@@ -717,7 +759,7 @@
             // Fill in a live preview (title/detail) as soon as prices load.
             (async () => {
                 const state = api.readState(localStorage);
-                const quotes = await api.fetchQuotes(api.neededSymbols(state));
+                const quotes = await api.fetchQuotes(api.neededSymbolsFor(state, action));
                 const pv = api.previewAction(state, action, quotes);
                 if (pv.ok) { title.textContent = pv.title; detail.textContent = pv.detail; }
                 else { detail.textContent = pv.error; confirmBtn.disabled = true; }
@@ -729,7 +771,7 @@
                 detail.textContent = "Applying…";
                 try {
                     const state = api.readState(localStorage);
-                    const quotes = await api.fetchQuotes(api.neededSymbols(state));
+                    const quotes = await api.fetchQuotes(api.neededSymbolsFor(state, action));
                     // Re-read right before writing so we never clobber a change made in the meantime.
                     const fresh = api.readState(localStorage);
                     const result = api.applyAction(fresh, action, quotes);

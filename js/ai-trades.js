@@ -273,9 +273,26 @@
         return { fillPrice, closeNotional, fee, funding, netPnl, proceeds: Math.max(0, p.margin + netPnl) };
     }
 
+    // Extra action types registered by other scripts (js/ai-daytrader.js adds "open_daytrade").
+    // Each is { label, neededSymbols(action), preview(state, action, quotes, now), apply(...) }.
+    const extensions = {};
+    function registerAction(type, impl) {
+        if (typeof type === "string" && impl && typeof impl.preview === "function" && typeof impl.apply === "function") {
+            extensions[type] = impl;
+        }
+    }
+    const actionLabel = (type) => (extensions[type] && extensions[type].label) || null;
+    function neededSymbolsFor(state, action) {
+        const set = new Set(neededSymbols(state));
+        const ext = action && extensions[action.type];
+        if (ext && typeof ext.neededSymbols === "function") ext.neededSymbols(action).forEach((s) => s && set.add(s));
+        return Array.from(set);
+    }
+
     // Returns { ok:true, title, detail } or { ok:false, error }.
     function previewAction(state, action, quotes) {
         if (!action || typeof action !== "object") return fail("Unknown action.");
+        if (extensions[action.type]) return extensions[action.type].preview(state, action, quotes, Date.now());
 
         if (action.type === "cancel_order") {
             const o = state.pendingOrders.find((x) => x.id === action.id);
@@ -337,6 +354,11 @@
     // the current account/prices wouldn't allow.
     function applyAction(state, action, quotes, now) {
         now = now || Date.now();
+        if (action && extensions[action.type]) {
+            const pv = extensions[action.type].preview(state, action, quotes, now);
+            if (!pv.ok) return { ok: false, error: pv.error };
+            return extensions[action.type].apply(state, action, quotes, now);
+        }
         const check = previewAction(state, action, quotes);
         if (!check.ok) return { ok: false, error: check.error };
 
@@ -429,6 +451,9 @@
         persistState,
         hasActivity,
         neededSymbols,
+        neededSymbolsFor,
+        registerAction,
+        actionLabel,
         fetchQuotes,
         buildTradesContext,
         previewAction,

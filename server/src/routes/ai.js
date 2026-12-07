@@ -21,8 +21,10 @@ import {
 } from '../lib/ai-prompts.js';
 import {
   sanitizeTradesContext,
+  sanitizeDayTraderContext,
   extractActions,
   CHAT_TRADES_PROMPT,
+  CHAT_DAYTRADER_PROMPT,
 } from '../lib/ai-trade-actions.js';
 import {
   AI_ERROR_CODES,
@@ -452,6 +454,10 @@ router.post(
     // "Let AI see my paper trades" on. Best-effort like history: malformed → treated as absent.
     const trades = sanitizeTradesContext(req.body?.trades);
 
+    // Optional day-trader report (paper trading only): the browser ran the day-trading chain on
+    // live public data; here it is sanitised and used to check any trade the model proposes.
+    const dayTrader = sanitizeDayTraderContext(req.body?.dayTrader);
+
     const contextText =
       JSON.stringify({
 
@@ -466,6 +472,8 @@ router.post(
 
         ...(trades ? { paperTrades: trades } : {}),
 
+        ...(dayTrader ? { dayTrader } : {}),
+
         note:
           trades
             ? 'paperTrades is the visitor\'s simulated practice account (virtual money). The rest is market research context.'
@@ -475,15 +483,16 @@ router.post(
     try {
 
       const baseSystem =
-        trades
+        (trades
           ? `${CHAT_SYSTEM_PROMPT}\n${CHAT_TRADES_PROMPT}`
-          : CHAT_SYSTEM_PROMPT;
+          : CHAT_SYSTEM_PROMPT) +
+        (dayTrader ? `\n${CHAT_DAYTRADER_PROMPT}` : '');
 
       const buildParams = (withWeb) => ({
         model: GROQ_MODEL,
 
         // Reasoning tokens share this budget, and a web-researched answer needs more room.
-        max_tokens: withWeb ? 2600 : (trades ? 1300 : 900),
+        max_tokens: withWeb ? 2600 : (dayTrader ? 1800 : (trades ? 1300 : 900)),
 
         reasoning_effort: 'low',
 
@@ -558,7 +567,8 @@ router.post(
       const { text: visibleAnswer, actions } =
         extractActions(
           answer,
-          trades
+          trades,
+          dayTrader
         );
 
       answer =
