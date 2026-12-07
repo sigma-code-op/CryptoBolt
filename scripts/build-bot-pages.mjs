@@ -114,7 +114,7 @@ ${p.related.join('\n')}
 
 `;
   h = h.slice(0, a) + body + h.slice(b);
-  rep(/<script src="js\/hyperliquid-calculator\.js\?v=\d+" defer><\/script>/, `<script src="js/${p.js}?v=20261125" defer></script>`);
+  rep(/<script src="js\/hyperliquid-calculator\.js\?v=\d+" defer><\/script>/, `${p.js === 'backtest-lab.js' ? '<script src="js/exchange-feeds.js?v=20261206" defer></script>\n' : ''}<script src="js/${p.js}?v=${p.js === 'backtest-lab.js' ? '20261206' : '20261125'}" defer></script>`);
   return h;
 }
 

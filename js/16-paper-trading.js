@@ -93,6 +93,20 @@ function effectiveLiqPrice(side, liqPrice, qty, fundingPaid) {
     return side === 'long' ? liqPrice + shift : liqPrice - shift;
 }
 
+// ---------- Trailing stop (futures) ----------
+// Stop price `pct` percent behind a reference price: a long trails below the best price seen, a short above it.
+function trailStopFor(side, ref, pct) { return side === 'long' ? ref * (1 - pct / 100) : ref * (1 + pct / 100); }
+// Advances a position's trailing stop for a new mark price. Pure: returns {trailRef, slPrice, moved}.
+// The stop only ever moves in the trader's favour, never back, and never when no trail is set.
+function ratchetTrailingStop(p, mark) {
+    if (!p || !p.trailPct || !(mark > 0)) return { trailRef: p ? p.trailRef : null, slPrice: p ? p.slPrice : null, moved: false };
+    const better = p.side === 'long' ? mark > (p.trailRef || 0) : (!p.trailRef || mark < p.trailRef);
+    if (!better) return { trailRef: p.trailRef, slPrice: p.slPrice, moved: false };
+    const ns = trailStopFor(p.side, mark, p.trailPct);
+    const tighter = !p.slPrice || (p.side === 'long' ? ns > p.slPrice : ns < p.slPrice);
+    return { trailRef: mark, slPrice: tighter ? ns : p.slPrice, moved: tighter };
+}
+
 // ---------- Performance analytics ----------
 // A trade-log row that ends a position (as opposed to opening one). Spot exits are logged with
 // side 'sell'; futures exits keep side 'long'/'short' and are distinguished by type.
@@ -431,6 +445,8 @@ function estimateFillPrice(side, referencePrice, bid, ask, notionalUsd) {
     const tpslRow = document.getElementById('tpsl-row');
     const tpInput = document.getElementById('order-tp-input');
     const slInput = document.getElementById('order-sl-input');
+    const trailRow = document.getElementById('trail-row');
+    const trailInput = document.getElementById('order-trail-input');
     const livePriceEl = document.getElementById('order-live-price');
     const liveChangeEl = document.getElementById('order-live-change');
 
@@ -579,6 +595,8 @@ function estimateFillPrice(side, referencePrice, bid, ask, notionalUsd) {
         // they apply to either side since Long and Short are both entries.
         const show = currentMarket === 'futures' || currentSide === 'buy';
         tpslRow.classList.toggle('hidden', !show);
+        if (trailRow) trailRow.classList.toggle('hidden', !(show && currentMarket === 'futures'));
+        if (!show || currentMarket !== 'futures') { if (trailInput) trailInput.value = ''; }
         if (!show) { tpInput.value = ''; slInput.value = ''; }
     }
 
@@ -698,7 +716,13 @@ function estimateFillPrice(side, referencePrice, bid, ask, notionalUsd) {
         }
         return { tpPrice, slPrice, error };
     }
-    function clearTpSlInputs() { tpInput.value = ''; slInput.value = ''; }
+    function clearTpSlInputs() { tpInput.value = ''; slInput.value = ''; if (trailInput) trailInput.value = ''; }
+    // Optional trailing-stop distance (percent of price) for a futures position. Returns null when blank/invalid.
+    function readTrailPct() {
+        if (!trailInput || currentMarket !== 'futures') return null;
+        const v = parseFloat(trailInput.value);
+        return Number.isFinite(v) && v > 0 && v < 50 ? v : null;
+    }
 
     // ---------- Trade execution ----------
     function executeBuy(symbol, qty, price, type, tpPrice, slPrice) {
@@ -776,8 +800,16 @@ function estimateFillPrice(side, referencePrice, bid, ask, notionalUsd) {
         if (currentLeverage > maxLev) { showToast(`${symbol} allows a maximum of ${maxLev}x leverage.`, 'error'); applyLeverageLimit(); return; }
         const leverage = currentLeverage;
         const side = currentSide === 'buy' ? 'long' : 'short';
-        const { tpPrice, slPrice, error } = readTpSl(side, refPrice);
+        const { tpPrice, slPrice: manualSl, error } = readTpSl(side, refPrice);
         if (error) { showToast(error, 'error'); return; }
+        const trailPct = readTrailPct();
+        if (trailInput && trailInput.value.trim() !== '' && trailPct === null) { showToast('Trailing stop must be between 0 and 50 percent.', 'error'); return; }
+        let slPrice = manualSl;
+        if (trailPct !== null) {
+            // The trailing stop starts that distance from the current price and only ever moves in your favour.
+            const initial = trailStopFor(side, refPrice, trailPct);
+            slPrice = manualSl === null ? initial : (side === 'long' ? Math.max(manualSl, initial) : Math.min(manualSl, initial));
+        }
         const notional = margin * leverage;
         const fee = notional * FEE_RATE;
         const totalRequired = margin + fee;
@@ -802,7 +834,7 @@ function estimateFillPrice(side, referencePrice, bid, ask, notionalUsd) {
 
         cash -= totalRequired;
         const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-        futuresPositions.push({ id, ts: Date.now(), symbol, side, entryPrice, qty, leverage, margin, notional, liqPrice, tpPrice, slPrice, fundingPaid: 0, lastFundingTs: Date.now() });
+        futuresPositions.push({ id, ts: Date.now(), symbol, side, entryPrice, qty, leverage, margin, notional, liqPrice, tpPrice, slPrice, fundingPaid: 0, lastFundingTs: Date.now(), trailPct: trailPct || null, trailRef: trailPct ? entryPrice : null });
         trades.unshift({ id: `${id}_open`, ts: Date.now(), symbol, side, type: 'open', qty, price: entryPrice, value: notional, fee, realizedPnl: null, leverage });
         showToast(`Opened ${leverage}x ${side.toUpperCase()} on ${symbol} @ ${fmtUsd(entryPrice, priceFmt(entryPrice))}. Est. liq. ${fmtUsd(liqPrice, priceFmt(liqPrice))}.`, 'success');
         amountInput.value = '';
@@ -898,6 +930,12 @@ function estimateFillPrice(side, referencePrice, bid, ask, notionalUsd) {
         futuresPositions.slice().forEach(p => {
             const mark = getPrice(p.symbol);
             if (!mark) return;
+            if (p.trailPct) {
+                // Ratchet the stop: track the best price since entry and keep the stop trailPct away from it.
+                const r = ratchetTrailingStop(p, mark);
+                p.trailRef = r.trailRef; p.slPrice = r.slPrice;
+                if (r.moved && Date.now() - (window.__cwTrailPersist || 0) > 4000) { window.__cwTrailPersist = Date.now(); persist(); }
+            }
             const tpHit = p.tpPrice && (p.side === 'long' ? mark >= p.tpPrice : mark <= p.tpPrice);
             const slHit = p.slPrice && (p.side === 'long' ? mark <= p.slPrice : mark >= p.slPrice);
             if (tpHit) closeFuturesPosition(p.id, 'tp');
@@ -1136,7 +1174,7 @@ function estimateFillPrice(side, referencePrice, bid, ask, notionalUsd) {
                 : '';
             const sideColor = p.side === 'long' ? 'text-[#14d38a] bg-[#14d38a]/10 border-[#14d38a]/30' : 'text-[#ff4d6a] bg-[#ff4d6a]/10 border-[#ff4d6a]/30';
             const tpSlNote = (p.tpPrice || p.slPrice)
-                ? `<div class="text-[9px] font-normal mt-0.5">${p.tpPrice ? `<span class="text-[#14d38a]">TP ${fmtUsd(p.tpPrice, priceFmt(p.tpPrice))}</span>` : ''}${p.tpPrice && p.slPrice ? ' <span class="text-gray-700">·</span> ' : ''}${p.slPrice ? `<span class="text-[#ff4d6a]">SL ${fmtUsd(p.slPrice, priceFmt(p.slPrice))}</span>` : ''}</div>`
+                ? `<div class="text-[9px] font-normal mt-0.5">${p.tpPrice ? `<span class="text-[#14d38a]">TP ${fmtUsd(p.tpPrice, priceFmt(p.tpPrice))}</span>` : ''}${p.tpPrice && p.slPrice ? ' <span class="text-gray-700">·</span> ' : ''}${p.slPrice ? `<span class="text-[#ff4d6a]">${p.trailPct ? 'Trail ' + p.trailPct + '% · ' : ''}SL ${fmtUsd(p.slPrice, priceFmt(p.slPrice))}</span>` : ''}</div>`
                 : '';
             return `
                 <tr class="hover:bg-gray-800/40 transition-colors">
@@ -1639,15 +1677,21 @@ function estimateFillPrice(side, referencePrice, bid, ask, notionalUsd) {
     document.getElementById('reset-account-btn').addEventListener('click', () => resetModal.classList.add('cw-visible'));
     document.getElementById('reset-modal-close').addEventListener('click', () => resetModal.classList.remove('cw-visible'));
     document.getElementById('reset-modal-cancel').addEventListener('click', () => resetModal.classList.remove('cw-visible'));
+    const resetBalanceSel = document.getElementById('reset-balance');
+    const resetBalanceLabel = document.getElementById('reset-balance-label');
+    if (resetBalanceSel && resetBalanceLabel) {
+        resetBalanceSel.addEventListener('change', () => { resetBalanceLabel.textContent = fmtUsd(parseFloat(resetBalanceSel.value) || STARTING_BALANCE); });
+    }
     document.getElementById('reset-modal-confirm').addEventListener('click', () => {
-        cash = STARTING_BALANCE;
-        totalDeposited = STARTING_BALANCE;
+        const startBal = [1000, 10000, 50000, 100000].includes(parseFloat(resetBalanceSel && resetBalanceSel.value)) ? parseFloat(resetBalanceSel.value) : STARTING_BALANCE;
+        cash = startBal;
+        totalDeposited = startBal;
         holdings = []; trades = []; pendingOrders = []; futuresPositions = [];
-        equityCurve = [{ ts: Date.now(), equity: STARTING_BALANCE }];
+        equityCurve = [{ ts: Date.now(), equity: startBal }];
         lastEquitySnapshot = Date.now();
         persist(); renderAll(); updateEquityChart();
         resetModal.classList.remove('cw-visible');
-        showToast('Account reset to $10,000.00.', 'success');
+        showToast(`Account reset to ${fmtUsd(startBal)}.`, 'success');
     });
     resetModal.addEventListener('click', (e) => { if (e.target === resetModal) resetModal.classList.remove('cw-visible'); });
 

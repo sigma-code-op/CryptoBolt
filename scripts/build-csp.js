@@ -121,6 +121,14 @@ const CONNECT_SRC = [
   // Multi-exchange price comparison widget (js/26-exchange-compare.js) — Coinbase's public,
   // unauthenticated spot-price endpoint, same trust tier as the CoinGecko/Fear&Greed calls above.
   'https://api.coinbase.com',
+  // Cross-venue prices, candle fallbacks and the landing-page AI demo (js/exchange-feeds.js, js/home-ai-demo.js):
+  // each is a public, unauthenticated, read-only market-data endpoint.
+  'https://api.kraken.com',
+  'https://api.bybit.com',
+  'https://www.okx.com',
+  'https://api.hyperliquid.xyz',
+  // Landing-page proof strip (js/home-proof.js): public repo stars and last-commit date.
+  'https://api.github.com',
   'https://api.cryptobolt.io',
   'https://xdfkumkkfskdmlemelso.supabase.co',
   'wss://xdfkumkkfskdmlemelso.supabase.co',

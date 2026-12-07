@@ -94,6 +94,7 @@
             params: [{ k: 'period', label: 'Period', v: 20, min: 5, max: 200 }, { k: 'k', label: 'Std devs', v: 2, min: 0.5, max: 5 }] },
         donchian: { label: 'Donchian breakout', desc: 'Buy a close above the highest high of the last N bars, exit below the lowest low of the last N/2 bars.',
             params: [{ k: 'period', label: 'Lookback bars', v: 20, min: 4, max: 400 }] },
+        custom: { label: 'Custom rules (build your own)', desc: 'Combine conditions yourself, for example RSI below 30 AND price above the 200 EMA. Every rule in a group must be true at the same time.', params: [], custom: true },
         hold: { label: 'Buy and hold', desc: 'Baseline: buy on the first bar and keep it.', params: [] }
     };
 
@@ -108,6 +109,7 @@
         var c = cs.c, n = c.length, sig = new Array(n), i, pos = 0, s, f, a, b, line, sg, r, m, sd, up, lo, hi, lw, hiX, loX, x;
         for (i = 0; i < n; i++) sig[i] = 0;
         if (name === 'hold') { for (i = 0; i < n; i++) sig[i] = 1; return sig; }
+        if (name === 'custom') return customSignals(p && p.rules, cs, allowShort);
         if (name === 'sma_cross' || name === 'ema_cross') {
             f = name === 'sma_cross' ? sma(c, p.fast) : ema(c, p.fast);
             s = name === 'sma_cross' ? sma(c, p.slow) : ema(c, p.slow);
@@ -167,6 +169,129 @@
                 sig[i] = pos;
             }
             return sig;
+        }
+        return sig;
+    }
+
+    /* ------------------------------ custom rule builder ------------------------------ */
+    // A rule is { l, op, r }: left and right are operands, op compares them on each bar's CLOSE.
+    // Operands: close|open|high|low, a number, sma(n) ema(n) rsi(n) atr(n) highest(n) lowest(n),
+    // bb_upper(n,k) bb_lower(n,k) bb_mid(n), macd macd_signal macd_hist. "ema50" works like "ema(50)".
+    var OPS = ['>', '<', '>=', '<=', 'crosses_above', 'crosses_below'];
+    var MAX_RULES = 4, MAX_PERIOD = 400;
+
+    function atrSeries(cs, n) {
+        var out = nanArr(cs.c.length), tr = nanArr(cs.c.length), i, s = 0, prev = NaN;
+        for (i = 1; i < cs.c.length; i++) tr[i] = Math.max(cs.h[i] - cs.l[i], Math.abs(cs.h[i] - cs.c[i - 1]), Math.abs(cs.l[i] - cs.c[i - 1]));
+        for (i = 1; i < cs.c.length; i++) {
+            if (i < n) { s += tr[i]; continue; }
+            if (i === n) { s += tr[i]; prev = s / n; out[i] = prev; continue; }
+            prev = (prev * (n - 1) + tr[i]) / n; out[i] = prev;
+        }
+        return out;
+    }
+
+    // Returns { key, build(cs) } or throws an Error with a plain-English message.
+    function parseOperand(text) {
+        var t = String(text === undefined || text === null ? '' : text).toLowerCase().replace(/\s+/g, ''), m, n, k;
+        if (!t) throw new Error('A rule has an empty side. Type something like rsi(14), ema(200), close or 30.');
+        if (/^-?\d+(\.\d+)?$/.test(t)) { n = parseFloat(t); return { key: 'n:' + n, build: function (cs) { var a = nanArr(cs.c.length), i; for (i = 0; i < a.length; i++) a[i] = n; return a; } }; }
+        if (/^(close|open|high|low)$/.test(t)) { k = { close: 'c', open: 'o', high: 'h', low: 'l' }[t]; return { key: t, build: function (cs) { return cs[k]; } }; }
+        m = /^(sma|ema|rsi|atr|highest|lowest)\(?(\d+)\)?$/.exec(t);
+        if (m) {
+            n = parseInt(m[2], 10);
+            if (n < 2 || n > MAX_PERIOD) throw new Error('"' + m[1] + '" needs a period between 2 and ' + MAX_PERIOD + '.');
+            return { key: m[1] + n, build: function (cs) {
+                if (m[1] === 'sma') return sma(cs.c, n);
+                if (m[1] === 'ema') return ema(cs.c, n);
+                if (m[1] === 'rsi') return rsi(cs.c, n);
+                if (m[1] === 'atr') return atrSeries(cs, n);
+                return prevExtreme(m[1] === 'highest' ? cs.h : cs.l, n, m[1] === 'highest');
+            } };
+        }
+        m = /^bb_(upper|lower|mid)\((\d+)(?:,(\d+(?:\.\d+)?))?\)$/.exec(t);
+        if (m) {
+            n = parseInt(m[2], 10); k = m[3] ? parseFloat(m[3]) : 2;
+            if (n < 5 || n > MAX_PERIOD) throw new Error('Bollinger bands need a period between 5 and ' + MAX_PERIOD + '.');
+            return { key: t, build: function (cs) {
+                var mid = sma(cs.c, n), sd = stdev(cs.c, n), out = nanArr(cs.c.length), i;
+                for (i = 0; i < out.length; i++) if (!isNaN(mid[i])) out[i] = m[1] === 'mid' ? mid[i] : (m[1] === 'upper' ? mid[i] + k * sd[i] : mid[i] - k * sd[i]);
+                return out;
+            } };
+        }
+        if (/^macd(_signal|_hist)?$/.test(t)) {
+            return { key: t, build: function (cs) {
+                var a = ema(cs.c, 12), b = ema(cs.c, 26), line = nanArr(cs.c.length), i, sg, out = nanArr(cs.c.length);
+                for (i = 0; i < line.length; i++) if (!isNaN(a[i]) && !isNaN(b[i])) line[i] = a[i] - b[i];
+                if (t === 'macd') return line;
+                sg = ema(line, 9);
+                if (t === 'macd_signal') return sg;
+                for (i = 0; i < out.length; i++) if (!isNaN(line[i]) && !isNaN(sg[i])) out[i] = line[i] - sg[i];
+                return out;
+            } };
+        }
+        throw new Error('Do not know "' + text + '". Try close, a number, rsi(14), ema(200), sma(50), atr(14), highest(20), lowest(20), bb_lower(20,2) or macd.');
+    }
+
+    function normOp(op) { var o = String(op || '').toLowerCase().replace(/\s+/g, '_'); if (o === 'crosses_up' || o === 'cross_above') o = 'crosses_above'; if (o === 'crosses_down' || o === 'cross_below') o = 'crosses_below'; return o; }
+
+    // Checks a rules object and returns a list of plain-English problems (empty = fine).
+    function validateRules(rules) {
+        var errs = [], groups = ['longEntry', 'longExit', 'shortEntry', 'shortExit'];
+        if (!rules || !rules.longEntry || !rules.longEntry.length) return ['Add at least one "Buy when" rule.'];
+        groups.forEach(function (g) {
+            var list = rules[g] || [];
+            if (list.length > MAX_RULES) errs.push('Use at most ' + MAX_RULES + ' rules per group.');
+            list.forEach(function (r) {
+                try { parseOperand(r.l); parseOperand(r.r); } catch (e) { errs.push(e.message); }
+                if (OPS.indexOf(normOp(r.op)) < 0) errs.push('Unknown comparison "' + r.op + '".');
+            });
+        });
+        return errs.filter(function (e, i) { return errs.indexOf(e) === i; });
+    }
+
+    function compileGroup(list, cs, cache) {
+        return (list || []).map(function (r) {
+            var a = [r.l, r.r].map(function (x) {
+                var po = parseOperand(x);
+                if (!cache[po.key]) cache[po.key] = po.build(cs);
+                return cache[po.key];
+            });
+            return { l: a[0], r: a[1], op: normOp(r.op) };
+        });
+    }
+
+    function ruleHolds(rule, i) {
+        var l = rule.l[i], r = rule.r[i], pl, pr;
+        if (isNaN(l) || isNaN(r)) return false;
+        switch (rule.op) {
+            case '>': return l > r;
+            case '<': return l < r;
+            case '>=': return l >= r;
+            case '<=': return l <= r;
+            case 'crosses_above': pl = rule.l[i - 1]; pr = rule.r[i - 1]; return i > 0 && !isNaN(pl) && !isNaN(pr) && pl <= pr && l > r;
+            case 'crosses_below': pl = rule.l[i - 1]; pr = rule.r[i - 1]; return i > 0 && !isNaN(pl) && !isNaN(pr) && pl >= pr && l < r;
+        }
+        return false;
+    }
+    function allHold(group, i) { var k; if (!group.length) return false; for (k = 0; k < group.length; k++) if (!ruleHolds(group[k], i)) return false; return true; }
+
+    // Desired position after each bar's close. Flat -> long when every "buy" rule holds; long -> flat when every
+    // "sell" rule holds (or, if no sell rules, when the buy rules stop holding). Shorts mirror this when allowed.
+    function customSignals(rules, cs, allowShort) {
+        var n = cs.c.length, sig = new Array(n), cache = {}, le, lx, se, sx, i, pos = 0;
+        var errs = validateRules(rules);
+        if (errs.length) throw new Error(errs[0]);
+        le = compileGroup(rules.longEntry, cs, cache); lx = compileGroup(rules.longExit, cs, cache);
+        se = allowShort ? compileGroup(rules.shortEntry, cs, cache) : []; sx = allowShort ? compileGroup(rules.shortExit, cs, cache) : [];
+        for (i = 0; i < n; i++) {
+            if (pos === 1) {
+                if (lx.length ? allHold(lx, i) : !allHold(le, i)) pos = 0;
+            } else if (pos === -1) {
+                if (sx.length ? allHold(sx, i) : !allHold(se, i)) pos = 0;
+            }
+            if (pos === 0) { if (allHold(le, i)) pos = 1; else if (se.length && allHold(se, i)) pos = -1; }
+            sig[i] = pos;
         }
         return sig;
     }
@@ -447,7 +572,7 @@
     }
 
     root.CBBacktest = {
-        STRATEGIES: STRATEGIES, defaultParams: defaultParams, signals: signals, simulate: simulate, metrics: metrics,
+        STRATEGIES: STRATEGIES, defaultParams: defaultParams, parseOperand: parseOperand, validateRules: validateRules, customSignals: customSignals, OPS: OPS, signals: signals, simulate: simulate, metrics: metrics,
         runAll: runAll, monteCarlo: monteCarlo, optimize: optimize, range: range, randomWalk: randomWalk,
         parseText: parseText, buyHold: buyHold, sma: sma, ema: ema, rsi: rsi, rng: rng, BARS_PER_YEAR: BARS_PER_YEAR
     };
@@ -466,9 +591,53 @@
     function cls(x) { return x < 0 ? ' class="lc-neg"' : ''; }
     function num(id, d) { var v = parseFloat($(id).value); return isFinite(v) ? v : d; }
 
+    /* ---- custom rule builder UI ---- */
+    var RULE_GROUPS = ['longEntry', 'longExit', 'shortEntry', 'shortExit'];
+    var OP_LABEL = { '>': 'is above', '<': 'is below', '>=': 'is at or above', '<=': 'is at or below', 'crosses_above': 'crosses above', 'crosses_below': 'crosses below' };
+    function groupEl(g) { return document.querySelector('#bt-rules .bt-group[data-group="' + g + '"] .bt-rule-list'); }
+    function addRuleRow(g, rule) {
+        var list = groupEl(g); if (!list) return;
+        if (list.children.length >= 4) { setStatus('Use at most 4 rules per group.', true); return; }
+        rule = rule || { l: 'rsi(14)', op: '<', r: '30' };
+        var row = document.createElement('div'); row.className = 'bt-rule';
+        var opts = B.OPS.map(function (o) { return '<option value="' + o + '"' + (o === rule.op ? ' selected' : '') + '>' + OP_LABEL[o] + '</option>'; }).join('');
+        row.innerHTML = '<input type="text" class="bt-l" list="bt-operands" aria-label="Left side" autocomplete="off" spellcheck="false" value="' + esc(rule.l) + '"><select class="bt-op" aria-label="Comparison">' + opts + '</select><input type="text" class="bt-r" list="bt-operands" aria-label="Right side" autocomplete="off" spellcheck="false" value="' + esc(rule.r) + '"><button type="button" class="bt-x" aria-label="Remove this rule">&times;</button>';
+        row.querySelector('.bt-x').addEventListener('click', function () { row.remove(); });
+        list.appendChild(row);
+    }
+    function readRules() {
+        var rules = {};
+        RULE_GROUPS.forEach(function (g) {
+            rules[g] = [].slice.call((groupEl(g) || { children: [] }).children).map(function (row) {
+                return { l: row.querySelector('.bt-l').value, op: row.querySelector('.bt-op').value, r: row.querySelector('.bt-r').value };
+            });
+        });
+        return rules;
+    }
+    function setRules(rules) {
+        RULE_GROUPS.forEach(function (g) { var l = groupEl(g); if (l) l.innerHTML = ''; (rules[g] || []).forEach(function (r) { addRuleRow(g, r); }); });
+    }
+    function exampleRules() {
+        return { longEntry: [{ l: 'rsi(14)', op: '<', r: '30' }, { l: 'close', op: '>', r: 'ema(200)' }], longExit: [{ l: 'rsi(14)', op: '>', r: '55' }],
+            shortEntry: [{ l: 'rsi(14)', op: '>', r: '70' }, { l: 'close', op: '<', r: 'ema(200)' }], shortExit: [{ l: 'rsi(14)', op: '<', r: '45' }] };
+    }
+    function syncShortGroups() {
+        var on = $('bt-short').checked && $('bt-strategy').value === 'custom';
+        [].forEach.call(document.querySelectorAll('#bt-rules .bt-short-only'), function (el) { el.classList.toggle('hidden', !on); });
+    }
+
     function renderParams(name, vals) {
         var box = $('bt-params'), s = B.STRATEGIES[name], html = '';
         $('bt-strategy-desc').textContent = s.desc;
+        $('bt-rules').classList.toggle('hidden', !s.custom);
+        box.classList.toggle('hidden', !!s.custom);
+        if (s.custom) {
+            if (!groupEl('longEntry').children.length) setRules(exampleRules());
+            syncShortGroups();
+            $('bt-opt-a').innerHTML = ''; $('bt-opt-b').innerHTML = '';
+            $('bt-optimize').disabled = true;
+            return;
+        }
         s.params.forEach(function (p) {
             var v = vals && vals[p.k] !== undefined ? vals[p.k] : p.v;
             html += '<div class="lc-field"><label for="bt-p-' + p.k + '">' + esc(p.label) + '</label><input type="number" id="bt-p-' + p.k + '" inputmode="decimal" step="any" min="' + p.min + '" max="' + p.max + '" value="' + v + '"></div>';
@@ -483,6 +652,7 @@
 
     function readParams(name) {
         var p = {}, s = B.STRATEGIES[name];
+        if (s.custom) return { rules: readRules() };
         s.params.forEach(function (d) { var v = parseFloat($('bt-p-' + d.k).value); p[d.k] = isFinite(v) ? v : d.v; });
         return p;
     }
@@ -494,13 +664,13 @@
 
     function setStatus(msg, bad) { var s = $('bt-status'); s.textContent = msg; s.className = 'lc-warning' + (bad ? '' : ' bt-ok'); s.style.display = msg ? 'block' : 'none'; }
 
-    async function fetchCandles(symbol, market, interval, want) {
-        var base = market === 'futures' ? 'https://fapi.binance.com/fapi/v1/klines' : 'https://api.binance.com/api/v3/klines';
-        var per = market === 'futures' ? 1500 : 1000, rows = [], end = null, guard = 0, url, res, chunk;
+    async function pagedKlines(base, per, symbol, market, interval, want) {
+        var rows = [], end = null, guard = 0, url, res, chunk;
         while (rows.length < want && guard++ < 8) {
             url = base + '?symbol=' + symbol + '&interval=' + interval + '&limit=' + Math.min(per, want - rows.length) + (end ? '&endTime=' + end : '');
             res = await fetch(url);
-            if (!res.ok) throw new Error(res.status === 400 ? 'Binance does not list ' + symbol + ' on ' + market + '.' : 'Binance returned HTTP ' + res.status + '.');
+            if (res.status === 400) { var e400 = new Error('Binance does not list ' + symbol + ' on ' + market + '.'); e400.final = true; throw e400; }
+            if (!res.ok) throw new Error('Binance returned HTTP ' + res.status + '.');
             chunk = await res.json();
             if (!chunk.length) break;
             rows = chunk.concat(rows);
@@ -510,6 +680,20 @@
         var cs = { t: [], o: [], h: [], l: [], c: [] };
         rows.forEach(function (r) { cs.t.push(r[0]); cs.o.push(+r[1]); cs.h.push(+r[2]); cs.l.push(+r[3]); cs.c.push(+r[4]); });
         return cs;
+    }
+
+    // Binance first; if it is blocked or down in the visitor's country, the spot market falls back to
+    // Binance's public data mirror, then to Bybit and OKX (fewer candles) so the tool still runs.
+    async function fetchCandles(symbol, market, interval, want) {
+        var per = market === 'futures' ? 1500 : 1000, firstErr;
+        try { state.source = 'Binance'; return await pagedKlines(market === 'futures' ? 'https://fapi.binance.com/fapi/v1/klines' : 'https://api.binance.com/api/v3/klines', per, symbol, market, interval, want); }
+        catch (e) { if (e.final || market === 'futures') throw e; firstErr = e; }
+        try { state.source = 'Binance public mirror'; return await pagedKlines('https://data-api.binance.vision/api/v3/klines', per, symbol, market, interval, want); }
+        catch (e2) { if (e2.final) throw e2; }
+        if (root.CBFeeds) {
+            try { var out = await root.CBFeeds.fetchCandles(symbol, interval, Math.min(want, 1000)); state.source = out.source + ' (Binance unreachable, fewer candles)'; return out.cs; } catch (e3) { /* fall through */ }
+        }
+        throw firstErr || new Error('No exchange could be reached.');
     }
 
     async function ensureData() {
@@ -604,6 +788,7 @@
             var cs = await ensureData(), name = $('bt-strategy').value, p = readParams(name), o = readOpts();
             if ((name === 'sma_cross' || name === 'ema_cross' || name === 'macd') && p.fast >= p.slow) throw new Error('The fast period must be smaller than the slow period.');
             if (name === 'rsi_revert' && p.low >= p.high) throw new Error('The RSI buy level must be below the sell level.');
+            if (name === 'custom') { var bad = B.validateRules(p.rules); if (bad.length) throw new Error(bad[0]); }
             state.last = B.runAll(cs, name, p, o); state.last.cfg = { name: name, params: p, opts: o };
             render();
         } catch (e) { setStatus(e.message || 'Something went wrong.', true); }
@@ -697,6 +882,9 @@
     Object.keys(B.STRATEGIES).forEach(function (k) { opts += '<option value="' + k + '">' + esc(B.STRATEGIES[k].label) + '</option>'; });
     sel.innerHTML = opts; sel.value = 'sma_cross'; renderParams('sma_cross');
     sel.addEventListener('change', function () { renderParams(sel.value); });
+    $('bt-short').addEventListener('change', syncShortGroups);
+    [].forEach.call(document.querySelectorAll('#bt-rules .bt-add'), function (b) { b.addEventListener('click', function () { addRuleRow(b.getAttribute('data-add')); }); });
+    $('bt-rules-example').addEventListener('click', function () { setRules(exampleRules()); setStatus('Example loaded: buy a dip only while price is above the 200 EMA, sell when RSI recovers. Press Run backtest.'); });
     $('bt-run').addEventListener('click', run);
     $('bt-optimize').addEventListener('click', optimizeRun);
     $('bt-parse').addEventListener('click', function () { applyParsed(B.parseText($('bt-text').value)); });

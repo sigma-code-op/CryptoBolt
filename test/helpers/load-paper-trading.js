@@ -42,7 +42,7 @@ export function loadPaperTradingMath() {
       return {
         estimateLiqPrice, maxLeverageForSymbol, PT_DEFAULT_MAX_LEVERAGE, futuresPnl, computeFee, computeBuyAvgCost, computeRealizedPnl,
         computeSlippageBps, estimateFillPrice,
-        countFundingSettlements, computeFundingCharge, effectiveLiqPrice,
+        countFundingSettlements, computeFundingCharge, effectiveLiqPrice, trailStopFor, ratchetTrailingStop,
         isClosingTrade, computeMaxDrawdown, computePerformanceStats,
       };
     })();

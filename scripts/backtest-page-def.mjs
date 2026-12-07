@@ -48,6 +48,7 @@ export function backtestPage(_build, h) {
     + '.lc-calc .bt-btn:disabled{opacity:.5;cursor:wait}.lc-calc .bt-btn.alt{background:transparent;border-color:var(--mk-line,rgba(237,239,243,.18));color:var(--mk-text,#EDEFF3)}'
     + '.lc-calc h2{margin:26px 0 6px;font-size:16px}.lc-calc .bt-check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mk-text-dim,#8B93A3);margin-top:12px}'
     + '.lc-calc .bt-ai-text{font-size:14px;line-height:1.6;margin-top:12px}.lc-calc #bt-verdict{margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.55}.lc-calc .lc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}'
+    + '.lc-calc .bt-group{margin:14px 0}.lc-calc .bt-group h3{font-size:14px;margin:0 0 8px}.lc-calc .bt-rule{display:grid;grid-template-columns:1fr 150px 1fr 36px;gap:8px;margin-bottom:8px}.lc-calc .bt-rule input,.lc-calc .bt-rule select{min-width:0;box-sizing:border-box;background:rgba(10,12,16,.6);border:1px solid var(--mk-line,rgba(237,239,243,.08));border-radius:8px;padding:9px 10px;color:var(--mk-text,#EDEFF3);font-size:14px}.lc-calc .bt-x{border:1px solid var(--mk-line,rgba(237,239,243,.18));background:transparent;color:var(--mk-text-dim,#8B93A3);border-radius:8px;cursor:pointer;font-size:18px;line-height:1}.lc-calc .bt-add{padding:7px 12px;font-size:13px}@media (max-width:640px){.lc-calc .bt-rule{grid-template-columns:1fr 1fr 36px}.lc-calc .bt-rule select{grid-column:1 / 3}.lc-calc .bt-rule .bt-r{grid-column:1 / 3}.lc-calc .bt-rule .bt-x{grid-column:3;grid-row:1}}'
     + '@media (max-width:640px){.lc-calc .lc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}';
 
   const form = `    <div class="lc-calc" id="bt-app">
@@ -65,6 +66,15 @@ export function backtestPage(_build, h) {
         <div class="lc-grid"><div class="lc-field"><label for="bt-strategy">Strategy</label><select id="bt-strategy"></select></div></div>
         <p class="lc-note" id="bt-strategy-desc"></p>
         <div class="lc-grid" id="bt-params"></div>
+        <div id="bt-rules" class="hidden">
+            <p class="lc-note">Type conditions in plain terms. Use <b>close</b>, a number, <b>rsi(14)</b>, <b>ema(200)</b>, <b>sma(50)</b>, <b>atr(14)</b>, <b>highest(20)</b>, <b>lowest(20)</b>, <b>bb_lower(20,2)</b> or <b>macd</b>. Every rule in a group must be true at once.</p>
+            <div class="bt-group" data-group="longEntry"><h3>Buy when ALL of these are true</h3><div class="bt-rule-list"></div><button type="button" class="bt-btn alt bt-add" data-add="longEntry">+ Add rule</button></div>
+            <div class="bt-group" data-group="longExit"><h3>Sell when ALL of these are true <span class="lc-hint">(leave empty to sell when the buy rules stop being true)</span></h3><div class="bt-rule-list"></div><button type="button" class="bt-btn alt bt-add" data-add="longExit">+ Add rule</button></div>
+            <div class="bt-group bt-short-only hidden" data-group="shortEntry"><h3>Short when ALL of these are true</h3><div class="bt-rule-list"></div><button type="button" class="bt-btn alt bt-add" data-add="shortEntry">+ Add rule</button></div>
+            <div class="bt-group bt-short-only hidden" data-group="shortExit"><h3>Close the short when ALL of these are true <span class="lc-hint">(leave empty to close when the short rules stop being true)</span></h3><div class="bt-rule-list"></div><button type="button" class="bt-btn alt bt-add" data-add="shortExit">+ Add rule</button></div>
+            <div class="bt-row"><button type="button" class="bt-btn alt" id="bt-rules-example">Load an example: RSI dip in an uptrend</button></div>
+            <datalist id="bt-operands"><option value="close"></option><option value="rsi(14)"></option><option value="ema(50)"></option><option value="ema(200)"></option><option value="sma(50)"></option><option value="sma(200)"></option><option value="atr(14)"></option><option value="highest(20)"></option><option value="lowest(20)"></option><option value="bb_lower(20,2)"></option><option value="bb_upper(20,2)"></option><option value="macd"></option><option value="macd_signal"></option></datalist>
+        </div>
         <h2>3. Real-world costs and risk</h2>
 ${h.field('bt-lev', 'Leverage (x)', 1, ' min="1" max="125" step="1"', '(1 = no leverage)')}
         <p class="lc-note" id="bt-lev-warn" style="margin-top:4px"></p>

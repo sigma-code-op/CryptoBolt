@@ -22,7 +22,7 @@
         if (loaded) return;
         loaded = true;
         var s = document.createElement('script');
-        s.src = 'js/dist/bundle-home-lazy.js?v=20260916';
+        s.src = 'js/dist/bundle-home-lazy.js?v=20261206';
         document.body.appendChild(s);
         INTERACTION_EVENTS.forEach(function (evt) {
             document.removeEventListener(evt, loadLazyBundle);

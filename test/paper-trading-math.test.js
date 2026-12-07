@@ -321,3 +321,37 @@ test('maxLeverageForSymbol: BTC at its 200x cap still yields a valid liquidation
   const liq = pt.estimateLiqPrice('long', 100, pt.maxLeverageForSymbol('BTC'));
   assert.ok(liq > 0 && liq < 100);
 });
+
+// ---------------------------------------------------------------------------
+// Trailing stop (futures)
+// ---------------------------------------------------------------------------
+
+test('trailStopFor: long trails below, short trails above', () => {
+  assert.ok(Math.abs(pt.trailStopFor('long', 100, 2) - 98) < 1e-9);
+  assert.ok(Math.abs(pt.trailStopFor('short', 100, 2) - 102) < 1e-9);
+});
+
+test('ratchetTrailingStop: long stop follows new highs and never moves back down', () => {
+  let p = { side: 'long', trailPct: 5, trailRef: 100, slPrice: 95 };
+  let r = pt.ratchetTrailingStop(p, 120);          // new high -> stop rises to 114
+  assert.equal(r.moved, true); assert.ok(Math.abs(r.slPrice - 114) < 1e-9); assert.equal(r.trailRef, 120);
+  p = { ...p, trailRef: r.trailRef, slPrice: r.slPrice };
+  r = pt.ratchetTrailingStop(p, 110);              // pullback -> stop and reference unchanged
+  assert.equal(r.moved, false); assert.ok(Math.abs(r.slPrice - 114) < 1e-9); assert.equal(r.trailRef, 120);
+});
+
+test('ratchetTrailingStop: short stop follows new lows and never moves back up', () => {
+  let p = { side: 'short', trailPct: 4, trailRef: 100, slPrice: 104 };
+  let r = pt.ratchetTrailingStop(p, 80);           // new low -> stop falls to 83.2
+  assert.equal(r.moved, true); assert.ok(Math.abs(r.slPrice - 83.2) < 1e-9);
+  p = { ...p, trailRef: r.trailRef, slPrice: r.slPrice };
+  r = pt.ratchetTrailingStop(p, 90);               // bounce -> unchanged
+  assert.equal(r.moved, false); assert.ok(Math.abs(r.slPrice - 83.2) < 1e-9);
+});
+
+test('ratchetTrailingStop: no trail set, or a manual stop already tighter, is left alone', () => {
+  assert.equal(pt.ratchetTrailingStop({ side: 'long', slPrice: 90 }, 150).moved, false);
+  const tight = { side: 'long', trailPct: 20, trailRef: 100, slPrice: 99 }; // manual stop already above 120*0.8=96
+  const r = pt.ratchetTrailingStop(tight, 120);
+  assert.equal(r.moved, false); assert.equal(r.slPrice, 99); assert.equal(r.trailRef, 120);
+});

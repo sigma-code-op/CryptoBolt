@@ -119,3 +119,65 @@ test('parser understands common English descriptions', () => {
   assert.strictEqual(B.parseText('just buy and hold').strategy, 'hold');
   assert.strictEqual(B.parseText('make me rich'), null);
 });
+/* ------------------------------ custom rule builder ------------------------------ */
+test('custom rules: operand parser accepts numbers, prices and indicators and rejects nonsense', () => {
+  assert.ok(B.parseOperand('30').key); assert.ok(B.parseOperand('close')); assert.ok(B.parseOperand('EMA(200)')); assert.ok(B.parseOperand('ema200'));
+  assert.ok(B.parseOperand('bb_lower(20,2)')); assert.ok(B.parseOperand('macd_signal'));
+  assert.throws(() => B.parseOperand('banana'), /Do not know/);
+  assert.throws(() => B.parseOperand('rsi(1)'), /period between 2 and/);
+  assert.throws(() => B.parseOperand(''), /empty side/);
+});
+
+test('custom rules: validateRules needs a buy rule and caps each group', () => {
+  assert.ok(B.validateRules({ longEntry: [] }).length > 0);
+  assert.strictEqual(B.validateRules({ longEntry: [{ l: 'close', op: '>', r: 'sma(5)' }] }).length, 0);
+  const five = Array.from({ length: 5 }, () => ({ l: 'close', op: '>', r: '1' }));
+  assert.ok(B.validateRules({ longEntry: five }).some((e) => /at most/.test(e)));
+  assert.ok(B.validateRules({ longEntry: [{ l: 'close', op: 'sideways', r: '1' }] }).some((e) => /Unknown comparison/.test(e)));
+});
+
+test('custom rules: close above a level goes long and exits when the rule stops holding', () => {
+  const closes = [10, 10, 10, 20, 20, 20, 10, 10, 10, 10];
+  const cs = flat(closes);
+  const sig = B.customSignals({ longEntry: [{ l: 'close', op: '>', r: '15' }] }, cs, false);
+  assert.deepStrictEqual(sig, [0, 0, 0, 1, 1, 1, 0, 0, 0, 0]);
+});
+
+test('custom rules: ALL rules in a group must hold at the same time', () => {
+  const cs = flat([10, 20, 20, 20, 5, 20]);
+  const sig = B.customSignals({ longEntry: [{ l: 'close', op: '>', r: '15' }, { l: 'close', op: '<', r: '25' }] }, cs, false);
+  assert.deepStrictEqual(sig, [0, 1, 1, 1, 0, 1]);
+  const strict = B.customSignals({ longEntry: [{ l: 'close', op: '>', r: '15' }, { l: 'close', op: '<', r: '15' }] }, cs, false);
+  assert.ok(strict.every((x) => x === 0));
+});
+
+test('custom rules: explicit exit group holds the position until the exit rules are true', () => {
+  const cs = flat([10, 20, 18, 16, 8, 8]);
+  const sig = B.customSignals({ longEntry: [{ l: 'close', op: '>', r: '15' }], longExit: [{ l: 'close', op: '<', r: '10' }] }, cs, false);
+  assert.deepStrictEqual(sig, [0, 1, 1, 1, 0, 0]);
+});
+
+test('custom rules: crosses_above fires only on the bar of the cross', () => {
+  const cs = flat([10, 12, 14, 9, 9, 16, 17]);
+  const sig = B.customSignals({ longEntry: [{ l: 'close', op: 'crosses_above', r: '15' }], longExit: [{ l: 'close', op: '<', r: '12' }] }, cs, false);
+  assert.deepStrictEqual(sig, [0, 0, 0, 0, 0, 1, 1]);
+});
+
+test('custom rules: shorts are used only when short trading is allowed', () => {
+  const cs = flat([10, 10, 30, 30, 10]);
+  const rules = { longEntry: [{ l: 'close', op: '<', r: '5' }], shortEntry: [{ l: 'close', op: '>', r: '20' }] };
+  assert.ok(B.customSignals(rules, cs, false).every((x) => x === 0));
+  assert.deepStrictEqual(B.customSignals(rules, cs, true), [0, 0, -1, -1, 0]);
+});
+
+test('custom rules: indicator rules run end to end through runAll without look-ahead', () => {
+  const closes = []; let v = 100; for (let i = 0; i < 400; i++) { v *= 1 + Math.sin(i / 9) * 0.01; closes.push(v); }
+  const data = { t: closes.map((_, i) => i), o: closes.slice(), h: closes.map((c) => c * 1.002), l: closes.map((c) => c * 0.998), c: closes.slice() };
+  const res = B.runAll(data, 'custom', { rules: { longEntry: [{ l: 'rsi(14)', op: '<', r: '40' }, { l: 'close', op: '>', r: 'sma(50)' }], longExit: [{ l: 'rsi(14)', op: '>', r: '60' }] } }, noCost);
+  assert.ok(res.full.run.trades.length > 0);
+  assert.ok(Number.isFinite(res.full.m.totalReturn));
+});
+
+test('custom rules: a bad rule surfaces a plain-English error instead of silently trading', () => {
+  assert.throws(() => B.customSignals({ longEntry: [{ l: 'rsi(14)', op: '<', r: 'wat' }] }, flat([1, 2, 3]), false), /Do not know/);
+});

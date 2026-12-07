@@ -1,7 +1,15 @@
 // ---------- REST calls: Binance snapshots, global market pulse (CoinGecko + Fear & Greed), trending coins. ----------
     async function fetchSpotSnapshot() {
         try {
-            const res = await fetchWithTimeout('https://api.binance.com/api/v3/ticker/24hr');
+            let res;
+            try {
+                res = await fetchWithTimeout('https://api.binance.com/api/v3/ticker/24hr');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+            } catch (primaryErr) {
+                // Binance's main API answers HTTP 451 (or times out) in some regions. Binance's public
+                // market-data mirror serves the same read-only snapshot, so try it before giving up.
+                res = await fetchWithTimeout('https://data-api.binance.vision/api/v3/ticker/24hr');
+            }
             return await parseBinanceJSON(res, 'Spot');
         } catch (err) {
             console.warn('Spot 24hr ticker unavailable:', err.message);
