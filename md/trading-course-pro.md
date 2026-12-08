@@ -1,6 +1,6 @@
 # Trading Course Pro: Build a Plan You Can Test | CryptoBolt
 
-> 25 lessons (about 6 hours), a trade journal that finds your leaks, a risk simulator, a plan builder and a certificate of completion, in your CryptoBolt account. $6 one-time. 2 free lessons.
+> 25 lessons, a trade journal, risk simulator, plan builder and certificate of completion in your CryptoBolt account. $6 one-time. 2 free lessons.
 
 Source: https://cryptobolt.io/trading-course-pro
 

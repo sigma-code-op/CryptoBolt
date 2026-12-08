@@ -78,6 +78,8 @@ Hey! Ask me about the crypto market. I can explain price action, indicators, sen
 
 **Web research** — lets the AI search the web for the coin (news, announcements, updates) before it answers. Slower, but better researched.
 
+**Day Trader (paper only)** — for day-trade questions the AI scans coins, checks the entry, plans the stop and target, runs a Time Machine simulation, sizes the position and applies risk limits. It can propose a practice trade that only happens after you confirm.
+
 **Let AI see my paper trades** — it can review them and suggest changes you confirm before anything happens.
 
 RESEARCH HISTORY

@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://cryptobolt.io/ai-crypto-research</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -188,7 +188,7 @@
   </url>
   <url>
     <loc>https://cryptobolt.io/glossary</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -200,7 +200,7 @@
   </url>
   <url>
     <loc>https://cryptobolt.io/crypto-calculators</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -302,7 +302,7 @@
   </url>
   <url>
     <loc>https://cryptobolt.io/risk-reward-calculator</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -386,7 +386,7 @@
   </url>
   <url>
     <loc>https://cryptobolt.io/leverage-liquidation-explained-video</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <video:video>
@@ -401,7 +401,7 @@
   </url>
   <url>
     <loc>https://cryptobolt.io/order-book-explained-video</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <video:video>
@@ -416,7 +416,7 @@
   </url>
   <url>
     <loc>https://cryptobolt.io/position-sizing-1-percent-rule-video</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <video:video>
@@ -431,7 +431,7 @@
   </url>
   <url>
     <loc>https://cryptobolt.io/paper-trading-how-it-works-video</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <video:video>

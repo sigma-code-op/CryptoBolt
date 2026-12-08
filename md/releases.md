@@ -32,6 +32,24 @@ Behind-the-scenes tweaks are left out so the list stays useful.
 
 [Suggest a feature](https://cryptobolt.io/contact)
 
+v1.30.0
+
+December 6, 2026
+
+## Trading Course Pro grows to 25 lessons, with a certificate.
+
+What's new
+
+- [Trading Course Pro](https://cryptobolt.io/trading-course-pro) now has 25 lessons in 6 modules (about 6 hours of study), up from 11. New lessons cover drawdowns and losing streaks, fees, slippage and funding, perpetual futures and open interest, leverage and liquidation, order books and liquidity, market structure and volatility, choosing a style, trade management, post-mortems, security and scams, records and taxes, core and satellite money, news and cycles, and a capstone system document.
+- The original lessons were expanded with sample-size maths, portfolio heat, a complete sample trading plan, playbook checklists, tilt rules, backtesting traps and a weekly scorecard for the 30-day program.
+- Three new interactive calculators inside the lessons: liquidation price, full cost of a trade, and losing-streak odds.
+- A Certificate of Completion for Trading Course Pro: add your name and download it as a PNG or PDF, print it or share it, with a With Distinction version for a 90% or higher quiz average.
+- The Trading Course Pro page now lists exactly what you get and the benefits, with a sample certificate.
+
+Fixes
+
+- The old print-only certificate window was replaced by the new certificate page inside the course.
+
 v1.29.0
 
 December 4, 2026

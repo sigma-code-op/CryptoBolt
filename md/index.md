@@ -170,11 +170,11 @@ Ask about any pair and get a structured read — grounded in live news, multi-ti
 
 No signup required to try it
 
-Bullish bias
+Live AI read
 
-Funding: neutral
+Live numbers load when this card scrolls into view.
 
-F&G: 62
+Measured data and AI interpretation are shown separately. Education only, not financial advice.
 
 Why CryptoBolt
 

@@ -50,6 +50,16 @@ History length
 
 Strategy
 
+Type conditions in plain terms. Use **close**, a number, **rsi(14)**, **ema(200)**, **sma(50)**, **atr(14)**, **highest(20)**, **lowest(20)**, **bb_lower(20,2)** or **macd**. Every rule in a group must be true at once.
+
+### Buy when ALL of these are true
+
+### Sell when ALL of these are true (leave empty to sell when the buy rules stop being true)
+
+### Short when ALL of these are true
+
+### Close the short when ALL of these are true (leave empty to close when the short rules stop being true)
+
 ## 3. Real-world costs and risk
 
 Leverage (x) (1 = no leverage)
@@ -85,6 +95,40 @@ Second parameter (columns)
 Sends only the numbers above (not your browser data) to the CryptoBolt AI, which critiques overfitting risk, regime dependence and cost sensitivity, and suggests the next tests. Uses your Groq key from the [AI page](https://cryptobolt.io/ai) if you saved one, otherwise CryptoBolt's shared key when available.
 
 Past results do not predict future results. Candles come directly from Binance’s public API in your browser; nothing you test is sent to CryptoBolt except the AI review, if you press it. Educational tool, not financial advice. [Practice with virtual funds →](https://cryptobolt.io/crypto-paper-trading)
+
+## Day-trade lab: does the opening-range breakout work on your coin?
+
+This is the same rule the [CryptoBolt AI](https://cryptobolt.io/ai) uses when it plans a paper day trade. Crypto never closes, so the day is the UTC day. The range is the high and low of the first 15 minutes after 00:00 UTC. A 5-minute candle that closes outside it is the trigger. The stop sits at the middle of the range, the target is a multiple of that risk, and anything still open is closed at 23:55 UTC. It runs on up to 90 days of real Binance 5-minute candles, with fees and slippage, in your browser.
+
+Coin
+
+Or type another ticker
+
+History
+
+Trade
+
+Target
+
+Stop
+
+Risk per trade (% of account)
+
+Fee per side (%)
+
+Slippage per side (basis points)
+
+## Equity curve
+
+## Does it hold up on trades it did not tune on?
+
+## Recent trades
+
+[Ask the AI to scan today's setups](https://cryptobolt.io/ai)
+
+[Practise it in paper trading](https://cryptobolt.io/trade)
+
+A replay of past candles with assumed costs, not a forecast. Past results do not predict future results. Real fills, fees and funding can differ. Educational tool, not financial advice. Candles come straight from Binance's public API in your browser.
 
 ## What makes this backtester different
 

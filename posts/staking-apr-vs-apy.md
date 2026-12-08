@@ -1,5 +1,5 @@
 title: Crypto staking: APR vs APY, where rewards come from and what can go wrong
-meta_title: Highest APY Crypto Staking: APR vs APY & Risks
+meta_title: Highest APY Crypto Staking: APR vs APY Guide
 og_title: Crypto Staking Explained: APR vs APY, Where Rewards Come From, and the Risks
 date: 2026-11-08
 section: Fundamentals

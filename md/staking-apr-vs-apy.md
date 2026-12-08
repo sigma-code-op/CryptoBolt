@@ -1,4 +1,4 @@
-# Highest APY Crypto Staking: APR vs APY & Risks | CryptoBolt
+# Highest APY Crypto Staking: APR vs APY Guide | CryptoBolt
 
 > What crypto staking is, where rewards come from, APR vs APY, why a staking yield can still lose money, and what to ask before locking tokens up.
 
