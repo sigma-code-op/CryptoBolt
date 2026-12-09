@@ -16,7 +16,8 @@
   },
   "overrides": {
     "qs": "^6.16.1",
-    "proxy-addr": "^2.0.8"
+    "proxy-addr": "^2.0.8",
+    "form-data": "^4.0.7"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0",
@@ -27,7 +28,7 @@
     "express-rate-limit": "^8.7.5",
     "groq-sdk": "^0.9.1",
     "helmet": "^8.0.0",
-    "nodemailer": "^10.2.1",
+    "nodemailer": "^10.6.5",
     "web-push": "^3.6.7"
   }
 }
