@@ -4,7 +4,7 @@
   'use strict';
   var items = Array.prototype.slice.call(document.querySelectorAll('.mk-gloss-item')), host = document.querySelector('.mk-gloss');
   if (!host || items.length < 8) return;
-  var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = '/css/engage.css?v=20261128'; document.head.appendChild(link);
+  if (!document.querySelector('link[href*="css/engage.css"]')) { var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = '/css/engage.css?v=20261128'; document.head.appendChild(link); }
   var terms = items.map(function (el) {
     var dfn = el.querySelector('dfn'), p = el.querySelector('dd p'), cat = el.querySelector('.mk-gloss-cat');
     return dfn && p ? { id: el.id, term: dfn.textContent.trim(), def: p.textContent.trim(), cat: cat ? cat.textContent.trim() : '' } : null;

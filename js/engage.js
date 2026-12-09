@@ -12,7 +12,7 @@
   SLUGS.forEach(function (s) { if (doneMap[s]) n++; else if (!next) next = s; });
   var finished = n >= SLUGS.length;
 
-  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/css/engage.css?v=20261128'; document.head.appendChild(css);
+  if (!document.querySelector('link[href*="css/engage.css"]')) { var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/css/engage.css?v=20261128'; document.head.appendChild(css); }
 
   /* ---- band above the footer ---- */
   var footer = document.querySelector('footer.mk-footer, footer');

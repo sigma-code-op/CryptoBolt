@@ -320,3 +320,21 @@ header.mk-fhero {
     background-position: center bottom !important;
     background-size: calc(100% - 2 * var(--cb-gut)) 1px !important;
 }
+
+/* ==========================================================================
+   Layout fixes (2026-12-09)
+   ========================================================================== */
+/* 6. Blog: the search/filter row and the article grid had no column of their
+      own. On tablet and desktop the cards ran edge to edge of the window, and
+      on phones the filter row sat at 16px while the "Start here" card sat at
+      4vw. Everything now uses the shared column and gutter. */
+main > .px-search,
+main > .mk-blog-grid { width: 100%; max-width: var(--cb-col); margin-left: auto; margin-right: auto; padding-left: var(--cb-gut); padding-right: var(--cb-gut); box-sizing: border-box; }
+main > .mk-blog-grid { margin-bottom: 64px; }
+.eg2 { max-width: var(--cb-col); margin-left: auto; margin-right: auto; box-sizing: border-box; padding-left: var(--cb-gut); padding-right: var(--cb-gut); }
+.eg2-in { box-sizing: border-box; }
+@media (max-width: 640px) { .eg2-in { padding: 0; border: 0; border-radius: 0; background: none; } .eg2-try { padding: 16px; } }
+
+/* 7. New Year banner section had no side gutter, so on phones the card ran to
+      both screen edges while the ebook cards below sat at 16px. */
+.ny { padding-left: var(--cb-gut); padding-right: var(--cb-gut); box-sizing: border-box; }
