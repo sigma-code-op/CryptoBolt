@@ -76,6 +76,34 @@ This isn't financial advice, and nothing here predicts what any specific trade w
 
 [Practice with real market data, zero real risk →](trade)
 
+## Why costs decide the outcome for frequent traders
+
+The most consistent finding behind the research is that trading frequency and costs work against the individual. Each trade pays a fee on the way in and another on the way out, and market orders add [slippage](glossary#slippage). Suppose a trader pays 0.1% per side, so 0.2% for a round trip, and makes ten round trips a day. That is 2% of the traded amount in fees every day before any profit or loss, and over twenty trading days it adds up to a hurdle of about 40% of the traded capital. A strategy has to be unusually good just to pay for its own activity.
+
+The point is not that day trading is impossible, only that the required edge is larger than most beginners assume. Lower costs, fewer and better trades and more patient entries all help, because they shrink the hurdle that every trade has to clear.
+
+## Time, attention and the emotional load
+
+Statistics leave out the human side. Day trading means being alert during volatile hours, making decisions quickly and accepting many small losses with a calm mind. Poor sleep, a bad week at work or a few losses in a row can change how a person decides without that person noticing. Typical symptoms include moving a stop further away, adding to a loser, or taking a trade that does not meet the written rules because the last one hurt.
+
+If you plan to trade actively, it is worth deciding in advance what makes you stop: a maximum number of trades per day, a maximum loss per day, and a rule that you do not trade after breaking either limit. These rules are dull and effective. They are the practical form of the discipline that the profitable minority describe.
+
+## A fair way to test yourself
+
+Rather than asking "can I make a living at this", ask a smaller question that you can answer with evidence: does my method have positive expectancy after costs over a meaningful number of trades? To find out:
+
+1. Write the rules for entries, exits and size before you start.
+2. Record every trade, including the ones you did not want to take, in a journal.
+3. Include fees and slippage in each result.
+4. Wait for a sample large enough to mean something. Dozens of trades is a bare minimum, and a hundred or more is better.
+5. Compare the result with simply holding the coin over the same period.
+
+If the method beats both zero and the holding alternative after costs, you have something to refine. If it does not, you have learned that cheaply, ideally on a [paper trading account](crypto-paper-trading) and not with savings.
+
+## Alternatives that fit most people better
+
+For many people the honest answer is that active day trading is a poor match for their time, capital or temperament, and that does not mean they should stay out of crypto. Longer holding periods reduce costs and stress. A steady plan such as [dollar-cost averaging](dollar-cost-averaging-crypto) removes the timing decisions. Learning risk management first, using the [position sizing](position-sizing-and-the-one-percent-rule) rules, protects you whichever style you pick later. Choosing the approach that suits your life is not a lack of ambition; it is the decision most of the profitable minority made early.
+
 ## Sources
 
 - Chague, F., De-Losso, R. and Giovannetti, B. (2020). [Day Trading for a Living?](https://ssrn.com/abstract=3423101) SSRN working paper 3423101, Fundação Getulio Vargas.

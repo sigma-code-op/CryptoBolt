@@ -80,3 +80,29 @@ A simple approach is to decide an amount and a date, write down how long you pla
 5. Review once or twice a year, not daily. Use the [average price calculator](crypto-average-price-calculator) to see where you stand against your actual buys.
 
 To model a plan before you start, use the [DCA calculator](dca-calculator). To rehearse the discipline without real money, try [paper trading](crypto-paper-trading). CryptoBolt is an education and analysis tool; nothing here is financial advice.
+
+## The maths behind the average price
+
+Dollar-cost averaging works because a fixed amount of money buys more units when the price is low and fewer when it is high. That makes your average cost per unit the harmonic mean of the prices, which is always at or below the simple average of those prices.
+
+Here is a small illustration with $100 invested at each of four intervals at prices of $50, $40, $25 and $50. The units bought are 2, 2.5, 4 and 2, so 10.5 units for $400, an average cost of about $38.10. The simple average of the four prices is $41.25. The difference is small, but it points in the buyer's favour whenever the price varies. If the price rose steadily every time, though, each purchase would cost more than the last and the average would end up higher than a single purchase at the start. That is the lump-sum case described earlier in this article.
+
+You can test your own numbers with the [crypto average price calculator](crypto-average-price-calculator), which weights each purchase by its size.
+
+## Taxes, fees and record keeping
+
+Frequent small buys create many separate purchase records. Depending on where you live, each one may matter when you eventually sell, because the tax treatment can depend on which units are considered sold and when they were bought. Rules differ a great deal between countries and change over time, so check the current guidance in your own jurisdiction or ask a qualified adviser. This article cannot tell you what applies to you.
+
+Fees matter too. A flat fee on each small purchase can eat a large share of a tiny amount. Buying $10 a week with a $1 fee loses 10% to costs before the market moves at all, while buying $100 a month with the same fee loses 1%. Choose an interval and a venue where the fee is a small fraction of each purchase, and keep a spreadsheet or an export of every transaction so the numbers are available when you need them.
+
+## When to change or stop a plan
+
+A plan you can keep does not mean a plan you can never alter. Reasonable reasons to revisit it include a change in income, a need for an emergency fund, a change in how much risk you can accept, or a change in your view of the asset itself, for example if the project you invested in no longer does what it did. Unreasonable reasons include a price drop in the last week or a headline you saw this morning.
+
+A helpful practice is to decide the review dates in advance, such as every six months, and to make changes only then. That puts a gap between a reaction and an action. Write down the reason for any change so that later you can see whether your adjustments helped or whether you were reacting to noise.
+
+## Matching the amount to your life
+
+The amount is the most important part of the plan, and it should come from your budget, not from the market. A practical test is to imagine the whole amount invested over the next year falling in value by half. If that would damage your finances or keep you awake, the plan is too big. Reduce it until a large drop would be uncomfortable but survivable. Money you may need within a year or two is generally a poor fit for a volatile asset, whatever the buying schedule.
+
+Dollar-cost averaging cannot protect you from a falling market or guarantee a profit. What it offers is simpler: a routine that takes timing out of your hands and keeps a steady habit. If that fits your situation, it is a reasonable method. If it does not, a different plan is better than forcing this one.

@@ -93,6 +93,26 @@ Yes, and it is a good pairing. Sentiment tells you the mood, funding and open in
 
 No. This is educational content about how an indicator works, not a recommendation to buy or sell anything.
 
+## Why sentiment indexes lag and mislead
+
+The Fear & Greed index is built from inputs that are mostly measures of what has already happened: recent volatility, recent momentum and volume, social media activity, surveys where available, and so on. That means it reflects the mood after a move more often than before one. When price has fallen for two weeks, the index drops because price fell, not because it knows what happens next.
+
+This lag explains a common frustration. People hear "buy when others are fearful" and buy at the first sign of fear, only to watch the index and the price keep falling. Extreme readings can persist for weeks in a strong trend. An index that stays in "extreme fear" during a long decline is not malfunctioning; it is describing the trend accurately.
+
+## Combining it with other context
+
+Sentiment is most useful as one input among several. A few combinations are worth looking at:
+
+- **Fear with falling open interest.** If fear is high and leveraged positions have been cleared, the market may be less fragile than the headlines imply. Compare with [open interest](open-interest-explained).
+- **Greed with high positive funding.** When the index is elevated and [funding rates](funding-rate-explained) show longs paying a lot to stay in, leveraged optimism is crowded. This tends to coincide with sharp reversals, although not on a schedule.
+- **Fear at a major support level.** A fearful reading near a level that has held before is a reason to look for a planned entry with a defined stop, not a reason to buy blindly.
+
+None of these combinations is a rule. They are prompts to ask better questions, and every one should end in a stop and a size set by your plan.
+
+## Keeping a log
+
+To learn whether the index helps you, record it. Each time you take a trade, note the reading and its zone alongside your reason for the trade. After a few dozen entries you can ask a plain question: do my trades taken in extreme fear or extreme greed perform differently from the rest? Often the answer is that they do not, or that the sample is too small to say. Either answer is useful, because it replaces a popular belief with evidence from your own results.
+
 ## Where to go next
 
 - [Crypto funding rates explained](funding-rate-explained): a positioning signal to pair with sentiment.

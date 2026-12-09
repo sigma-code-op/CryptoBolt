@@ -35,3 +35,7 @@
 .px-count { font-size: 13px; color: #7d8893; margin-left: auto; }
 .px-empty { padding: 24px; text-align: center; color: #98a3ad; }
 @media (max-width: 860px) { .px-grid { grid-template-columns: 1fr; } .px-rows div { flex-direction: column; gap: 2px; } .px-rows dd { text-align: left; } }
+/* Phones: keep the blog search row and article cards off the screen edge */
+@media (max-width: 640px) {
+  main > .px-search, main > .mk-blog-grid { padding-left: 16px; padding-right: 16px; box-sizing: border-box; }
+}

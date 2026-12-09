@@ -438,6 +438,18 @@
     <h2>R-multiples: reading the targets</h2>
     <p>"R" is the amount you risk on the trade. A 2R target is a profit twice the size of the loss you accepted. The calculator shows the price for 1R, 2R and 3R in the direction of your trade so you can check whether a take-profit level is realistic against nearby support, resistance or round-number levels.</p>
     <p><a href="app">See live prices and charts to pick your entry and stop in the terminal →</a></p>
+<!-- long:start -->
+<div class="cb-longform">
+<h2>Lot sizes, tick sizes and why your exact result is not tradable</h2>
+<p>The calculator returns the exact position size that matches your risk. Exchanges, however, only accept sizes in fixed steps. A contract may require a minimum quantity of 0.001 BTC and increments of 0.001, so a result of 0.0147 BTC has to be rounded to 0.014. Always round down, not up, so that the real risk is at or below your limit. The difference is small on large positions but can matter on small accounts, where the minimum size may be larger than the position you wanted, in which case the trade needs a smaller stop distance or a bigger account, not a larger risk.</p>
+<h2>A full example with fees</h2>
+<p>Take a $10,000 account risking 1%, so $100. You plan to buy at $50 with a stop at $48.75, a distance of $1.25, or 2.5%. The position size is $100 ÷ $1.25 = 80 units, worth $4,000. If fees are 0.1% per side, the round trip costs about $8, so the loss at the stop is closer to $108. To keep the total within $100, reduce the risk figure to about $92 and the size to roughly 73 units. The difference is minor on a liquid coin and larger where slippage is likely.</p>
+<h2>Leverage is a result, not an input</h2>
+<p>A position worth $4,000 on a $10,000 account is 0.4x of the account value. You need no leverage to open it. Leverage only enters when the position is larger than the margin you want to commit. The calculator shows the leverage that would be required for a given margin, and that figure is a check on the trade: if the stop distance is so small that you would need 30x leverage to take the position, you will be liquidated close to the stop and the setup deserves a second look. See <a href="liquidation-price-calculator">liquidation price calculator</a>.</p>
+<h2>Several positions at once</h2>
+<p>Each position is sized on its own, but your total exposure is the sum. If you hold three trades each risking 1%, and they are correlated, a single market move can hit all of them. Set a limit on total open risk, for example 3% to 5%, and size new trades with the remaining allowance. The reasoning behind this is covered in <a href="position-sizing-and-the-one-percent-rule">position sizing and the 1% rule</a>, and the <a href="risk-reward-calculator">risk-reward calculator</a> tells you whether the trade is worth taking at that size.</p>
+</div>
+<!-- long:end -->
 </article>
 
 <!-- px:start -->

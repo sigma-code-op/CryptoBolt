@@ -448,6 +448,24 @@
 </ol>
 <p>Many people only use profit calculators to feel good about a win. They are more valuable as a pre-trade check on whether the numbers justify the risk.</p>
 <!-- depth:end -->
+<!-- long:start -->
+<div class="cb-longform">
+<h2>Long and short positions: the same maths, mirrored</h2>
+<p>For a long position you profit when the exit price is above the entry. For a short, you profit when it is below. The formulas are mirror images, which is why the calculator asks for a direction. A short that moves 5% in your favour earns the same dollar amount as a long that moves 5% in its favour, but a short has a different risk profile, because there is no ceiling on how high a price can rise. A coin that falls to zero costs a long its whole stake; a coin that triples costs a short twice its stake, and the position will be liquidated long before that on a leveraged contract.</p>
+<h2>Break-even and the cost of getting in and out</h2>
+<p>Before any profit, you must recover fees on both sides. At 0.05% per side, that is 0.1% of the position value. On a 10x position that equals 1% of your margin, which means the price must move at least 0.1% in your favour for you to merely break even. On low-priced, low-liquidity coins slippage can be several times larger than the fee, so the true break-even is further away than the calculator shows. Treat the fee input as a minimum.</p>
+<h2>Why a loss needs a bigger gain to recover</h2>
+<p>Percentages are not symmetrical. A 10% loss needs an 11.1% gain to get back to the start. A 25% loss needs 33.3%. A 50% loss needs 100%. On a leveraged position this becomes severe: at 10x leverage, a 5% adverse price move is a 50% loss of margin, and recovering that takes a doubling of what is left. This is the practical argument for sizing positions so that a normal losing trade costs a small share of the account. See <a href="position-sizing-and-the-one-percent-rule">position sizing and the 1% rule</a>.</p>
+<h2>Common input mistakes</h2>
+<ul>
+<li>Entering the margin when the field asks for the position value, or the reverse. The result will be off by the leverage factor.</li>
+<li>Using the signal price instead of the price you actually filled at. Use your fill prices from the order history.</li>
+<li>Leaving out the fee on the closing side, which is charged on a larger notional value if the trade is profitable.</li>
+<li>Forgetting that <a href="funding-fee-calculator">funding payments</a> are not included.</li>
+</ul>
+<p>For a spot-only version with several purchases, use the <a href="crypto-average-price-calculator">average price calculator</a>, and see <a href="how-to-calculate-crypto-profit-and-loss">how to calculate crypto profit and loss</a> for a full worked walkthrough.</p>
+</div>
+<!-- long:end -->
 </article>
 
 <!-- px:start -->

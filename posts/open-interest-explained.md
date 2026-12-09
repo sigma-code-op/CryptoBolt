@@ -73,6 +73,51 @@ Then a modest drop of 3% to 4% happens, perhaps from a headline or a large sell 
 
 The lesson is not that every rise in open interest ends this way. Most do not. It is that high and rising open interest combined with high funding tells you the market is crowded, and crowded markets can move abruptly. That is a good moment to check your own leverage and your distance to liquidation.
 
+## How open interest is counted
+
+Open interest is the number of futures contracts that are currently open and not yet closed. It is a stock, like the number of people in a room, not a flow like the number of people who walked through the door. That is why it behaves differently from volume.
+
+Each contract has two sides, one long and one short, so a single new position adds one contract of open interest, not two. When a trader who is long sells to a trader who is opening a new short, open interest rises. When a long closes against a short who is also closing, it falls. When one trader simply hands a position to another, such as a long selling to a new long, it does not change.
+
+Exchanges report open interest in different units: number of contracts, coins, or the dollar value of those coins. The dollar figure moves with price even if nobody opens or closes a thing, so a rising dollar open interest during a rally does not prove that new positions were added. When you compare readings, make sure you are comparing the same unit, and when in doubt prefer the coin-denominated figure because it strips out the price effect.
+
+## Four readings of price and open interest
+
+Analysts often group price and open interest into four combinations. The labels are shorthand, not rules, and each can be wrong, but they are a useful way to organise what you see.
+
+| Price | Open interest | A common interpretation |
+|---|---|---|
+| Rising | Rising | New positions are joining the move, often new longs, so the trend has participation |
+| Rising | Falling | Shorts are closing, which can be a squeeze rather than fresh buying |
+| Falling | Rising | New positions are joining the decline, often new shorts, or longs are adding to losers |
+| Falling | Falling | Longs are closing or being liquidated, which can be capitulation that exhausts itself |
+
+Notice that every row is a hypothesis about who is doing what. Open interest cannot tell you whether the new contracts are longs or shorts, only that the total changed. To narrow it down you need a second source, which is why [funding rates](funding-rate-explained) are usually read alongside it: strongly positive funding with rising open interest points to crowded longs, while negative funding with rising open interest points to crowded shorts.
+
+## Why a leverage build-up is a risk, not a signal
+
+The reason traders watch open interest is not that it predicts direction. It is that it shows how much leverage is stacked in the market. A market with a large open interest relative to the spot market it trades against has many positions that can be forced closed by a modest price move. Those forced closures are market orders, and they push price further in the same direction, which triggers more liquidations. The result is a cascade sometimes called a leverage flush.
+
+This means high open interest is better read as a measure of fragility. Price can still grind higher for weeks while open interest is high, and many people lose money betting against it too early. What high open interest tells you is that if a move does start, it may be sharper than usual, so a trade near a crowded level deserves a tighter plan and a smaller size. You can see how leverage and liquidation distance relate with the [liquidation price calculator](liquidation-price-calculator).
+
+## Comparing open interest across time and coins
+
+A number on its own means little. To make open interest useful, give it context:
+
+- **Compare with its own history.** Is today's figure high or low for this coin over the last few months? Most charting tools can show this as a simple line.
+- **Compare with market size.** Dividing open interest by the coin's market capitalisation, or by spot volume, gives a rough idea of how leveraged the market is relative to its size. A small coin with large open interest relative to its market cap is far more fragile than a major coin with the same absolute number.
+- **Compare across exchanges.** Open interest on one venue shows only part of the market. If only one exchange's figure is rising, the story may be local to that platform.
+
+## A short checklist before you act on it
+
+1. Which unit is the figure in, and has price distorted it?
+2. Did price and open interest move together, or apart?
+3. What does funding say about which side is crowded?
+4. Is open interest high or low against its own recent history?
+5. Where would forced closures cluster, and is my stop beyond that area or inside it?
+
+If you cannot answer the last question, treat the signal as information about risk, not as a reason to enter. Open interest rewards patience and context far more than speed, and you can see it live next to price and funding in the terminal while you practise reading it without risking money.
+
 ## What it cannot do
 
 Open interest cannot tell you who is long and who is short in total, because every contract has both. It cannot tell you direction. And it cannot tell you the timing of any move. What it can do is show how much leverage the market is carrying, which is useful context for deciding how much leverage you want to carry yourself. If you want to see what a given leverage level means for your own position, the [liquidation price calculator](liquidation-price-calculator) is a good place to start.

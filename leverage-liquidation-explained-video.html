@@ -347,6 +347,37 @@
 <h2 class="cb-vh">Keep reading</h2><div class="cb-video-links"><a href="liquidation-price-calculator">Liquidation price calculator</a><a href="liquidation-probability-calculator">Liquidation probability calculator</a><a href="stop-loss-orders-explained">Stop-loss orders explained</a><a href="spot-vs-futures">Spot vs futures</a></div>
 </section>
     <div class="cb-video-links"><a href="liquidation-price-calculator">Liquidation price calculator</a><a href="stop-loss-orders-explained">Stop-loss orders explained</a><a href="spot-vs-futures">Spot vs futures</a></div>
+<!-- long:start -->
+<div class="cb-longform">
+<section class="cb-vextra cb-longform" aria-label="In depth">
+<h2 class="cb-vh">The video in plain words, step by step</h2>
+<p>Leverage means borrowing so that your margin controls a position larger than the money you put up. The margin is your own collateral. The exchange lends the rest and keeps a claim on your collateral so that it never loses money on the loan. Everything else about liquidation follows from that one fact: the exchange will close your position before your collateral is gone, because the collateral is what protects its loan.</p>
+<p>Here is the sequence the animation shows. You deposit margin and choose a leverage level. The position value equals margin multiplied by leverage. Price moves against you, and your unrealised loss grows, reducing the collateral that remains. When what remains falls to a small threshold called the maintenance margin, the exchange closes the position automatically. That event is liquidation. You are left with whatever the closing process returned, which is usually close to nothing for that position.</p>
+<h2 class="cb-vh">What the table in the video leaves out</h2>
+<p>The table of approximate drops to liquidation is deliberately simple. Real liquidation prices are closer than the table suggests, for four reasons.</p>
+<ul>
+<li><strong>Maintenance margin.</strong> The exchange liquidates when the remaining collateral falls to a small percentage of the position, not when it reaches zero. At 10x with a 0.5% maintenance requirement, liquidation arrives after roughly a 9.5% fall, not 10%.</li>
+<li><strong>Fees.</strong> The fee paid to open the position and the estimated fee to close it come out of your collateral.</li>
+<li><strong>Funding.</strong> Payments on perpetual contracts gradually reduce or increase your collateral, so the liquidation price drifts while you hold.</li>
+<li><strong>Mark price.</strong> Most exchanges trigger liquidation from a mark price built from several sources, not from the last trade on one venue. A sharp wick on a single order book may not trigger it, but a genuine move will.</li>
+</ul>
+<p>Because of these factors, treat the liquidation price shown on your exchange as the authority, and use the <a href="liquidation-price-calculator">liquidation price calculator</a> to estimate it before you commit.</p>
+<h2 class="cb-vh">Isolated and cross margin in one minute</h2>
+<p>With isolated margin, only the collateral assigned to that position is at risk, so liquidation costs you that amount and no more. With cross margin, the whole account balance backs the position, which pushes the liquidation price further away but exposes everything you hold on that account. A beginner who does not yet know their stop discipline is usually better served by isolated margin, because it puts a ceiling on the damage from a single mistake.</p>
+<h2 class="cb-vh">Why the stop-loss must sit inside the liquidation price</h2>
+<p>Imagine a long at $100 with 10x leverage, so liquidation is near $90.50. If your stop is at $88, price will reach $90.50 first and the exchange will close the position, so the stop never fires. If your stop is at $96, it fires first and you take a controlled loss of about 4% of the position, which on this leverage is about 40% of the margin. The second case is still a large loss, which is why leverage and stop distance together should come from the size of loss you accept, not from the largest leverage the platform offers.</p>
+<h2 class="cb-vh">Practice exercises</h2>
+<ol>
+<li>Take a coin you follow and note its typical daily movement as a percentage. Then compare it with the liquidation distances in the table. At what leverage does an ordinary day's range threaten the position?</li>
+<li>Open the liquidation price calculator, enter a 5x long and a 20x long on the same entry, and write down how far apart the two liquidation prices are.</li>
+<li>Decide on a stop level for an imaginary trade first, then find the highest leverage at which the liquidation price still sits safely beyond that stop.</li>
+<li>Repeat the third exercise in a paper trading account and watch what happens when price touches your stop.</li>
+</ol>
+<h2 class="cb-vh">A note on what leverage does not change</h2>
+<p>Leverage does not change the direction of the market, the odds that your idea is right, or the size of the move required. It changes only how large that move is compared with your margin. The same 3% price move is a 3% change in an unleveraged position and a 30% change in margin at 10x. If you take one thing from this video, let it be that leverage is a way to resize risk, and so it belongs in the same plan as your stop and your position size, as explained in <a href="spot-vs-futures">spot versus perpetual futures</a>.</p>
+</section>
+</div>
+<!-- long:end -->
 </article>
 <section class="cb-more" aria-labelledby="more-videos">
     <h2 id="more-videos">More video guides</h2>

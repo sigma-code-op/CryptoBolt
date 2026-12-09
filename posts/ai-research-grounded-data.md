@@ -65,6 +65,44 @@ First, find the funding rate on the terminal and note the number. Second, compar
 
 At the end you have not learned where price will go. You have learned that the claim matches the data, and what the data does and does not say. That is the standard worth holding any AI summary to: every sentence should be something you could verify yourself in a few clicks.
 
+## Why two passes instead of one
+
+A single request that says "research this coin and tell me what to do" invites the model to blend retrieval and reasoning in one step. The result reads smoothly, but you cannot tell which sentence came from a source and which came from the model's own pattern-matching. Splitting the work into two passes forces a boundary.
+
+In the first pass, the system gathers material: recent news, the funding rate, open interest, the Fear & Greed reading and basic price context. Each item keeps its origin and its time. In the second pass, the model is asked to organise and explain that material, with the instruction to stay inside it. If something is missing, the right behaviour is to say so rather than fill the gap. This is not a guarantee against errors, but it makes errors easier to find, because every claim should trace back to something in the first pass.
+
+## Measured data versus interpretation
+
+A useful way to read any AI-assisted analysis is to colour each statement mentally as either measured or interpreted. "The funding rate is positive 0.012%" is measured: it is a number from an exchange at a specific time. "Longs may be crowded" is interpretation: a reasonable inference, but one that another analyst could dispute.
+
+When the two are mixed together, a confident-sounding paragraph can carry weak conclusions on the back of strong numbers. Keeping them visually and logically separate lets you check the numbers quickly and spend your attention on whether the interpretation follows. The same principle is why trade levels are produced by code from rules you can read, not by the model: an entry, a stop or a target is a number you will act on with money, so it should be reproducible, not a fluent guess. The [post on why the platform does not predict prices](why-we-dont-predict-crypto-prices) explains the thinking behind that choice.
+
+## How to audit an answer in two minutes
+
+You do not need technical skill to test whether an AI answer is grounded. Try this sequence on any research output, from any tool:
+
+1. **Pick the two most important numbers** in the answer, such as a funding rate and an open interest change.
+2. **Find them at the source.** Open the exchange or data page and compare. Allow for the time difference.
+3. **Check the date of any news item** it cites. A story from months ago presented as current is a common failure.
+4. **Look for what is missing.** Does the answer mention the main risk to its own conclusion? A one-sided summary is a warning sign.
+5. **Ask what would change the conclusion.** A good analysis names conditions under which it would be wrong.
+
+If an answer fails two or more of these checks, treat it as a rough draft, not research.
+
+## Failure modes to expect
+
+Even a well-designed pipeline has limits, and it is better to know them in advance:
+
+- **Stale data.** An API may be delayed or unavailable, so a figure can be older than it looks. Timestamps exist to make this visible.
+- **Thin sources.** For a small coin there may be almost no reliable news, and the analysis will be shallow however good the model is.
+- **Misread context.** A model can misunderstand sarcasm, a headline that contradicts its own article, or a rumour presented as fact.
+- **Overconfident tone.** Language models write fluently by default. A calm, certain paragraph is not evidence of accuracy.
+- **Service outages.** If the AI service or a data source is down, the correct behaviour is a clear message and a retry option, not a made-up answer.
+
+## Keeping your own records
+
+The most reliable check is your own history. Save the analyses you rely on, note what happened afterwards, and compare. Over a few dozen examples you will see whether the output helps your decisions, where it is consistently wrong, and which kinds of coins it handles poorly. That evidence is worth more than any description of how the system works, including this one. It also keeps responsibility where it belongs: the tool informs your thinking, and you decide.
+
 ## Frequently asked questions
 
 ### Does CryptoBolt AI make up price levels?

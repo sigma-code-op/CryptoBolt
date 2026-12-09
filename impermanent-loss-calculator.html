@@ -444,6 +444,25 @@
     </ul>
     <h2>How to use the calculator</h2>
     <p>Enter how much one token has moved relative to the other (use a negative number for a fall), your deposit and, optionally, the fees you expect to earn as a percentage of the deposit. If the other token is a stablecoin, the price change is simply the volatile token's change in dollars. For a full walk-through of how pools work and how liquidity providers think about the trade-off, read <a href="impermanent-loss-explained">impermanent loss explained</a>.</p>
+<!-- long:start -->
+<div class="cb-longform">
+<h2>The formula behind the number</h2>
+<p>For a standard constant-product pool, impermanent loss depends only on how much the relative price of the two tokens has changed. If the price ratio changes by a factor r, the loss compared with simply holding is 2√r ÷ (1 + r) − 1. For a 1.5x move that is about −2.0%. For a 2x move, about −5.7%. For 3x, about −13.4%. For 4x, exactly −20%. The result is the same whether the price goes up or down by the same factor, so a halving of the price (r = 0.5) produces the same −5.7% as a doubling.</p>
+<h2>What the calculator does not include</h2>
+<p>The figure is the loss from the pool's pricing mechanism alone. It does not include trading fees earned, which offset it, or any extra reward tokens. It also does not include the change in the dollar value of your holdings, which is usually larger than the impermanent loss itself. If both tokens fall by half, you have lost about half your money in dollar terms, and impermanent loss is a small part of that.</p>
+<h2>How to decide whether a pool is worth it</h2>
+<ol>
+<li>Estimate how far the price ratio might move over your holding period. Use a range of cases, not one number.</li>
+<li>Read the loss for each case from the calculator.</li>
+<li>Estimate the fees you would earn on your deposit over the same time, using recent volume figures and the pool's fee tier. Be conservative, because volume changes.</li>
+<li>Compare. If fees clearly exceed the plausible loss across your cases, the pool may be reasonable. If they only exceed it in the optimistic case, it probably is not.</li>
+<li>Add network fees for depositing and withdrawing. On a small deposit, they can decide the outcome.</li>
+</ol>
+<h2>Stable pairs and volatile pairs</h2>
+<p>Pairs of tokens that move together, such as two stablecoins, have a small impermanent loss because the ratio barely changes. Pairs that mix a volatile coin with a stablecoin have the largest loss. Remember that stable pairs carry other risks, such as a loss of the peg, which the formula cannot capture.</p>
+<p>For an explanation with a full worked example, read <a href="impermanent-loss-explained">impermanent loss explained</a>. If you are comparing liquidity provision with simply holding a coin or staking it, the <a href="crypto-staking-calculator">staking calculator</a> shows the yield side of that comparison.</p>
+</div>
+<!-- long:end -->
 </article>
 
 <!-- px:start -->

@@ -77,6 +77,39 @@ The halving is a useful fact for understanding Bitcoin's monetary design and min
 
 **Go deeper.** Chapter 3 of our 160-page ebook [Crypto Clarity](ebook) covers how Bitcoin works and where it came from, with worked examples and self-test questions. A free 16-page sample is available on the [ebook page](ebook).
 
+## The halving schedule in numbers
+
+The reward for mining a block started at 50 BTC in 2009 and is cut in half every 210,000 blocks. Because blocks arrive on average about every ten minutes, that interval is roughly four years, although it drifts a little depending on how much mining power joins or leaves the network.
+
+| Halving | Approximate date | Block reward after |
+|---|---|---|
+| First | 28 November 2012 | 25 BTC |
+| Second | 9 July 2016 | 12.5 BTC |
+| Third | 11 May 2020 | 6.25 BTC |
+| Fourth | 20 April 2024 | 3.125 BTC |
+
+The next one is expected around 2028, when the reward would fall to 1.5625 BTC. The date moves with the actual block rate, so the safest way to track it is by block height, which the network defines precisely, rather than by a calendar date. Rewards keep halving until the last fractions of a bitcoin are issued, which is expected to happen around the year 2140.
+
+## Why the supply curve matters more than the date
+
+Because each halving cuts the new supply, the inflow of new coins falls over time on a fixed, public schedule. Roughly 90% of the eventual 21 million coins had been issued by the time of the 2024 halving, and each later halving shifts a smaller and smaller share. This predictability is a defining feature of bitcoin: anyone can calculate how many coins will exist at any future block, without trusting an institution.
+
+That is a statement about supply, though, not about price. Price depends on demand, and demand depends on many things that a halving does not touch, such as interest rates, regulation, risk appetite and the behaviour of large holders. Past cycles are sometimes presented as a pattern, but four observations are far too few to separate a pattern from coincidence, and the market has grown enormously since the first two. Treating a halving as a countdown to a predictable price move is the kind of reasoning explained in [why CryptoBolt does not predict crypto prices](why-we-dont-predict-crypto-prices).
+
+## What miners actually experience
+
+For miners the halving is a sudden change in revenue. Their income comes from two sources: the block reward and the transaction fees included in each block. On the day of a halving the reward part drops by half while their costs, mainly electricity and equipment, stay the same. Miners with cheap power and efficient machines continue to make money. Those with high costs may switch off or sell equipment, which lowers the network's total mining power until difficulty adjusts downward and the remaining miners recover some margin.
+
+Difficulty adjustment is the mechanism that keeps the ten-minute block target on track. About every two weeks the network compares how long the last 2,016 blocks took and raises or lowers difficulty accordingly. This is why a halving does not slow the chain down permanently: if miners leave, blocks get easier to find and the average time returns to ten minutes.
+
+Over the long term, as the reward shrinks, the security budget of the network depends increasingly on transaction fees. How well that works in practice is an open question that researchers and developers discuss, and it is one honest reason to treat confident long-range claims with caution.
+
+## How halving talk shows up in trading
+
+Around a halving, you will typically see more articles, more social posts and more leveraged trading, as people try to position ahead of an expected move. Higher attention can raise volatility on its own, regardless of fundamentals. If you trade during these periods, the practical risks are the usual ones, only amplified: wider spreads, faster wicks and more crowded [leverage](spot-vs-futures). Checking [funding rates](funding-rate-explained) and [open interest](open-interest-explained) can show how stretched positioning is.
+
+A calm approach is to treat the halving as a known piece of the supply schedule, not a trade signal. Decide your position size from your stop distance as you always would, and do not increase risk because a famous date is approaching. If you hold bitcoin for the long term, the halving changes nothing about your plan other than what you already knew about the supply.
+
 ## Sources
 
 - Bitcoin.org, [Vocabulary: halving](https://bitcoin.org/en/vocabulary): the halving as a scheduled reduction of the block subsidy every 210,000 blocks.

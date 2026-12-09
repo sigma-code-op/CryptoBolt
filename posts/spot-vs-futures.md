@@ -63,6 +63,49 @@ There is no universal answer, but a few questions usually point to the right too
 
 A sensible path for most beginners is to learn on spot or paper trading, understand liquidation and funding with practice trades, and only then consider small, low-leverage futures positions. The [liquidation price calculator](liquidation-price-calculator) and the [funding fee calculator](funding-fee-calculator) are good places to start.
 
+## Margin modes: isolated versus cross
+
+On futures you post margin, which is the collateral that keeps a position open. Most exchanges let you choose how that collateral is shared, and the choice changes what a bad trade can cost you.
+
+With **isolated margin**, only the margin you assign to a position is at risk. If the trade goes badly, the position is liquidated and you lose that assigned amount, but the rest of your account balance is untouched. With **cross margin**, the whole futures balance backs every open position. That keeps a position alive longer, because spare balance absorbs losses, but a single runaway trade can drain the entire account.
+
+Neither mode is "safer" in every case. Isolated margin gives you a hard ceiling on the loss of one trade, which suits beginners. Cross margin suits people running several offsetting positions who understand that their real risk is the whole balance, not one position. If you are unsure which one you are on, check before you place the order, because the default differs between platforms.
+
+## The same $1,000 on spot and on 10x futures
+
+Numbers make the difference concrete. Say you put $1,000 behind a bitcoin trade two ways. On spot, $1,000 buys $1,000 worth of BTC. On futures with 10x leverage, $1,000 of margin controls a $10,000 position. These figures are illustrative and ignore fees.
+
+| BTC moves | Spot result | 10x futures result (on $1,000 margin) |
+|---|---|---|
+| +3% | +$30 (+3%) | +$300 (+30%) |
+| -3% | -$30 (-3%) | -$300 (-30%) |
+| -6% | -$60 (-6%) | -$600 (-60%) |
+| -9% | -$90 (-9%) | Close to liquidation, most of the margin gone |
+| -12% | -$120 (-12%) | Liquidated before reaching this level |
+
+The chart is identical in both cases. What changed is the size of the position relative to the money behind it. The spot holder can sit through a -12% drawdown and still own the same amount of bitcoin; the futures trader was closed out at roughly -9% to -10% and cannot wait for a recovery. The exact liquidation level depends on the exchange's maintenance margin, which is why the [liquidation price calculator](liquidation-price-calculator) exists: it shows where your specific setup would be closed.
+
+## What each side really costs
+
+Spot costs are simple: a trading fee when you buy and another when you sell. Futures add layers. You pay a trading fee on the full notional value, not just your margin, so the fee on a $10,000 position is ten times the fee on $1,000. You also pay or receive [funding](funding-rate-explained) every interval you hold, and most exchanges charge a liquidation fee if the position is force-closed.
+
+A worked illustration, with assumed rates: a taker fee of 0.05% on a $10,000 position costs $5 to open and $5 to close, so $10 for the round trip. If funding is a modest +0.01% per eight hours and you are on the paying side, that is $1 per interval, $3 per day, and about $90 over a 30-day hold. None of this is large against a quick scalp, but it is a steady drag on a position you intend to hold for weeks. That is one reason long-term holders generally use spot, while futures are better matched to shorter, defined-risk trades. You can price a specific case with the [funding fee calculator](funding-fee-calculator).
+
+## Hedging and shorting: why futures exist at all
+
+Futures are not only a way to add leverage. Their original purpose is transferring risk. Someone holding 1 BTC on spot who is worried about a short-term drop can open a short position of 1 BTC on a perpetual contract. If price falls, the loss on the coins is roughly offset by the gain on the short; if price rises, the reverse happens. The holder has swapped price exposure for a smaller, more predictable set of costs.
+
+Two cautions apply. First, a hedge is not free: you pay fees and funding, and if funding on the short side is negative you pay to maintain it. Second, a hedge can still be liquidated. The short leg needs margin, and a sharp rally can liquidate it while the spot coins keep rising in value somewhere else. The two positions offset on paper, but the exchange only sees the margin behind the futures leg. This is why hedging is better learned with simulated money first. In [paper trading](crypto-paper-trading) you can open the spot and the short side by side and watch what funding and margin do without risking anything.
+
+## Four beginner mix-ups worth clearing up
+
+- **Position size versus margin.** "I only put in $100" can be true while the position is worth $2,000. Fees, funding and profit and loss all apply to the $2,000.
+- **Leverage changes the risk, not the odds.** Ten times leverage does not make a winning trade more likely. It makes both the win and the loss ten times larger relative to the margin.
+- **A stop-loss is not a guarantee.** On fast moves a stop can fill past its trigger. See [stop-loss orders explained](stop-loss-orders-explained) for how slippage and wicks affect it.
+- **Spot is not automatically safe.** A spot position cannot be liquidated, but the asset can still fall 80%, and holding it can be a bigger loss than a small, well-sized futures trade with a stop. The difference is that spot never forces you to sell.
+
+If you take one thing from this comparison, make it this: choose the instrument that matches how long you plan to hold and how much of a loss you can tolerate, not the one that promises the biggest number on the screen.
+
 ## Where to go next
 
 - [Funding rates explained](funding-rate-explained): the ongoing cost that only futures traders pay.

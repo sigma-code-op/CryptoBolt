@@ -86,6 +86,35 @@ Notice two things. A move up and the matching move down produce the same loss, a
 
 That is why the question "will I earn enough fees?" is the right one. If a pool pays 15% a year in fees and the pair moves 2x, the fees might cover the 5.7% shortfall over a few months. If the pair moves 4x quickly, the shortfall could take much longer to recover. The comparison you care about is fees earned against the loss, not either number alone. You can try your own numbers in the [impermanent loss calculator](impermanent-loss-calculator).
 
+## Concentrated liquidity changes the picture
+
+The classic constant-product pool described above spreads your funds across every possible price from zero to infinity. Newer designs let providers place liquidity within a chosen price range. If price stays within the range, your capital works harder and earns fees at a higher rate for the amount deposited. If price leaves the range, your position stops earning, and it ends up entirely in the less valuable of the two tokens.
+
+This increases both the potential fees and the exposure to impermanent loss. A narrow range magnifies the effect of a price move on your holdings, much as leverage magnifies a trade, though the mechanism differs. Many people who provide liquidity this way end up needing to monitor and adjust the range, which takes time and incurs transaction costs. A wide range behaves more like the classic pool, with lower fee income but fewer surprises. When comparing opportunities, the advertised yield is meaningless unless you know which range it assumes.
+
+## Correlated pairs and stable pairs
+
+Impermanent loss depends on how much the two tokens' relative prices change. If the prices move together, the loss is small. This is why pairs of two stablecoins, or of a token and its liquid-staked version, typically show much smaller impermanent loss than a pair of a volatile token and a stablecoin.
+
+Smaller loss does not mean no risk. Stablecoins can lose their peg, and liquid-staked tokens can trade at a discount to the asset they represent, especially in stressed markets. In those cases the pool is effectively left holding the weaker token, and the "stable" pair suffers a real loss. The risk is different in kind, not absent. Always ask what could make the two assets diverge, even when they normally move together.
+
+## Estimating whether fees can cover the loss
+
+A simple test is to compare expected fees with expected impermanent loss over your intended holding period. Using the loss table in this article, a 2x move in one token's price produces a loss of roughly 5.7% compared with holding. If a pool earns fees of 20% a year on your deposit and you hold for six months, fees of about 10% could more than cover that loss. If the pool earns 3% a year, they will not.
+
+Two cautions apply. Fee income is variable and tends to fall when trading volume falls, which is often when price is quiet and the loss is small anyway, or to spike during the volatile periods when the loss is largest. And the comparison assumes that you value your position in the units of the tokens you would otherwise have held. If your goal is to end up with a certain number of dollars, you need to compare in dollars; the [impermanent loss calculator](impermanent-loss-calculator) lets you test both.
+
+## The costs people forget
+
+Beyond impermanent loss, real-world returns are affected by:
+
+- **Network fees.** On busy chains, depositing, withdrawing and claiming rewards each cost gas, which can swallow the earnings of a small position.
+- **Reward tokens.** Many pools pay extra rewards in a separate token whose price may fall as you collect it.
+- **Taxes.** In some places, adding or removing liquidity, and swapping reward tokens, can be taxable events. Check the rules where you live.
+- **Smart contract risk.** A bug or an exploit in a pool or a related protocol can cause a total loss that has nothing to do with price.
+
+Add these to your estimate before you decide whether a pool is worth the effort. For a small deposit, they often decide the outcome more than impermanent loss does.
+
 ## A short checklist before you provide liquidity
 
 1. Work out the break-even fees for a few price moves (use the [calculator](impermanent-loss-calculator)).

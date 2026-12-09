@@ -78,3 +78,39 @@ If you want to test a strategy against real conditions without the affiliate lin
 Related reading: [why CryptoBolt doesn't predict crypto prices](why-we-dont-predict-crypto-prices) covers the same trap from the forecasting side, and [spot vs. perpetual futures](spot-vs-futures) explains the leverage mechanics behind many of these screenshots. Unfamiliar term? Check the [glossary](glossary).
 
 [Test a strategy with zero real risk →](trade)
+
+## How these posts are manufactured
+
+It helps to know how a "$1,000 in a day" post comes into existence, because once you see the production line it stops being persuasive. A typical sequence looks like this. Someone opens many small positions, or several accounts, with different directions. Most lose, a few win, and the winner is screenshotted. The losers are never posted. Because there is a large number of attempts, a spectacular result is close to guaranteed somewhere, and that single result is presented as the outcome of a method.
+
+Other versions are simpler still. The screenshot may come from a demo account, a competition account funded with free credit, or an image edited to show a number that never existed. Some are real but represent a rare lucky streak on an oversized position, which the author would not repeat with the same risk a second time. A few are genuine and repeatable only because the person is a professional with large capital, in which case $1,000 is a small percentage and tells you nothing about what a beginner with a small account can achieve.
+
+In every version the missing information is the same: how many attempts, how much was risked, and what happened over the following month. A single day cannot answer any of those questions.
+
+## The survivorship problem
+
+Survivorship bias means you only see the cases that survived a filter. In trading content the filter is attention. People who lose money rarely announce it, and the platforms reward dramatic wins, so the posts that reach you are selected for being the best outcomes of thousands. If a thousand people each try a high-risk strategy and ten get lucky, the feed shows you those ten, and the strategy looks like it works ten times out of ten.
+
+A useful mental exercise is to ask how many people tried the same thing and failed quietly. You usually cannot know, but assuming the answer is "many more than succeeded" is more accurate than assuming it is zero. The same principle applies to courses, signal groups and "proven" bots: look for audited records over a long period, not a curated highlight reel.
+
+## What a realistic target looks like
+
+If $1,000 a day is the wrong goal, what is a sensible one? Start by turning the question around. The profit you can make is limited by the capital you can put at risk and the return you can earn, both of which are small for a typical beginner. A $2,000 account that earns an excellent 5% in a month makes $100. That is a good month by professional standards, and it is also a long way from $1,000 a day.
+
+This is not meant to discourage anyone. It is meant to move the target from income to learning. For the first months, a reasonable goal is to lose slowly, if at all, while building a written plan, a journal and the habit of risking a fixed small percentage. Skills compound in a way that account balances at first do not, and the people who stay in the game long enough to become consistent are almost always the ones who treated the early period as an apprenticeship.
+
+## Warning signs in the sales pitch
+
+The post is rarely the end of the story. It is usually the top of a funnel. Be careful when a screenshot is followed by any of the following:
+
+- A paid group, signal service or "mentorship" with a countdown or limited places.
+- An exchange referral link presented as the only place to follow the strategy, since the author may be paid for your trading volume.
+- A promise of a guaranteed return, or a statement that losses are "impossible" with the system.
+- Pressure to deposit quickly, or to borrow money to take part.
+- Reviews and testimonials that cannot be verified.
+
+Any one of these is reason to slow down. Several together is a strong sign that you are the product being sold.
+
+## A better routine for your attention
+
+You cannot avoid such content entirely, but you can change how you respond to it. When a headline pulls at you, wait ten minutes before doing anything. Ask the five questions earlier in this article. Then, instead of searching for the next shortcut, spend the same time on something with a track record: work through a lesson, run a trade through a [position size calculator](position-size-calculator), or practise on a [paper trading account](crypto-paper-trading) where a mistake costs nothing. The feeling of urgency fades. What you built in that time stays.

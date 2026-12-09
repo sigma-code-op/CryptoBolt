@@ -83,3 +83,37 @@ A win rate measured over twenty trades is nearly meaningless: luck dominates. Re
 5. Log the result in R, fees included.
 
 Nothing here is financial advice; leveraged trading can lose more than you expect, and past results do not predict future ones.
+
+## The formula for expectancy
+
+Expectancy is the average amount you expect to make or lose per trade, measured in R, where one R is the amount you risk. The formula is:
+
+**Expectancy = (win rate × average win) − (loss rate × average loss)**
+
+Take a trader who wins 40% of the time, makes 2.5R on winners and loses 1R on losers. The result is (0.40 × 2.5) − (0.60 × 1) = 1.0 − 0.6 = +0.4R per trade. Over 100 trades, taking this at face value, that is about 40R. If one R is $50, that is $2,000.
+
+Now consider a trader who wins 70% of the time but makes only 0.5R on winners while losing 1R on losers. The result is (0.70 × 0.5) − (0.30 × 1) = 0.35 − 0.30 = +0.05R. The high win rate looks impressive, but the average gain per trade is close to zero, and costs could easily turn it negative. This is the core lesson of the topic: neither the win rate nor the reward-to-risk ratio tells you anything on its own. Only their combination does.
+
+## Costs change the target
+
+Fees and slippage are paid on every trade, win or lose, so they reduce the average win and increase the average loss. If a trade risks $50 and costs $3 to enter and exit, then a winner of 2R returns $97 net and a loser costs $53. Those few dollars shift expectancy by about 0.06R, which is small against +0.4R and large against +0.05R.
+
+The practical effect is to raise the break-even win rate you need. A strategy that appears to break even before costs will lose money after them. Traders who place many trades or use tight stops feel this most, because the cost is a larger fraction of each small risk. When you evaluate a method, compute expectancy from net results, not from prices alone.
+
+## Streaks and drawdowns you should plan for
+
+Even a profitable method includes bad runs. The probability of a losing streak can be estimated: with a 40% win rate, the chance that any given trade loses is 60%, so the chance of five losses in a row starting at a given trade is 0.6 to the fifth power, about 7.8%. Over a few hundred trades, a streak of seven or eight losses is not unusual.
+
+If you risk 1% per trade, eight losses in a row means a drawdown of just under 8%, which is survivable. If you risk 5% per trade, the same streak costs roughly a third of the account, and recovering requires a gain of about 50%. This is why position sizing and expectancy go together. See [position sizing and the 1% rule](position-sizing-and-the-one-percent-rule) for how to set the risk, and the [losing streak calculator](losing-streak-calculator) to test your own numbers.
+
+## How to estimate your own numbers honestly
+
+Your win rate and average win and loss are not something to guess; they come from records. Keep a journal of at least thirty trades under the same rules, and preferably many more, before you trust the figures. A short sample is heavily influenced by luck: with twenty trades, a method with a true 45% win rate could easily show 30% or 60%.
+
+Calculate the average win and average loss in R, including costs. Then check whether the result changes much if you drop your best trade. A method whose profit comes from one outlier is much less reliable than one that is spread over many trades. Finally, test it on a different period of market conditions, because a strategy that thrives in a trend can struggle in a range.
+
+## Using targets without fooling yourself
+
+It is tempting to select a target ratio, such as 3R, and assume that profits follow. A target is only useful if the market offers it. Before you place the trade, look at the chart and ask whether there is a plausible path to the target without running into an obvious level that has stopped price before. If the nearest level of resistance is only 1.5R away, a 3R target is wishful, and the realistic ratio is lower than the one you wrote down.
+
+The cleanest approach is to let the market and your plan determine the stop and the target, calculate the ratio that results, and take the trade only if the maths works at a realistic win rate. If it does not, skip it. The ability to pass on a trade that does not pay enough is a large part of what the research on consistent traders describes.

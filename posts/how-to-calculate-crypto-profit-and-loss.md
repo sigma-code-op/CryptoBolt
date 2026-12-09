@@ -100,3 +100,36 @@ Now test the other direction. If you had sold at $95 instead, you would receive 
 4. After the trade, record the realised result, including fees, in a journal.
 
 Tax rules for crypto vary widely, and none of the figures here is tax or financial advice.
+
+## A reference table of the key formulas
+
+Once you know the steps, a short list of formulas covers most situations. In each, "notional" means position size multiplied by price.
+
+| Quantity | Formula |
+|---|---|
+| Spot profit | (sell price − buy price) × units − fees |
+| Return on investment | profit ÷ amount invested |
+| Average cost | total spent ÷ total units |
+| Break-even sell price (spot) | buy price × (1 + fee rate) ÷ (1 − fee rate) |
+| Futures profit (long) | (exit price − entry price) × units − fees − funding |
+| Futures profit (short) | (entry price − exit price) × units − fees − funding |
+| Return on equity (ROE) | profit ÷ margin used |
+| Margin required | notional ÷ leverage |
+
+Keeping these on a card next to your screen removes much of the guesswork. The [crypto profit calculator](crypto-profit-calculator) applies them for you, but knowing what is happening underneath lets you notice when a number looks wrong.
+
+## Two common errors that distort results
+
+**Mixing up return on investment with return on equity.** A 5% move on a 10x futures position is a 50% return on the margin. Quoting the first number when the second matters, or the reverse, makes results look better or worse than they are. When comparing trades, always state the base: the whole account, the margin, or the notional value.
+
+**Ignoring the stablecoin leg.** Many pairs are quoted in a stablecoin, and a small deviation from one dollar can matter on large trades. On a $50,000 position, a 0.2% deviation is $100. If your accounting is in your local currency, the exchange rate between that currency and the stablecoin adds a second source of profit or loss that has nothing to do with the coin you traded.
+
+## Building a trade log you can trust
+
+A reliable log is a simple table with one row per trade. Record the date, the instrument, the direction, the entry and exit prices, the size, the fees paid, the funding paid or received, and the final profit or loss in your accounting currency. Add one column for the reason you entered and one for whether you followed your plan.
+
+With fifty or more rows, the log allows real analysis: your average win and average loss, your win rate, your expectancy per trade and your largest losing streak. Those figures say far more about your trading than the balance on a given day, which is heavily influenced by the market's mood. They also provide the records you need if you have to report gains and losses for tax purposes, and the rules for that depend on your country.
+
+## Doing the calculation before the trade
+
+All of the above is more valuable in advance than afterwards. Before you place an order, work out three numbers: the loss if your stop is hit, the gain if your target is hit, and the price at which you break even after fees. If the potential gain is not clearly larger than the potential loss once costs are included, the trade is not worth taking, however confident you feel. Doing this takes less than a minute, and it is the habit that most reliably separates a plan from a hope.

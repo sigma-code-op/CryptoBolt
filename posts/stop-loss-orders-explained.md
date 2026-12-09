@@ -73,3 +73,35 @@ Two details trip up many beginners on futures.
 How a stop behaves in a fast market is hard to appreciate from a description. Using [paper trading](glossary#paper-trading) on live prices lets you see slippage and stop-outs happen with virtual funds, which is far cheaper than learning it with real ones.
 
 **Go deeper.** Chapter 13 of our 160-page ebook [Crypto Clarity](ebook) covers stop-losses and risk management, with worked examples and self-test questions. A free 16-page sample is available on the [ebook page](ebook).
+
+## A worked example of slippage on a stop
+
+Assume you buy a coin at $100 with a stop-market order at $95, risking $5 per unit. In a calm market, price drifts down, touches $95 and your order fills near $94.95. The loss is about $5.05 per unit, close to plan.
+
+Now suppose bad news hits and price drops quickly. The order book is thin below $95, and the market order is filled in pieces at $94.60, $94.20 and $93.80, for an average of about $94.20. The loss is $5.80 per unit, 16% more than planned. On a position of 100 units, that is $80 beyond the $500 you meant to risk. In an extreme gap, such as a sudden delisting announcement, the difference can be much larger.
+
+A stop-limit order avoids the poor fill by refusing to sell below a set price, but the cost shows up differently: if price falls through your limit without trading there, the order does not fill at all and you are left holding a falling position. Neither type is superior; they trade one risk for another. The [order book](how-to-read-an-order-book) tells you how much depth sits below your stop and therefore how bad the slip could be.
+
+## Choosing the distance with volatility
+
+A stop that is too tight gets hit by ordinary noise, and one that is too wide makes the position small or the loss large. A common way to anchor the decision is to use average true range, which measures the typical movement of a coin over a chosen period. A stop placed one to two ATRs from entry is less likely to be triggered by routine fluctuation than one placed at a fixed percentage.
+
+Say a coin has a daily ATR of $4 and you are buying at $100. A stop at $99 sits within normal daily movement and will probably be hit by noise. A stop at $92, two ATRs away, gives the trade room. Of course, the wider stop requires a smaller position to keep your risk constant, which is the relationship explained in [position sizing and the 1% rule](position-sizing-and-the-one-percent-rule).
+
+Ideally the stop is placed where the idea is wrong, such as below a support level or a recent swing low, and then checked against volatility. If the logical level is too far away to fit your risk budget, the answer is a smaller trade or no trade, never a tighter stop that the market will simply trigger.
+
+## Moving stops: when it helps and when it hurts
+
+Moving a stop in the direction of profit, often called trailing, can lock in gains. Moving it away from the market to avoid a loss defeats the purpose of having one. Before the trade, decide the rules for any change: perhaps you move the stop to break-even after price has moved one R in your favour, or you trail below each new higher low. Writing the rule down prevents the in-the-moment improvisation that tends to follow a surge of hope or fear.
+
+Be careful with break-even stops. Moving to the exact entry price too early often results in being stopped out on a retest and then watching the trade continue without you. Allowing room for a normal pullback is part of the cost of staying in a trade. Test different rules in your journal and on a [paper trading account](crypto-paper-trading) to see what suits your method, and keep whichever the records support.
+
+## A pre-order checklist for stops
+
+1. Where is the trade idea wrong, and is the stop beyond that point?
+2. How does the distance compare with normal volatility?
+3. Is the size set so that the loss, including fees and a margin for slippage, fits my risk limit?
+4. Which type of order suits this market's liquidity, and what is the downside of each?
+5. On futures, how far is the stop from the liquidation price, and which price triggers it?
+
+If you cannot answer all five, the order is not ready. A stop is only protective when it is part of a plan, not a hopeful afterthought.

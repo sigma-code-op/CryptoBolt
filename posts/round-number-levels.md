@@ -82,6 +82,24 @@ Yes, the same behavior appears wherever many traders use clean numbers. Smaller 
 
 No. This is educational content. It explains a market behavior and does not tell you what to trade.
 
+## Round numbers and your own stop placement
+
+Round numbers matter to your stops as well as to the market. Because so many traders put stops just beyond an obvious level, the area immediately past a round number tends to hold a cluster of orders. When price reaches that zone, the stops trigger and add selling or buying pressure, which can produce a quick spike through the level before price returns. This is the "wick through a round number and back" pattern described above.
+
+For your own trades, this suggests a practical adjustment. A stop exactly at $30,000, or one tick beyond it, sits in the busiest part of the zone. Placing it a little further away, beyond the wick area, gives the trade room to survive a sweep, although it requires a smaller position size to keep the same dollar risk. The trade-off is real: a wider stop means a smaller size, and a tight one risks being hit by noise. Decide it deliberately using a measure of normal movement such as [ATR](glossary#atr), not by instinct.
+
+## Targets just before the level
+
+The same logic applies to profit targets. Many traders place a target at the round number itself, and because so many do, the order book can fill with sell orders at that price, and price may turn just short of it. A target placed slightly before the level, say $29,950 instead of $30,000, is more likely to be filled, at the cost of a little extra profit on the trades that go through.
+
+There is no perfect answer, and the right distance depends on the market and the timeframe. What matters is understanding why the behaviour exists, so that you set orders where you have a reason to, not at the number everyone else sees.
+
+## Testing the idea with a small study
+
+To check whether round numbers matter for the coin and timeframe you trade, run a simple study. Open a daily or four-hour chart, mark the nearest round levels over the last year, and count how often price reversed within, say, 0.5% of each level compared with how often it passed through. Do the same for arbitrary levels, such as $31,370. If the round levels show noticeably more reactions, the effect is real for your market. If not, you have saved yourself from relying on it.
+
+Keep the sample honest. It is easy to see patterns in hindsight by choosing the examples that fit. Decide the rules for what counts as a reaction before you look, count every instance, and include the times it failed. A result based on a few dozen levels is a clue, not proof, and it should feed into a plan with a stop and a size like any other idea.
+
 ## The catch
 
 This isn't a standalone signal. A round number with high volume and heavy order book depth behind it is meaningfully different from a round number with a thin book — the level matters because of the liquidity sitting there, not because of the number itself. Treat it as one more piece of context, the same way you'd weigh Fear & Greed or funding rate: informative on its own, more useful stacked with everything else.

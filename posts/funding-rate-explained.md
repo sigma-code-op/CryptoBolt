@@ -59,6 +59,24 @@ The rate can change at each interval, so these are snapshots, not forecasts. The
 
 Funding settles on a fixed schedule, every eight hours on many venues (some contracts use shorter intervals), so a single reading is a snapshot, not a trend. What's more useful is watching how it moves over the funding periods leading into a big move: rate climbing steadily into a rally, then spiking right before it stalls, is a very different picture than a rate that's been calm the whole way up. Treat it the same way you'd treat the Fear & Greed index or round-number levels — informative in isolation, more useful stacked with price action, volume, and open interest than read alone.
 
+## How the number is calculated
+
+On most exchanges the funding rate is built from two parts: an interest component and a premium component. The interest component is typically small and fixed, reflecting the cost of borrowing one currency against another. The premium component measures how far the perpetual contract is trading above or below the underlying spot price, sampled many times over each period and averaged. When the contract trades above spot, the premium is positive and longs pay shorts; when it trades below, the premium is negative and shorts pay longs.
+
+Exchanges also apply limits. Most cap the rate within a range so that a single interval cannot produce an extreme payment, and some have changed their intervals, for example from eight hours to four or one, for specific contracts. This is why you should always read the interval and the cap on the screen of the exchange you actually use before applying any of the examples here.
+
+## Payment happens only at the funding time
+
+A detail that surprises beginners is that funding is exchanged only at the scheduled time. If you open a position one minute after a payment and close it one minute before the next, you pay nothing for that holding. Conversely, if you hold through the timestamp for even a second, you pay or receive the full amount for that interval. The amount is based on the size of your position at that moment, not on how long you held it, and it applies to the full notional value, not just your margin.
+
+This has practical consequences. A short-term trade that straddles a funding time on the crowded side can cost more than expected, and a position held across many intervals accumulates cost steadily. You can convert any rate into daily, monthly and yearly amounts with the [funding fee calculator](funding-fee-calculator), which is a helpful check before opening a position you plan to keep for days.
+
+## Funding as a crowd-positioning clue
+
+Because funding reflects the imbalance between longs and shorts, persistently high positive values suggest that many traders are leaning long and paying for the privilege. Persistently negative values suggest the same for shorts. Extreme readings have often preceded sharp reversals, because crowded trades are vulnerable to [liquidation cascades](open-interest-explained) once price moves against them.
+
+It is only a clue. Funding can stay elevated through a long, strong trend, and the traders paying it may be perfectly happy to do so while price keeps rising. A better question than "is funding high" is "what happens to this position if the crowd starts to unwind", and the answer depends on where your stop and your liquidation price sit. Read funding alongside price structure and your own plan, not instead of them.
+
 ## Where to go next
 
 - [Spot vs. perpetual futures](spot-vs-futures): how leverage and liquidation work alongside funding.

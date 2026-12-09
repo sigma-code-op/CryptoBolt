@@ -1636,3 +1636,31 @@ body {
         align-items: flex-start;
     }
 }
+/* In-depth guide section (ai.html) */
+.ai-main > .ai-depth { grid-column: 1 / -1; }
+.ai-depth {
+    margin-top: 18px;
+    background: rgba(16, 21, 28, 0.82);
+    border: 1px solid var(--ai-border);
+    border-radius: 14px;
+    padding: 24px 26px 22px;
+    color: #aab4be;
+    font-size: 15px;
+    line-height: 1.75;
+}
+.ai-depth h2 {
+    margin: 26px 0 8px;
+    font-size: 19px;
+    line-height: 1.35;
+    color: #eef1f4;
+    letter-spacing: 0;
+}
+.ai-depth h2:first-child { margin-top: 0; }
+.ai-depth p { margin: 0 0 12px; font-size: 15px; color: #aab4be; }
+.ai-depth ul, .ai-depth ol { margin: 0 0 14px; padding-left: 22px; }
+.ai-depth ul { list-style: disc; }
+.ai-depth ol { list-style: decimal; }
+.ai-depth li { margin-bottom: 8px; display: list-item; }
+.ai-depth strong { color: #eef1f4; font-weight: 600; }
+.ai-depth a { color: var(--ai-green); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 640px) { .ai-depth { padding: 18px 16px; } }

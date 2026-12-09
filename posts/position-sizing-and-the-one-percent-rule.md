@@ -75,6 +75,45 @@ In each case a stop-out costs about $100. The tighter the stop, the bigger the p
 
 This is why you start with the chart, not the account. Find where the idea is wrong, and let the stop distance tell you the size. If that size is too small to be worth the effort, the honest conclusion is that this trade does not suit your account, not that you should widen the risk.
 
+## The formula, spelled out
+
+Position sizing turns a risk budget into a trade size using three numbers: how much you are willing to lose, how far away your stop is, and the entry price. The relationship is:
+
+**Position size = amount you will risk ÷ distance from entry to stop**
+
+If the account is $5,000 and you risk 1%, you are risking $50. If you buy at $100 and your stop is at $96, the distance is $4 per unit, so the position is $50 ÷ $4 = 12.5 units, worth $1,250. If the stop were at $98 instead, the distance is $2 and the position would be 25 units, worth $2,500. The risk is identical, $50, but the trade size doubles because the stop is closer.
+
+Two points follow. First, a wider stop forces a smaller position, which is why traders who like volatile coins often trade smaller than they expect. Second, the stop comes first. You decide where the idea is wrong, and only then calculate how big the trade can be. Choosing the size first and the stop afterwards is the way most accounts get hurt.
+
+## Fees and slippage belong in the risk number
+
+The $50 in the example above is the loss if your stop fills exactly at its price and you pay no fees. Real trades cost more. A taker fee on entry, a taker fee on exit and some slippage when the stop triggers all add to the loss. On a $1,250 position with a 0.1% fee per side, fees alone are about $2.50, and slippage in a fast market can add a similar amount.
+
+A practical habit is to size so that the loss including these costs is within your limit, not the loss in a perfect fill. For a 1% rule on a $5,000 account, that might mean using a risk figure of $45 to $47 in the formula, leaving room for costs. The adjustment is small on liquid coins and large on thin ones, where the [order book](how-to-read-an-order-book) may not hold enough size near your stop to fill you cleanly.
+
+## Sizing across several trades at once
+
+The 1% rule applies to each trade, but your real exposure is the sum of everything that is open. Three trades each risking 1% is 3% of the account at risk at once. If the positions are correlated, which is common in crypto where most coins move with bitcoin, a single market move can hit all of them together. They behave much like one larger trade.
+
+Many traders therefore set a second limit on total open risk, such as 3% to 5% of the account across all positions, and treat highly correlated trades as one for this purpose. The numbers are a matter of preference, but having a ceiling at all is the point. It stops a series of individually sensible decisions from adding up to a position you would never have chosen deliberately.
+
+## What to do after a loss
+
+Position sizing is also about behaviour. After a loss, the temptation is to increase size to win it back quickly. This is the opposite of what the maths supports. A loss of 10% needs an 11.1% gain to recover, and a loss of 30% needs 42.9%. The deeper the hole, the harder the climb, which is why protecting the account matters more than any single win.
+
+A better response is to keep the percentage rule fixed, so that your dollar risk shrinks slightly as the account shrinks. That feels slow, but it keeps you in the game long enough for any real edge to show. If you are tempted to break the rule, that is a signal to stop trading for the day, not to size up.
+
+## A pre-trade routine you can reuse
+
+1. Write down the idea and the price at which it is wrong.
+2. Place the stop beyond that level, not at a convenient number.
+3. Work out the risk in dollars, after fees and a margin for slippage.
+4. Divide the risk by the stop distance to get the size.
+5. Check total open risk against your ceiling.
+6. Only then place the order.
+
+The [position size calculator](position-size-calculator) does steps three to five for you and shows what leverage would be required to open the position, which is a useful reality check: if the answer is more leverage than you intended, the trade is too large for the stop you chose. Run this routine with simulated money until it feels automatic, and apply it with real money only when it does.
+
 ## Practising it
 
 Position sizing is a habit more than a calculation. Doing it every time, on every trade, even in simulation, is how it becomes automatic. CryptoBolt's [paper trading](crypto-paper-trading) account lets you practise sizing on live prices with virtual funds, and the numbers you build there are the same numbers you would use with real money.

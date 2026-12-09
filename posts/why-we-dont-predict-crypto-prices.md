@@ -76,6 +76,35 @@ Notice what this does. It names the levels that matter, it ties each action to e
 
 It also gives you a way to judge yourself afterwards. Did you follow the plan for the scenario that occurred? That is a question you can answer, while "was my prediction right?" often depends on luck.
 
+## What forecasts usually get wrong
+
+Price forecasts tend to fail in recognisable ways. The first is **overfitting**: a model is tuned to explain the past so closely that it captures noise, and then performs badly on new data. The second is **regime change**: a relationship that held during one period, such as a strong link between bitcoin and technology stocks, stops holding when conditions shift. The third is **reflexivity**: when many people act on the same forecast, their actions change the price, which can invalidate the forecast.
+
+A fourth problem is **incentives**. A person or firm publishing a price target often benefits from attention, from subscribers or from a position they hold. This does not mean every forecaster is dishonest, only that a forecast is rarely neutral. And a fifth is **selective memory**: the forecast that was right gets recirculated for years, while the ones that were wrong disappear. If you scan old predictions, you will find that a bold call in each direction has been proved right by someone at some time, which is exactly what chance would produce.
+
+## Probabilities instead of predictions
+
+An honest alternative to a single price target is a range of outcomes with rough odds. For example: "If bitcoin holds above this level, the next resistance is here. If it closes below, the next support is there. I am unsure which is likelier, and I know what I will do in each case." This is not a prediction, but it is far more useful, because it connects what might happen to decisions you can take.
+
+Thinking this way also protects you from the discomfort of being wrong. If you believed in a single outcome, any other is a failure. If you planned for several, a new development is just one branch you had already considered. You can practise this by writing short scenario notes before each trade, including what would make you exit, and reviewing them afterwards. Over time you will see how often the unexpected happens, and how much of your result depended on your response and not on your forecast.
+
+## Reading data as conditions, not commands
+
+Indicators such as [funding rates](funding-rate-explained), [open interest](open-interest-explained) and the [Fear & Greed index](fear-and-greed-index) describe conditions in the market. They answer questions such as how crowded the leverage is, how much risk is building up and how participants are feeling. They do not issue instructions.
+
+A useful way to hold this distinction is to phrase each observation as a condition, not as a command. Instead of "funding is high, so sell", try "funding is high, so a reversal would hurt crowded longs and my long position would be more exposed if it happened". The second form leads to a risk decision, such as reducing size or tightening a plan, and it stays valid whether or not price actually falls.
+
+## Building a process that does not need forecasts
+
+Many consistent traders and long-term investors do not depend on predictions at all. They rely on:
+
+- **A defined risk per trade** or per period, so that no single outcome is damaging.
+- **A repeatable method** with a written entry, exit and size rule, tested on records.
+- **Diversification of timing**, such as buying at regular intervals through [dollar-cost averaging](dollar-cost-averaging-crypto), which removes the need to pick the moment.
+- **Review**, comparing what happened with what they planned, and adjusting the plan, not the story.
+
+None of these requires knowing where price is going. All of them improve with practice and honest records. If you find yourself searching for a better forecast, it can be worth redirecting that effort into one of the four items above, where progress is measurable and does not depend on luck.
+
 ## The catch
 
 Context isn't a guarantee either. Everything on your screen can line up and price can still do something else, which is why position size and stops come before conviction. Nothing here is financial advice; it's a way of looking at the market that doesn't depend on pretending to know what comes next.

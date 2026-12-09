@@ -454,6 +454,38 @@
 <p>Related: <a href="risk-of-ruin-calculator">risk of ruin</a>, <a href="losing-streak-calculator">losing streak</a>, <a href="liquidation-price-calculator">liquidation price</a>, <a href="position-size-calculator">position size</a>.</p>
 </section>
 
+<article class="mk-article">
+<!-- long:start -->
+<div class="cb-longform">
+<h2>How to read the journal analyzer's results</h2>
+<p>The journal analyzer takes a list of profit and loss figures and returns statistics that describe your trading. The important ones are these.</p>
+<ul>
+<li><strong>Win rate</strong> is the share of trades that made money. By itself it says little.</li>
+<li><strong>Average win and average loss</strong> show the size of your typical gain and loss. A high win rate with small wins and large losses is a warning.</li>
+<li><strong>Expectancy</strong> is the average result per trade. Positive after fees means the method has made money so far; it does not prove it will continue.</li>
+<li><strong>Profit factor</strong> is total gains divided by total losses. Above 1 means gains exceeded losses.</li>
+<li><strong>Drawdown</strong> is the fall from a peak, and it shows what you had to endure to earn the result.</li>
+<li><strong>Streaks and fee drag</strong> show how long bad runs lasted and how much fees took from the total.</li>
+</ul>
+<p>With fewer than about thirty trades, treat every number as a rough indication. A single large win can hide a method that otherwise loses, so check whether the result survives when you remove the best trade.</p>
+<h2>What the challenge odds simulator is telling you</h2>
+<p>Funded or prop-style challenges set a profit target alongside limits on daily loss and total drawdown. Many traders fail them not because they cannot make money but because a normal losing run breaches a limit before the target is reached. The simulator repeats the challenge thousands of times with your win rate, reward-to-risk ratio and risk per trade, and shows how often you pass and which rule usually stops you. If the most common failure is the daily loss limit, the fix is usually smaller risk per trade, not a better strategy.</p>
+<h2>The safe leverage finder: why your stop should fire first</h2>
+<p>A stop only protects you if it triggers before liquidation. The finder takes the distance to your stop, then subtracts fees, slippage and a safety buffer, and returns the highest leverage at which the stop still comes first. If the answer is lower than the leverage you planned to use, the plan was putting liquidation inside your stop, which means the stop could never have worked. The finder assumes isolated margin and a linear contract, so check your exchange's rules for anything different.</p>
+<h2>The slippage checker and the scale-in ladder</h2>
+<p>The slippage checker walks a live order book to show the average price a market order of your size would get, compared with the best price on screen. Use it before any large order, and prefer smaller pieces or limit orders when the cost is high. The scale-in ladder helps you plan buying in several steps so that the combined position risks a fixed amount, instead of doubling your risk with every addition. Adding to a position is only sensible when the total loss at the stop stays within your limit.</p>
+<h2>A way to use all five together</h2>
+<ol>
+<li>Analyze your recent trades to find out whether you have an edge after costs.</li>
+<li>Use that win rate and reward-to-risk in the challenge simulator if you are considering a funded account.</li>
+<li>Before each trade, find the leverage that keeps the stop ahead of liquidation.</li>
+<li>Check slippage for your order size.</li>
+<li>If scaling in, plan the ladder so that total risk stays fixed.</li>
+</ol>
+<p>The tools run in your browser, and your trades are never uploaded. For the reasoning behind each one, read <a href="most-useful-crypto-tools-2027">the most useful crypto tools in 2027</a>, and see the full set of <a href="crypto-calculators">calculators</a>.</p>
+</div>
+<!-- long:end -->
+</article>
 </main>
 
 <footer class="mk-footer">

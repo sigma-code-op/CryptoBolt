@@ -52,3 +52,20 @@
 .mk-article .cb-quiz-fb { margin: 12px 0 0; font-size: 14px; color: #c4ccd3; }
 
 @media (max-width: 600px) { .cb-facts { grid-template-columns: 1fr; } .cb-myth { grid-template-columns: 1fr; } }
+/* Long-form guide sections added to content pages */
+.cb-longform ul, .cb-longform ol { margin: 4px 0 16px; padding-left: 1.4em; }
+.cb-longform ul { list-style: disc outside; }
+.cb-longform ol { list-style: decimal outside; }
+.cb-longform li { display: list-item; margin: 0 0 8px; line-height: 1.65; }
+.cb-longform li::marker { color: var(--mk-cyan, #22d3ee); }
+.cb-longform h2 { margin-top: 1.6em; }
+.cb-longform h2:first-child { margin-top: 0; }
+.cb-longform p { margin-bottom: 12px; }
+.cb-longform a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Bulleted and numbered lists written directly in an article body (blog posts) */
+main > .mk-article > ul, main > .mk-article > ol { margin: 4px 0 16px; padding-left: 1.4em; }
+main > .mk-article > ul { list-style: disc outside; }
+main > .mk-article > ol { list-style: decimal outside; }
+main > .mk-article > ul > li, main > .mk-article > ol > li { display: list-item; margin: 0 0 8px; line-height: 1.65; }
+main > .mk-article > ul > li::marker, main > .mk-article > ol > li::marker { color: var(--mk-cyan, #22d3ee); }

@@ -446,6 +446,24 @@
 </ul>
 <p>A useful habit: run the calculator at the current rate, then again at three times that rate. If the trade still makes sense at the higher figure, funding is not your main risk.</p>
 <!-- depth:end -->
+<!-- long:start -->
+<div class="cb-longform">
+<h2>How funding turns into real money over time</h2>
+<p>A funding rate looks tiny on the screen, often a few hundredths of a percent, so most people ignore it. The calculator exists because small rates repeat. At a rate of 0.01% every eight hours, a position pays or receives three times a day, which is 0.03% per day, about 0.9% over a 30-day month and roughly 11% over a year if the rate never changed. That last figure is a simple projection, not a prediction, since the rate moves constantly, but it shows why a position held for weeks is a different proposition from one held for hours.</p>
+<p>Leverage changes how this feels. Funding is charged on the whole position value, not on the margin you posted. At 10x leverage, the same 0.03% per day is 0.3% of your margin per day, or about 9% of your margin in a month. A trade that needs to move only a couple of percent to be worthwhile can find a quarter of its expected profit consumed by funding if the move takes a few weeks to arrive.</p>
+<h2>Which side pays, and why that can work in your favour</h2>
+<p>When the rate is positive, longs pay shorts. When it is negative, shorts pay longs. This means the same rate that costs one trader money earns it for another. If you are on the side that receives funding, the payments partly offset fees and can make a patient position cheaper to hold. Some traders deliberately hold positions on the receiving side for this reason, although doing so only makes sense if the trade itself is sound, since a price move against you will outweigh a small payment.</p>
+<h2>Using the result before you open a position</h2>
+<ol>
+<li>Enter your planned position value and the current funding rate shown on your exchange.</li>
+<li>Note the interval. Some contracts settle every eight hours, others every four or one, and the number of payments per day changes the result.</li>
+<li>Multiply the daily cost by the number of days you realistically expect to hold. Use a pessimistic estimate, because trades often last longer than planned.</li>
+<li>Compare the total with your expected profit and with trading fees. If funding takes a large share of the target, either shorten the plan or reconsider the trade.</li>
+</ol>
+<h2>Limits of the estimate</h2>
+<p>The calculator assumes the rate stays constant. In practice it can turn from positive to negative within a day, especially around sharp price moves. Treat the output as a budget for a typical case. For the underlying mechanics, including how the rate is calculated and when payments occur, read <a href="funding-rate-explained">funding rates explained</a>, and see <a href="spot-vs-futures">spot versus perpetual futures</a> for how funding fits into the full cost of holding a leveraged position.</p>
+</div>
+<!-- long:end -->
 </article>
 
 <!-- px:start -->
