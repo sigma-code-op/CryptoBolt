@@ -289,3 +289,42 @@ html, body { max-width: 100%; overflow-x: clip; }
 #hud-exchange-compare-wrap .cx-row .cx-up { color: #14d38a; } #hud-exchange-compare-wrap .cx-row .cx-down { color: #ff4d6a; } #hud-exchange-compare-wrap .cx-row .cx-flat { color: #8b95a5; }
 #hud-exchange-compare-wrap .cx-foot { margin-top: 6px; padding-top: 6px; border-top: 1px solid #2b3139; font: 10px/1.4 system-ui, sans-serif; color: #7b8494; white-space: normal; }
 @media (max-width: 880px) { #hud-exchange-compare-wrap .cx-list { left: auto; right: 0; min-width: 230px; } }
+/* =====================================================================================
+   Phone pass 2 (Dec 2026): plain page headers (trade / invest / account).
+   They are not .cw-app-hdr, so the earlier phone pass never reached them: a global
+   `header h1 { font-size: 1.5rem !important }` blew the sub-title up to ~24px, the header
+   stayed a big sticky panel over the chart, and the buttons wrapped into stacked blobs
+   ("Sign Out" on 2 lines, a blank sync pill, Reset/Terminal on their own lines).
+   ===================================================================================== */
+@media (max-width: 640px) {
+  #main > header:not(.cw-app-hdr) {
+    position: static !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    padding: .75rem !important; gap: .6rem !important; margin-bottom: .75rem !important;
+    align-items: stretch !important; border-radius: 14px;
+  }
+  #main > header:not(.cw-app-hdr) > div:first-child { min-width: 0; }
+  #main > header:not(.cw-app-hdr) a.text-2xl { font-size: 1.25rem !important; }
+  #main > header:not(.cw-app-hdr) h1 {
+    font-size: .8rem !important; line-height: 1.4 !important; letter-spacing: 0 !important; margin-top: .3rem !important;
+    gap: .35rem .5rem !important;
+  }
+  /* actions: two equal columns; account chip / sign in span the full row */
+  #main > header:not(.cw-app-hdr) > div:last-child {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem !important; width: 100%;
+  }
+  #main > header:not(.cw-app-hdr) > div:last-child > * { min-width: 0; }
+  #main > header:not(.cw-app-hdr) > div:last-child > div:first-child { grid-column: 1 / -1; order: 5; justify-content: center; }
+  #main > header:not(.cw-app-hdr) > div:last-child > #auth-user-chip,
+  #main > header:not(.cw-app-hdr) > div:last-child > #auth-open-btn { grid-column: 1 / -1; order: -1; }
+  #main > header:not(.cw-app-hdr) > div:last-child > #reset-account-btn { order: 1; }
+  #main > header:not(.cw-app-hdr) > div:last-child > a[href="app"] { order: 2; }
+  #main > header:not(.cw-app-hdr) #auth-user-chip { display: flex; align-items: stretch; gap: .45rem; width: 100%; }
+  #main > header:not(.cw-app-hdr) #auth-user-chip.hidden { display: none !important; }
+  #main > header:not(.cw-app-hdr) #auth-user-chip #auth-user-email { flex: 1 1 auto; min-width: 0; justify-content: center; }
+  #main > header:not(.cw-app-hdr) #auth-user-chip #auth-signout-btn { flex: 0 0 auto; white-space: nowrap; padding-left: .9rem !important; padding-right: .9rem !important; }
+  #main > header:not(.cw-app-hdr) #auth-user-chip #cloud-sync-status { flex: 0 0 auto; padding: 0 .7rem !important; justify-content: center; }
+  #main > header:not(.cw-app-hdr) #auth-user-chip #cloud-sync-status:not(.hidden) { display: inline-flex; }
+  #main > header:not(.cw-app-hdr) button,
+  #main > header:not(.cw-app-hdr) a:not(.text-2xl) { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .35rem; white-space: nowrap; }
+  #main > header:not(.cw-app-hdr) i[data-lucide], #main > header:not(.cw-app-hdr) svg.lucide { width: 15px !important; height: 15px !important; flex: none; }
+}
