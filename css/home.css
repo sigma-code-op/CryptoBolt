@@ -482,6 +482,9 @@ a.mk-trust-item-cta .mk-trust-num { color: var(--mk-green); }
     transition: color .2s ease;
 }
 .mk-blog-card:hover .mk-blog-cover { color: var(--mk-green); }
+.mk-blog-cover-img { height: auto; aspect-ratio: 2.4 / 1; overflow: hidden; padding: 0; }
+.mk-blog-cover-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s var(--mk-ease); }
+.mk-blog-card:hover .mk-blog-cover-img img { transform: scale(1.03); }
 .mk-blog-body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .mk-blog-meta { font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace; font-size: 10.5px; color: var(--mk-text-dim); letter-spacing: .06em; text-transform: uppercase; }
 .mk-blog-body h3 { font-size: 15.5px; font-weight: 700; line-height: 1.35; }

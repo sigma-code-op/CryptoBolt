@@ -343,7 +343,9 @@ function wordCount(markdown) {
 function renderBlogCard(post, headingTag) {
   return [
     `        <a href="${post.slug}" class="mk-blog-card">`,
-    `            <div class="mk-blog-cover" style="background:${post.color};"><i data-lucide="${post.icon}" width="26" height="26" stroke-width="1.8"></i></div>`,
+    existsSync(path.join(ROOT, 'assets', 'blog-covers', `${post.section.toLowerCase().replace(/[^a-z]/g, '-')}.webp`))
+      ? `            <div class="mk-blog-cover mk-blog-cover-img" style="background:${post.color};"><img src="assets/blog-covers/${post.section.toLowerCase().replace(/[^a-z]/g, '-')}.webp" alt="" width="720" height="378" loading="lazy" decoding="async"></div>`
+      : `            <div class="mk-blog-cover" style="background:${post.color};"><i data-lucide="${post.icon}" width="26" height="26" stroke-width="1.8"></i></div>`,
     `            <div class="mk-blog-body">`,
     `                <span class="mk-blog-meta">${escapeHtml(
       post.section
