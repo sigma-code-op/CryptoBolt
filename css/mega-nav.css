@@ -338,3 +338,16 @@ main > .mk-blog-grid { margin-bottom: 64px; }
 /* 7. New Year banner section had no side gutter, so on phones the card ran to
       both screen edges while the ebook cards below sat at 16px. */
 .ny { padding-left: var(--cb-gut); padding-right: var(--cb-gut); box-sizing: border-box; }
+/* 8. Blog/calculator filter row: it had no top margin so it touched the card above,
+      and on phones the search box shared a line with the "All" chip, leaving a ragged,
+      cramped block. Give it breathing room, put search on its own full-width line,
+      keep chips evenly spaced and the result count on its own line. */
+main > .px-search { margin-top: 32px; margin-bottom: 28px; row-gap: 10px; column-gap: 8px; }
+main > .px-search input { flex: 1 1 100%; min-width: 0; }
+main > .px-chip { flex: 0 0 auto; }
+main > .px-search .px-chip { min-height: 38px; padding: 7px 14px; }
+main > .px-search .px-count { flex: 1 1 100%; margin: 2px 0 0; text-align: left; }
+@media (min-width: 900px) {
+  main > .px-search input { flex: 0 0 220px; }
+  main > .px-search .px-count { flex: 0 0 auto; margin: 0 0 0 auto; }
+}
