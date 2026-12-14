@@ -156,7 +156,7 @@
 
     <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 881px)">
         <link rel="stylesheet" href="css/dist/bundle-marketing.css?v=20261203">
     <link rel="stylesheet" href="css/video.css?v=20261115">
     <style>
@@ -186,7 +186,7 @@
         .mk-article th,.mk-article td{padding:8px 12px;border-bottom:1px solid var(--mk-line,rgba(237,239,243,.08));text-align:left;white-space:nowrap;}
         @media(max-width:640px){.lc-stats{grid-template-columns:1fr;}}
     .lc-field{min-width:0;}.lc-field input,.lc-field select{width:100%;min-width:0;box-sizing:border-box;}.lc-grid,.lc-grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.lc-grid3{grid-template-columns:repeat(3,minmax(0,1fr));}@media(max-width:640px){.lc-calc{padding:18px;}.lc-grid,.lc-grid3{grid-template-columns:minmax(0,1fr);}}</style>
-    <link rel="stylesheet" href="css/mega-nav.css?v=20261205b">
+    <link rel="stylesheet" href="css/mega-nav.css?v=20261205">
 </head>
 <body class="mk">
 <a class="mk-skip" href="#main">Skip to main content</a>
@@ -208,6 +208,7 @@
                 <p class="mn-label">Explore</p>
                 <a class="mn-link" href="/features">Features</a>
                 <a class="mn-link" href="/crypto-pro-tools">Pro Tools</a>
+                <a class="mn-link" href="/chrome-extension">Chrome extension</a>
                 <a class="mn-link" href="/invest">Invest</a>
                 <a class="mn-link" href="/bitcoin">Bitcoin price</a>
                 <a class="mn-link" href="/ethereum">Ethereum price</a>
@@ -232,6 +233,7 @@
                 <a class="mn-link" href="/funding-fee-calculator">Funding fee</a>
                 <a class="mn-link" href="/grid-bot-profit-calculator">Grid bot profit</a>
                 <a class="mn-link" href="/hyperliquid-position-size-calculator">Hyperliquid size</a>
+                <a class="mn-link" href="/dca-bot-safety-order-calculator">DCA bot safety orders</a>
             </div>
         </div>
     </div>
@@ -296,6 +298,7 @@
             <div class="mn-sub">
                 <a class="mn-link" href="/features">Features</a>
                 <a class="mn-link" href="/crypto-pro-tools">Pro Tools</a>
+                <a class="mn-link" href="/chrome-extension">Chrome extension</a>
                 <a class="mn-link" href="/invest">Invest</a>
                 <a class="mn-link" href="/bitcoin">Bitcoin price</a>
                 <a class="mn-link" href="/ethereum">Ethereum price</a>
@@ -317,6 +320,7 @@
                 <a class="mn-link" href="/funding-fee-calculator">Funding fee</a>
                 <a class="mn-link" href="/grid-bot-profit-calculator">Grid bot profit</a>
                 <a class="mn-link" href="/hyperliquid-position-size-calculator">Hyperliquid size</a>
+                <a class="mn-link" href="/dca-bot-safety-order-calculator">DCA bot safety orders</a>
             </div>
         </div>
     </div>
@@ -432,7 +436,7 @@
     </ul>
     <p>If the stop fills, you lose about $50 whether you used 5x or 10x. The 10x trade just leaves more of your balance free — and puts the liquidation price closer, which is where it can go wrong.</p>
     <h2>Check your stop against your liquidation price</h2>
-    <p>A stop-loss only protects you if it triggers <em>before</em> the exchange liquidates the position. As a rough guide, a position at leverage L is liquidated after a move of about 1/L minus the maintenance margin rate. At 20x that is roughly 4.5%; at 50x, about 1.5%. If your stop sits further away than that, liquidation arrives first. Use the <a href="liquidation-price-calculator">liquidation price calculator</a> to compare the two numbers for your exact setup.</p>
+    <p>A stop-loss only protects you if it triggers <em>before</em> the exchange liquidates the position. As a rough guide, a position at leverage L is liquidated after a move of about 1/L minus the maintenance margin rate. At 20x that is roughly 4.5%; at 50x, about 1.5%. If your stop sits further away than that, liquidation arrives first. Use the <a href="liquidation-price-calculator">liquidation price calculator</a> to compare the two numbers for your exact setup. If you size trades often, the free <a href="chrome-extension">CryptoBolt Chrome extension</a> remembers your balance and risk percentage, so the same calculation takes a few seconds from the browser toolbar.</p>
     <h2>How much should you risk per trade?</h2>
     <p>There is no universally correct number. Many traders who write about risk management use somewhere around 0.5%–2% of the account per trade, because even a long losing streak then leaves most of the balance intact. At 1% risk, ten straight losses cost roughly 10% of the account; at 10% risk, the same streak would cost about 65%. Smaller risk per trade buys survival time, which is what a new strategy needs most. A good way to test a risk level without real money is a <a href="crypto-paper-trading">paper trading account</a>.</p>
     <h2>R-multiples: reading the targets</h2>
@@ -611,9 +615,9 @@
     </div>
 </footer>
 
-<script defer src="js/lucide-slim.js?v=20261205b"></script>
+<script defer src="js/lucide-slim.js?v=20261214"></script>
 <script defer src="js/icons-init.js"></script>
-<script src="js/cookie-consent.js?v=20261018" defer></script>
+<script src="js/cookie-consent.js?v=20261214" defer></script>
 <script src="js/live.js?v=20261117" defer></script>
 <script src="js/engage.js?v=20261126" defer></script>
 <script src="js/mobile-nav.js?v=20260825" defer></script>

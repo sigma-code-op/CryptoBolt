@@ -163,5 +163,24 @@ The free course teaches what trading is. Pro is 25 lessons (about 6 hours) that 
 
 [See Trading Course Pro ($6)](https://cryptobolt.io/trading-course-pro) [Try 2 lessons free](https://cryptobolt.io/course-pro)
 
+## How to get the most from the course
+
+The twelve lessons are short, but they build on one another. The order matters: foundations first, then order types and costs, then risk management, then planning and psychology. If you skip ahead to a topic you find exciting, such as leverage, you may miss the ideas that make it safe to use. A steady pace of one or two lessons a day gives you time to try each exercise.
+
+## Turning lessons into habits
+
+- **Do the exercise.** Each lesson ends with a small task in the terminal or paper trading. Reading about position sizing is not the same as sizing three trades.
+- **Take the quiz honestly.** The explanations for wrong answers often teach more than the questions.
+- **Keep a notebook.** Write one sentence per lesson in your own words. If you cannot, the idea has not settled.
+- **Apply it in practice.** Use a [paper trading](https://cryptobolt.io/crypto-paper-trading) account to follow the plan you write in the later lessons.
+
+## What the course does not promise
+
+It does not promise profit, and it does not teach a secret method. Its aim is to give you the vocabulary, the risk rules and the habits that let you survive the early period, when most beginners lose money. The certificate is a personal record of study and is not an accredited qualification. It carries no financial advice.
+
+## Where to go next
+
+Alongside the lessons, you can read the articles on [position sizing](https://cryptobolt.io/position-sizing-and-the-one-percent-rule), [stop-loss orders](https://cryptobolt.io/stop-loss-orders-explained) and [risk-reward and win rate](https://cryptobolt.io/risk-reward-ratio-and-win-rate), or watch the short [video guides](https://cryptobolt.io/videos). Each reinforces a lesson from a different angle.
+
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

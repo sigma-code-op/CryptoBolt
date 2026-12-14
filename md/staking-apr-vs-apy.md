@@ -100,11 +100,17 @@ When people search for the highest APY crypto staking, they usually want a ranke
 
 A practical order for comparing options: first compare after-fee rates on the same measure (APR to APR or APY to APY), then compare lock-up terms, then compare who holds your tokens, and only then compare the headline number. If one product is far ahead of the others on the headline, treat that as a reason to ask more questions, not a reason to deposit faster.
 
+## Unbonding periods and liquidity risk
+
+Many proof-of-stake networks require a waiting period before staked tokens can be withdrawn, often called unbonding. Depending on the network, this can range from a few days to several weeks. During that time the tokens usually earn no rewards and cannot be sold or moved. If the market falls sharply during the wait, you cannot exit at the price you wanted.
+
+This matters most when you may need the money. A person who stakes an amount they might have to spend within a few weeks is taking a liquidity risk that the headline yield does not show. Liquid staking tokens address the problem by giving you a tradable receipt, but they bring their own risks, including a price that can drift below the value of the underlying asset in stressed markets and added smart contract risk. Whichever method you choose, find out the exit time and the exit cost before you commit, not after.
+
 ## Questions to ask before you stake
 
 1. What is the rate after fees, and is it paid in the same token? 2. How long can my tokens be locked, and what does unstaking cost? 3. What happens to my tokens if the validator or platform fails? 4. Why is the rate this high? Unusually high yields usually mean higher risk. 5. Am I comfortable holding this token if its price halves?
 
-Staking is one way to earn from holding; trading and providing liquidity are others, each with different risks. For the liquidity-provider side, see [impermanent loss explained](https://cryptobolt.io/impermanent-loss-explained). This article is educational and is not financial advice.
+Staking is one way to earn from holding; trading and providing liquidity are others, each with different risks. For the liquidity-provider side, see [impermanent loss explained](https://cryptobolt.io/impermanent-loss-explained) and check a pool before you deposit with the [impermanent loss calculator](https://cryptobolt.io/impermanent-loss-calculator). This article is educational and is not financial advice.
 
 ### Myth
 

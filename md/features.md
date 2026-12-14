@@ -126,6 +126,8 @@ Alerts
 
 Price alerts run quietly in the background while you do anything else — checking the chart, reading research, or off the tab entirely. Cross the level, get pinged.
 
+Want alerts without keeping a CryptoBolt tab open? The free [CryptoBolt Chrome extension](https://cryptobolt.io/chrome-extension) watches your levels from the toolbar and sends a desktop notification.
+
 Any symbol
 
 Above / below
@@ -207,6 +209,35 @@ How the pieces fit together when you actually use the terminal.
 Every feature above is in the terminal right now — free, no signup required to browse.
 
 [Launch Terminal](https://cryptobolt.io/app)
+
+## How the features fit together in a normal session
+
+A list of features says little about how they help. A typical session might look like this. You open the terminal on a coin you follow and glance at the chart to see the trend on a timeframe that suits you. You check the order book to see whether size is stacked above or below the price, then ask the AI desk what is driving the move and verify the figures it quotes against the panels on screen. If an idea forms, you size it with a calculator, set an alert at the level where it becomes interesting, and practise it in paper trading before risking anything. Each feature answers one question, and the value comes from answering them in order.
+
+## Indicators in plain words
+
+- **RSI** measures how strong recent gains were compared with recent losses, on a scale of 0 to 100. Readings above 70 or below 30 are often called overbought or oversold, but in strong trends it can stay in those zones for long periods.
+- **MACD** compares two moving averages of price to show changes in momentum. Crossovers are signals only in the sense that momentum has shifted, not that price will continue.
+- **Bollinger Bands** draw a band around a moving average based on recent volatility. They widen when the market is active and narrow when it is quiet.
+- **EMA, MA and VWAP** show average price over time, with VWAP weighting by volume. Traders use them as reference levels, not as guarantees.
+
+No indicator predicts the future. Each one summarises the past in a way that may help you describe the present, which is the honest use of any chart tool.
+
+## Why order flow adds context
+
+Charts show what has traded. Depth and the trade tape show what is waiting to trade and how fast trades are occurring. A rising price on thin buying looks different from a rising price against a deep wall of resting sell orders. Neither tells you what happens next, but both change how much confidence a move deserves. For the details, read [how to read an order book](https://cryptobolt.io/how-to-read-an-order-book).
+
+## Backtests and screeners: useful, with a warning
+
+The screener scans the market for coins that match a rule, and the backtester tests a rule against past data. Both are good at helping you describe an idea precisely. A backtest, however, can be misleading. A rule tuned until it fits the past will often fail on new data, a problem known as overfitting. Be sceptical of any result that looks too good, test the rule on a period you did not use to design it, include fees and slippage, and treat the outcome as evidence to examine, not a promise.
+
+## Alerts and portfolio tools
+
+Alerts let you set a level and stop watching the screen, which supports the habit of waiting for your setup instead of chasing price. The portfolio view brings spot holdings and leveraged positions together, including an estimated liquidation price for futures, so that your real exposure is visible in one place. Estimates are approximate, because each exchange has its own margin rules, so confirm anything important on the exchange itself. For quick checks outside the site, the [Trader Toolkit extension](https://cryptobolt.io/chrome-extension) puts a watchlist, alerts and the position size and liquidation calculators in a browser popup.
+
+## What the features do not do
+
+None of these tools makes a decision for you or removes risk. Data can be delayed or wrong, an AI summary can be mistaken, and a simulator cannot reproduce the pressure of real money. Use the features to look more carefully and plan more clearly, and keep your own risk limits.
 
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

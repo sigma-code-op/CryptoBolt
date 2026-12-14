@@ -70,6 +70,28 @@ Deposit $10,000 into a 50/50 pool ($5,000 of each token). One token then doubles
 
 Enter how much one token has moved relative to the other (use a negative number for a fall), your deposit and, optionally, the fees you expect to earn as a percentage of the deposit. If the other token is a stablecoin, the price change is simply the volatile token's change in dollars. For a full walk-through of how pools work and how liquidity providers think about the trade-off, read [impermanent loss explained](https://cryptobolt.io/impermanent-loss-explained).
 
+## The formula behind the number
+
+For a standard constant-product pool, impermanent loss depends only on how much the relative price of the two tokens has changed. If the price ratio changes by a factor r, the loss compared with simply holding is 2√r ÷ (1 + r) − 1. For a 1.5x move that is about −2.0%. For a 2x move, about −5.7%. For 3x, about −13.4%. For 4x, exactly −20%. The result is the same whether the price goes up or down by the same factor, so a halving of the price (r = 0.5) produces the same −5.7% as a doubling.
+
+## What the calculator does not include
+
+The figure is the loss from the pool's pricing mechanism alone. It does not include trading fees earned, which offset it, or any extra reward tokens. It also does not include the change in the dollar value of your holdings, which is usually larger than the impermanent loss itself. If both tokens fall by half, you have lost about half your money in dollar terms, and impermanent loss is a small part of that.
+
+## How to decide whether a pool is worth it
+
+1. Estimate how far the price ratio might move over your holding period. Use a range of cases, not one number.
+2. Read the loss for each case from the calculator.
+3. Estimate the fees you would earn on your deposit over the same time, using recent volume figures and the pool's fee tier. Be conservative, because volume changes.
+4. Compare. If fees clearly exceed the plausible loss across your cases, the pool may be reasonable. If they only exceed it in the optimistic case, it probably is not.
+5. Add network fees for depositing and withdrawing. On a small deposit, they can decide the outcome.
+
+## Stable pairs and volatile pairs
+
+Pairs of tokens that move together, such as two stablecoins, have a small impermanent loss because the ratio barely changes. Pairs that mix a volatile coin with a stablecoin have the largest loss. Remember that stable pairs carry other risks, such as a loss of the peg, which the formula cannot capture.
+
+For an explanation with a full worked example, read [impermanent loss explained](https://cryptobolt.io/impermanent-loss-explained). If you are comparing liquidity provision with simply holding a coin or staking it, the [staking calculator](https://cryptobolt.io/crypto-staking-calculator) shows the yield side of that comparison.
+
 Check your understanding
 
 ## Worked example: a $1,000 deposit when one token doubles

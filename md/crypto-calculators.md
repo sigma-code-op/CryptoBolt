@@ -258,7 +258,7 @@ Link: https://cryptobolt.io/impermanent-loss-calculator
 
 ## Why these calculators are built the way they are
 
-Each tool shows its formula, a worked example you can reproduce by hand, and what it deliberately leaves out. They run in your browser, so what you type is not sent anywhere, and they are tested against hand-computed values. Read how we check them in the [editorial policy](https://cryptobolt.io/editorial-policy). Every calculator is an estimate for planning, not a prediction or advice. To test a plan with no real money at stake, run it in the free [crypto paper trading simulator](https://cryptobolt.io/crypto-paper-trading) or watch live prices and funding in the [terminal](https://cryptobolt.io/app).
+Each tool shows its formula, a worked example you can reproduce by hand, and what it deliberately leaves out. They run in your browser, so what you type is not sent anywhere, and they are tested against hand-computed values. Read how we check them in the [editorial policy](https://cryptobolt.io/editorial-policy). Every calculator is an estimate for planning, not a prediction or advice. To test a plan with no real money at stake, run it in the free [crypto paper trading simulator](https://cryptobolt.io/crypto-paper-trading) or watch live prices and funding in the [terminal](https://cryptobolt.io/app). The four most used tools (position size, liquidation price, profit and loss, and funding fees) are also in the free [CryptoBolt Chrome extension](https://cryptobolt.io/chrome-extension), so you can size a trade from the toolbar without opening this page.
 
 FAQ
 
@@ -324,6 +324,16 @@ Link: https://cryptobolt.io/risk-reward-ratio-and-win-rate
 
 Guide
 
+### The most useful crypto tools in 2027
+
+Five free tools every trader should use, and why.
+
+Open
+
+Link: https://cryptobolt.io/most-useful-crypto-tools-2027
+
+Guide
+
 ### Dollar-cost averaging in crypto
 
 When DCA helps, when it does not, and why.
@@ -351,6 +361,32 @@ How rewards compound, and what can go wrong.
 Open
 
 Link: https://cryptobolt.io/staking-apr-vs-apy
+
+## Which calculator should I use first?
+
+The right tool depends on the question you are asking. Use this as a guide.
+
+- **"How much should I trade?"** Start with the [position size calculator](https://cryptobolt.io/position-size-calculator). It turns a risk limit and a stop into a size.
+- **"Is this trade worth taking?"** Use the [risk-reward calculator](https://cryptobolt.io/risk-reward-calculator) to see the ratio and the win rate it needs.
+- **"Where does leverage liquidate me?"** Use the [liquidation price calculator](https://cryptobolt.io/liquidation-price-calculator), then check that your stop comes first.
+- **"What does holding this cost?"** Use the [funding fee calculator](https://cryptobolt.io/funding-fee-calculator) for perpetual contracts.
+- **"What is my real average price?"** Use the [average price calculator](https://cryptobolt.io/crypto-average-price-calculator) after several purchases.
+- **"What happens if I buy regularly?"** Use the [DCA calculator](https://cryptobolt.io/dca-calculator).
+- **"How could a bad run affect me?"** Use the losing streak and risk of ruin calculators.
+
+## The order that makes sense for a trade
+
+1. Decide where the idea is wrong, which gives you the stop.
+2. Check the reward-to-risk ratio to see whether the trade is worth taking.
+3. Size the position from your risk limit and stop distance.
+4. Check that the liquidation price, if you use leverage, sits well beyond the stop.
+5. Estimate the cost of holding, including funding and fees.
+
+Working through the tools in this order takes a couple of minutes and answers the questions that most often decide whether a trade survives.
+
+## How to trust a calculator
+
+Every tool on this page shows its formula and a worked example, and each is tested against hand-computed values. You can verify any result with a pencil. Calculators simplify reality, and each page states what it leaves out, such as exchange-specific margin rules. Treat the output as an estimate for planning, confirm the details on your exchange, and read the [editorial policy](https://cryptobolt.io/editorial-policy) for how the tools are built and checked.
 
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

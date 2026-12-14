@@ -101,6 +101,30 @@ Pick any of these in the selector above, or choose "Other coin" for anything els
 
 [Practice this trade with virtual funds in paper trading →](https://cryptobolt.io/trade)
 
+## Why a low coin price is not a bargain
+
+A coin priced at $0.0005 is not cheaper in any meaningful way than one priced at $500. The price per unit depends on how many units exist. What matters is the market capitalisation, which is the price multiplied by the circulating supply. A coin with a supply of 100 billion units trading at $0.0001 has a market cap of $10 million. For it to reach $1 per unit, the market cap would have to rise to $100 billion, which is larger than almost every cryptocurrency that exists. The calculator will happily show the profit from a coin reaching $1, but the question is whether that is plausible, and checking the market cap is how you find out.
+
+## Thin markets and the real cost of trading altcoins
+
+Smaller coins often have wide spreads and little depth in the order book. A market order of a few thousand dollars can move the price noticeably, so the price you pay is higher than the price on the screen, and the price you receive when selling is lower. Both slippage costs reduce the profit the calculator displays. The sensible approach is to add an estimate for slippage to the fee input, or to compare the planned order size with the visible depth, as described in [how to read an order book](https://cryptobolt.io/how-to-read-an-order-book).
+
+## Risk factors specific to smaller coins
+
+- **Concentrated holdings.** If a few wallets hold most of the supply, a single seller can crash the price.
+- **Delistings.** An exchange can remove a coin, leaving you with a position that is hard to sell.
+- **Unlock schedules.** Tokens held by the team or early investors may be released on a schedule, adding supply to the market.
+- **Manipulation.** Pump-and-dump groups target small coins because little money can move them.
+
+## A pre-trade routine
+
+1. Check market cap, daily volume and the share of supply that is circulating.
+2. Estimate slippage for your order size from the book.
+3. Use the calculator to find the break-even price after fees and slippage.
+4. Calculate the loss at your stop and size the trade so that loss is a small share of your account.
+
+The positions that go wrong are rarely those where the maths was done and found poor. They are the ones where it was never done at all. See also the [futures profit calculator](https://cryptobolt.io/crypto-profit-calculator) if you trade these coins with leverage.
+
 Check your understanding
 
 ## Worked example: a $1,000 altcoin trade

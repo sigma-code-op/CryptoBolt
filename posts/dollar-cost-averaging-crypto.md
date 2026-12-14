@@ -75,7 +75,7 @@ A simple approach is to decide an amount and a date, write down how long you pla
 
 1. Decide the total you are comfortable committing and the length of the plan before you start.
 2. Choose an amount per buy that you could keep paying even in a bad month.
-3. Pick an interval (weekly, fortnightly or monthly) and, if your exchange allows it, automate the purchase.
+3. Pick an interval (weekly, fortnightly or monthly) and, if your exchange allows it, automate the purchase. If you are thinking about an exchange "DCA bot" that adds safety orders as the price falls, that is a different, leveraged-style tool: check how much capital its full ladder needs with the [DCA bot safety order calculator](dca-bot-safety-order-calculator) before you switch it on, and compare it with a [grid bot](grid-bot-profit-calculator), which buys and sells inside a range instead.
 4. Keep an emergency fund outside the plan, so you are never forced to sell at a low.
 5. Review once or twice a year, not daily. Use the [average price calculator](crypto-average-price-calculator) to see where you stand against your actual buys.
 

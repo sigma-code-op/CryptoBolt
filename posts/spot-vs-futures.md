@@ -39,7 +39,7 @@ Futures let you open a position larger than your posted [margin](glossary#margin
 
 ## Funding rate
 
-Perpetuals never expire, so exchanges use a periodic [funding payment](glossary#funding-rate) between longs and shorts to keep the contract price anchored near spot. When funding is positive, longs pay shorts, which usually means positioning is leaning long — one more piece of context the AI research pass folds in. The full explanation, with a worked example of what funding costs, is in [crypto funding rates explained](funding-rate-explained).
+Perpetuals never expire, so exchanges use a periodic [funding payment](glossary#funding-rate) between longs and shorts to keep the contract price anchored near spot. When funding is positive, longs pay shorts, which usually means positioning is leaning long — one more piece of context the AI research pass folds in. The full explanation, with a worked example of what funding costs, is in [crypto funding rates explained](funding-rate-explained). You can watch live funding, open interest and the order book side by side in the [crypto trading terminal](crypto-trading-terminal).
 
 ## Spot vs futures trading for beginners
 

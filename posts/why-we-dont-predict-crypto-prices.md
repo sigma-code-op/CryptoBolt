@@ -30,9 +30,11 @@ Third, a forecast has to be right about direction, size, and timing all at once.
 
 AI is genuinely good at reading a lot of information quickly and telling you where the signals disagree. It is not a source of information the market doesn't already have. A model summarizing technicals and headlines can tell you the daily trend is up while the 4-hour is stalling, that funding is elevated, and that sentiment is stretched. It can't know tomorrow's headline.
 
-So when any AI tool hands you a clean price target, the confident number is the part to be skeptical of, not the part to trust.
+So when any AI tool hands you a clean price target, the confident number is the part to be skeptical of, not the part to trust. For a longer look at where machine learning genuinely helps in crypto and where it is mostly marketing, see [AI meets crypto](ai-meets-crypto).
 
 ## What CryptoBolt's AI panel does instead
+
+The approach below is what powers the [AI crypto research assistant](ai-crypto-research).
 
 The panel is built as a small research pipeline rather than a single prompt. It pulls the last 72 hours of news and the Fear & Greed reading alongside the technicals. A first pass reasons over all of it and flags where signals conflict. A second pass produces the structured read plus a trade setup shape: breakout continuation, pullback entry, range fade, or no clean setup, along with how wide the stop should be given current volatility.
 

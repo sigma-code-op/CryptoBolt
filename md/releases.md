@@ -32,6 +32,25 @@ Behind-the-scenes tweaks are left out so the list stays useful.
 
 [Suggest a feature](https://cryptobolt.io/contact)
 
+v1.31.0
+
+December 14, 2026
+
+## The CryptoBolt Chrome extension, plus faster, more accessible pages.
+
+What's new
+
+- The [CryptoBolt Trader Toolkit](https://cryptobolt.io/chrome-extension) Chrome extension is live on the Chrome Web Store: a live watchlist with a price badge, background price alerts, and the position size, liquidation, profit and funding calculators in one popup. Free, no account.
+- The extension page now has a two-minute setup guide, a worked Bitcoin sizing example, an "extension or website" guide and troubleshooting for notifications.
+- The Chrome extension is in the Products menu and the footer on every page, and the DCA bot safety order calculator is in the Tools menu.
+- More links between related guides and calculators, so it is easier to go from an explanation to the tool that does the maths.
+
+Fixes
+
+- The "open cookie preferences" button on the privacy page works again (it was blocked by the site's security policy).
+- Text links are underlined and the long/short switch on the liquidation calculator is announced correctly to screen readers.
+- Phones download less before a page appears: the code font is no longer preloaded on small screens, and extension screenshots come in a phone-sized version.
+
 v1.30.0
 
 December 6, 2026

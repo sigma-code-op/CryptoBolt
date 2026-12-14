@@ -58,7 +58,7 @@
       '.cw-cc-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;',
       'align-items:center;gap:14px;justify-content:space-between;}',
       '.cw-cc-text{flex:1 1 320px;min-width:0;color:#c3c8d4;font-size:12.5px;line-height:1.5;}',
-      '.cw-cc-text a{color:#4fd8e8;text-decoration:none;}',
+      '.cw-cc-text a{color:#4fd8e8;text-decoration:underline;text-underline-offset:2px;}',
       '.cw-cc-text a:hover{text-decoration:underline;}',
       '.cw-cc-actions{display:flex;gap:8px;flex-shrink:0;}',
       '.cw-cc-btn{font-size:12px;font-weight:600;padding:8px 16px;border-radius:8px;',
@@ -141,6 +141,13 @@
     if (existing) return;
     showBanner();
   };
+
+  // Any element with a data-cookie-preferences attribute reopens the banner. (Inline onclick
+  // handlers are blocked by the site's Content-Security-Policy, so the hook is wired here.)
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('[data-cookie-preferences]');
+    if (t) { e.preventDefault(); window.cwOpenCookiePreferences(); }
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

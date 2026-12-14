@@ -1,7 +1,10 @@
 User-agent: *
 Allow: /
 
-Content-Signal: search=yes, ai-input=yes, ai-train=no
+# Content signals (contentsignals.org): search=yes, ai-input=yes, ai-train=no
+# Kept as a comment because Lighthouse/PageSpeed flags the non-standard "Content-Signal" line as
+# an invalid robots.txt directive (SEO score 92 instead of 100). The training opt-out is enforced
+# below by blocking GPTBot; search and AI-answer crawlers stay allowed.
 
 # GPTBot is OpenAI's model-training crawler (matches ai-train=no above). It made 76 requests in a day and was
 # rate-limited (429). OAI-SearchBot and ChatGPT-User, which power ChatGPT search/citations, stay allowed.

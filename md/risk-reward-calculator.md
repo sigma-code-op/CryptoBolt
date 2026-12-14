@@ -66,6 +66,28 @@ At 1:1 you must win half your trades. At 1:3 you need only 25%, which is why a t
 
 The ratio tells you about the shape of a trade, not how much money to put in it. The amount at risk comes from a separate decision, usually a small percentage of your account. The [1% rule](https://cryptobolt.io/position-sizing-and-the-one-percent-rule) and the [position size calculator](https://cryptobolt.io/position-size-calculator) turn the stop distance into a size, and the [liquidation calculator](https://cryptobolt.io/liquidation-price-calculator) checks that a leveraged position would not be closed before the stop is reached. A deeper walk-through is in [risk-reward ratio and win rate](https://cryptobolt.io/risk-reward-ratio-and-win-rate).
 
+## What the ratio tells you and what it hides
+
+The risk-reward ratio compares how much you stand to gain with how much you stand to lose. If you risk $50 to make $150, the ratio is 1:3. On its own it says nothing about the odds of reaching the target. A 1:3 trade that succeeds one time in five loses money, while a 1:1 trade that succeeds 60% of the time makes it. The ratio only becomes meaningful when combined with a win rate, which is why it is paired with expectancy in [risk-reward ratio and win rate](https://cryptobolt.io/risk-reward-ratio-and-win-rate).
+
+## The break-even win rate
+
+For any ratio there is a win rate below which you lose money. The formula is 1 ÷ (1 + ratio). At 1:1 you need to win 50% of the time. At 1:2 you need 33.3%. At 1:3 you need 25%. These figures ignore fees, which push them higher. For example, if costs equal 0.1R per trade, a 1:2 trade needs roughly 36% instead of 33%. Before taking a trade, ask whether a win rate above the break-even is realistic for your method, based on your own records, not hope.
+
+## Setting realistic targets
+
+It is easy to type a distant target into the calculator and see an impressive ratio. The target must be placed where there is a reason for price to go, such as a prior high or a clear resistance level, and the path must not run through obstacles. A 4:1 ratio that depends on price passing two strong resistance levels is more fragile than a 2:1 ratio with a clear route.
+
+## Using the tool step by step
+
+1. Enter your entry price.
+2. Enter the stop price where the idea is clearly wrong.
+3. Enter the target based on the chart, not on the ratio you hope to see.
+4. Read the ratio and the break-even win rate. Then decide whether your method plausibly beats that rate.
+5. Pass the stop distance to the [position size calculator](https://cryptobolt.io/position-size-calculator) to set the trade size.
+
+If the ratio is below about 1:1.5 after allowing for costs, consider skipping the trade. The ability to say no to a trade that does not pay enough is a bigger edge than most entry techniques.
+
 Check your understanding
 
 ## Worked example: entry $100, stop $95, target $110

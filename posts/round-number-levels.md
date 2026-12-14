@@ -58,7 +58,7 @@ Say BTC is at $48,200 and you notice the order book shows 180 BTC of resting sel
 
 Not every round number is equal. A useful way to think about it is as a hierarchy.
 
-The biggest ones are the thousands and ten-thousands for a coin like Bitcoin, such as $60,000 or $100,000. These attract headlines, large orders and a lot of attention. Next are the half levels, like $62,500 or $57,500, and the hundreds in between. Smaller coins follow the same pattern at a smaller scale, so $1.00 and $0.50 matter for a low-priced token.
+The biggest ones are the thousands and ten-thousands for a coin like Bitcoin, such as $60,000 or $100,000. These attract headlines, large orders and a lot of attention. Next are the half levels, like $62,500 or $57,500, and the hundreds in between. Smaller coins follow the same pattern at a smaller scale, so $1.00 and $0.50 matter for a low-priced token. Round numbers are not the only levels traders watch: many also mark Fibonacci retracements of the last big swing, and when one of those lands close to a round number the area tends to draw even more orders. The [Fibonacci retracement calculator](fibonacci-retracement-calculator) lists those levels for any swing high and low.
 
 Two practical points follow. First, price often reacts a little *before* the exact number, because traders place orders slightly early so they are filled. A resistance at $60,000 may show up as a pause at $59,800. Second, because many stops sit just beyond the number, price sometimes pushes through briefly and then reverses, leaving a wick. Both are tendencies, not rules.
 

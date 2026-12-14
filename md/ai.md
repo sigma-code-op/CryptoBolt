@@ -164,5 +164,29 @@ Q
 
 No. CryptoBolt shows live data and current market context — trend, sentiment, funding, and volatility — not price predictions or guaranteed forecasts. Treat the AI read as research context, not a signal to trade on.
 
+## How to get the most from the AI desk
+
+The AI desk works best as a fast way to gather context before you decide anything. Choose an asset, a market type (spot or perpetual futures) and a chart timeframe, then run the analysis. The panels summarise the trend, momentum, RSI and market sentiment, list the headlines it checked, and describe the main risk. You can then ask follow-up questions in plain language.
+
+## Reading the panels
+
+- **Trend** describes the direction of price on the chosen timeframe. A change of timeframe can change the answer, because a coin can be rising on the hourly chart and falling on the daily one.
+- **Momentum and RSI** describe how strong the recent move has been. High readings do not mean a reversal is due, since strong trends can stay stretched.
+- **Market sentiment** reflects the broader mood, drawing on the Fear & Greed index and recent news.
+- **Market risk** names what could go wrong with the read. Spend as much time on this panel as on the summary.
+
+## Good prompts and weak prompts
+
+Prompts that ask for explanation work well: "Explain the current trend", "What is the biggest market risk?" or "Explain RSI in this situation". Prompts that ask for certainty do not: "Is this going to pump?" cannot be answered honestly by anyone. If the answer you want is a prediction, rephrase the question as a condition you can monitor, such as which level would show the trend has changed.
+
+## Using the answer in a plan
+
+1. Treat the read as one input, and look at the chart and order book yourself.
+2. Write down your own view and the level where it would be wrong.
+3. Size any trade from that stop distance using the [position size calculator](https://cryptobolt.io/position-size-calculator).
+4. Practise the idea in [paper trading](https://cryptobolt.io/crypto-paper-trading) before using real money.
+
+The tool provides educational analysis, it can be wrong, and it is not financial advice. Learn how it is built in [how the AI research stays grounded](https://cryptobolt.io/ai-research-grounded-data).
+
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

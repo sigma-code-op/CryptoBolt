@@ -127,7 +127,7 @@
 
   function initTabs() {
     var tabs = document.querySelectorAll('[data-pt-tab]');
-    function show(name) { tabs.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-pt-tab') === name); });
+    function show(name) { tabs.forEach(function (b) { var on = b.getAttribute('data-pt-tab') === name; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       document.querySelectorAll('[data-pt-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-pt-panel') !== name; });
       if (history.replaceState) history.replaceState(null, '', '#' + name); }
     tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-pt-tab')); }); });

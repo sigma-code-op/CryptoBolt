@@ -17,6 +17,8 @@
     function setSide(s) {
         side = s;
         document.getElementById('lc-side-long').classList.toggle('active', s === 'long');
+        document.getElementById('lc-side-long').setAttribute('aria-pressed', s === 'long' ? 'true' : 'false');
+        document.getElementById('lc-side-short').setAttribute('aria-pressed', s === 'short' ? 'true' : 'false');
         document.getElementById('lc-side-short').classList.toggle('active', s === 'short');
         recalc();
     }

@@ -64,7 +64,7 @@ Say BTC is at $48,200 and you notice the order book shows 180 BTC of resting sel
 
 Not every round number is equal. A useful way to think about it is as a hierarchy.
 
-The biggest ones are the thousands and ten-thousands for a coin like Bitcoin, such as $60,000 or $100,000. These attract headlines, large orders and a lot of attention. Next are the half levels, like $62,500 or $57,500, and the hundreds in between. Smaller coins follow the same pattern at a smaller scale, so $1.00 and $0.50 matter for a low-priced token.
+The biggest ones are the thousands and ten-thousands for a coin like Bitcoin, such as $60,000 or $100,000. These attract headlines, large orders and a lot of attention. Next are the half levels, like $62,500 or $57,500, and the hundreds in between. Smaller coins follow the same pattern at a smaller scale, so $1.00 and $0.50 matter for a low-priced token. Round numbers are not the only levels traders watch: many also mark Fibonacci retracements of the last big swing, and when one of those lands close to a round number the area tends to draw even more orders. The [Fibonacci retracement calculator](https://cryptobolt.io/fibonacci-retracement-calculator) lists those levels for any swing high and low.
 
 Two practical points follow. First, price often reacts a little *before* the exact number, because traders place orders slightly early so they are filled. A resistance at $60,000 may show up as a pause at $59,800. Second, because many stops sit just beyond the number, price sometimes pushes through briefly and then reverses, leaving a wick. Both are tendencies, not rules.
 
@@ -87,6 +87,24 @@ Yes, the same behavior appears wherever many traders use clean numbers. Smaller 
 ### Is this financial advice?
 
 No. This is educational content. It explains a market behavior and does not tell you what to trade.
+
+## Round numbers and your own stop placement
+
+Round numbers matter to your stops as well as to the market. Because so many traders put stops just beyond an obvious level, the area immediately past a round number tends to hold a cluster of orders. When price reaches that zone, the stops trigger and add selling or buying pressure, which can produce a quick spike through the level before price returns. This is the "wick through a round number and back" pattern described above.
+
+For your own trades, this suggests a practical adjustment. A stop exactly at $30,000, or one tick beyond it, sits in the busiest part of the zone. Placing it a little further away, beyond the wick area, gives the trade room to survive a sweep, although it requires a smaller position size to keep the same dollar risk. The trade-off is real: a wider stop means a smaller size, and a tight one risks being hit by noise. Decide it deliberately using a measure of normal movement such as [ATR](https://cryptobolt.io/glossary#atr), not by instinct.
+
+## Targets just before the level
+
+The same logic applies to profit targets. Many traders place a target at the round number itself, and because so many do, the order book can fill with sell orders at that price, and price may turn just short of it. A target placed slightly before the level, say $29,950 instead of $30,000, is more likely to be filled, at the cost of a little extra profit on the trades that go through.
+
+There is no perfect answer, and the right distance depends on the market and the timeframe. What matters is understanding why the behaviour exists, so that you set orders where you have a reason to, not at the number everyone else sees.
+
+## Testing the idea with a small study
+
+To check whether round numbers matter for the coin and timeframe you trade, run a simple study. Open a daily or four-hour chart, mark the nearest round levels over the last year, and count how often price reversed within, say, 0.5% of each level compared with how often it passed through. Do the same for arbitrary levels, such as $31,370. If the round levels show noticeably more reactions, the effect is real for your market. If not, you have saved yourself from relying on it.
+
+Keep the sample honest. It is easy to see patterns in hindsight by choosing the examples that fit. Decide the rules for what counts as a reaction before you look, count every instance, and include the times it failed. A result based on a few dozen levels is a clue, not proof, and it should feed into a plan with a stop and a size like any other idea.
 
 ## The catch
 

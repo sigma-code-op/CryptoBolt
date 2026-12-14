@@ -41,9 +41,27 @@ The liquidation price tells you where the position ends; it does not tell you ho
 
 ## Plan the whole trade, not just the liquidation price
 
-Liquidation price is one input. Use the [position size calculator](https://cryptobolt.io/position-size-calculator) to size a trade from your risk and stop-loss, the [futures profit calculator](https://cryptobolt.io/crypto-profit-calculator) to check reward against fees, and the [funding fee calculator](https://cryptobolt.io/funding-fee-calculator) to price in the cost of holding a perpetual position. All four live on the [crypto calculators](https://cryptobolt.io/crypto-calculators) page.
+Liquidation price is one input. Use the [position size calculator](https://cryptobolt.io/position-size-calculator) to size a trade from your risk and stop-loss, the [futures profit calculator](https://cryptobolt.io/crypto-profit-calculator) to check reward against fees, and the [funding fee calculator](https://cryptobolt.io/funding-fee-calculator) to price in the cost of holding a perpetual position. All four live on the [crypto calculators](https://cryptobolt.io/crypto-calculators) page, and to see the odds of the price actually reaching your liquidation level within a set time, try the [liquidation probability calculator](https://cryptobolt.io/liquidation-probability-calculator). The same four quick checks are also built into the free [CryptoBolt Chrome extension](https://cryptobolt.io/chrome-extension).
 
 [See estimated liquidation price update live next to your open positions in the terminal →](https://cryptobolt.io/app)
+
+## The approximate formula
+
+For an isolated long position, the liquidation price is roughly the entry price multiplied by (1 − 1 ÷ leverage + maintenance margin rate). With an entry of $100, leverage of 10x and a maintenance margin rate of 0.5%, that gives 100 × (1 − 0.10 + 0.005) = $90.50. For a short, the corresponding price is entry × (1 + 1 ÷ leverage − maintenance margin rate), here $109.50. Exchanges include fees, tiered margin rates and funding in their own calculations, so the actual figure on your exchange may differ somewhat. Treat the calculator as a good estimate and confirm on the order ticket.
+
+## How leverage moves the line
+
+At 2x leverage the long liquidation price is about half the entry price. At 5x it is about 80% of it, at 10x about 90%, at 20x about 95%, and at 50x about 98%. The higher the leverage, the less room the trade has to move against you, and at 50x an ordinary hourly wick can end it. The calculator makes this concrete by showing the percentage distance, which you can compare with how far the coin typically moves in a day.
+
+## Why your stop must come before the liquidation price
+
+If the liquidation price lies between your entry and your stop, the stop is useless, because the exchange will close the position first. A stop only protects you if it triggers earlier. A well-formed trade therefore places the stop at the level where the idea is wrong, checks that the liquidation price is comfortably beyond it, and chooses the leverage and margin to make that true. If it cannot be made true, the position is too big or the leverage too high.
+
+## Isolated and cross margin
+
+In isolated mode, the liquidation price depends only on the margin assigned to the position. In cross mode, the whole balance supports it, so the liquidation price is further away but the loss can reach the entire account. The calculator is most accurate for isolated positions. See [spot versus perpetual futures](https://cryptobolt.io/spot-vs-futures) for a comparison of the two modes.
+
+After checking liquidation, size the trade from your stop with the [position size calculator](https://cryptobolt.io/position-size-calculator), and estimate holding costs with the [funding fee calculator](https://cryptobolt.io/funding-fee-calculator). You can see how forced closures cluster in the market in [open interest explained](https://cryptobolt.io/open-interest-explained).
 
 Check your understanding
 

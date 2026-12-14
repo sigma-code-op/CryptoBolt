@@ -23,7 +23,7 @@ Buy 0.5 coins at $2,000 and sell at $2,600: 0.5 × $600 = $300, which is a 30% g
 
 ## Step 2: add fees on both sides
 
-Exchanges charge a fee on the buy and another on the sell, usually a percentage of the trade value. With a 0.1% fee each way, $1,000 buys about 0.4995 coins after the buy fee, and selling them at $2,600 returns about $1,297.40 after the sell fee. Net profit is about $297.40, or 29.74%. Fees look small on a big move, but they matter on small ones and for frequent traders. Run your own numbers in the [crypto ROI calculator](crypto-roi-calculator).
+Exchanges charge a fee on the buy and another on the sell, usually a percentage of the trade value. With a 0.1% fee each way, $1,000 buys about 0.4995 coins after the buy fee, and selling them at $2,600 returns about $1,297.40 after the sell fee. Net profit is about $297.40, or 29.74%. Fees look small on a big move, but they matter on small ones and for frequent traders. Run your own numbers in the [crypto ROI calculator](crypto-roi-calculator), or use the [altcoin profit calculator](altcoin-profit-calculator) to see profit, ROI and break-even price for a specific coin with fees included.
 
 > **Example:** At 0.1% per side, you need about a 0.2% price rise just to break even. At 0.5% per side, which some buy-and-sell apps charge when they build a spread into the price, you need a rise of about 1%.
 

@@ -10,15 +10,15 @@ Start here
 
 If you read only a few things on this site, read these. They run from “what can go wrong” to “how to size it” and need no prior knowledge.
 
-### 1. How trades fail
+### How trades fail
 
 Start with why the $1,000-a-day dream fails, then why we never predict prices.
 
-### 2. How to protect yourself
+### How to protect yourself
 
 Position sizing, stop-loss orders and the risk-reward and win-rate guide.
 
-### 3. How the market works
+### How the market works
 
 Spot versus futures, funding rates, open interest and the order book.
 
@@ -231,6 +231,42 @@ Ownership, leverage, liquidation, and funding rate — the mechanics that actual
 Read the post
 
 Link: https://cryptobolt.io/spot-vs-futures
+
+## How to find your way around the articles
+
+The articles are grouped by the kind of question they answer. If you are new to trading, begin with the foundations. If you already trade, jump to the mechanics or risk articles that match a problem you are facing.
+
+## Mechanics: how the market's machinery works
+
+These explain the parts of a market that most beginners use without understanding. Read [spot versus perpetual futures](https://cryptobolt.io/spot-vs-futures) for the basic differences, [funding rates](https://cryptobolt.io/funding-rate-explained) and [open interest](https://cryptobolt.io/open-interest-explained) for what the derivatives numbers mean, [how to read an order book](https://cryptobolt.io/how-to-read-an-order-book) for what sits behind a price, and [impermanent loss](https://cryptobolt.io/impermanent-loss-explained) for liquidity pools.
+
+## Risk: how not to lose your account
+
+The most useful articles for most readers are about risk. [Position sizing](https://cryptobolt.io/position-sizing-and-the-one-percent-rule), [stop-loss orders](https://cryptobolt.io/stop-loss-orders-explained), [risk-reward and win rate](https://cryptobolt.io/risk-reward-ratio-and-win-rate) and [calculating profit and loss](https://cryptobolt.io/how-to-calculate-crypto-profit-and-loss) cover the arithmetic of survival.
+
+## Realistic expectations
+
+If you have seen headlines promising fast profits, read [why the "$1,000 in a day" headline is a trap](https://cryptobolt.io/1000-dollar-day-trap) and [how much you can realistically make day trading crypto](https://cryptobolt.io/day-trading-crypto-realistic-returns). They look at what research says about typical outcomes and why costs matter.
+
+## Long-term holding and yield
+
+For those who buy and hold, [dollar-cost averaging](https://cryptobolt.io/dollar-cost-averaging-crypto), [staking APR versus APY](https://cryptobolt.io/staking-apr-vs-apy) and the [Bitcoin halving explained](https://cryptobolt.io/bitcoin-halving-explained) deal with how regular buying, yield and supply schedules work.
+
+## Sentiment, levels and AI
+
+To understand market mood and price behaviour, try the [Fear & Greed index](https://cryptobolt.io/fear-and-greed-index) and [round-number levels](https://cryptobolt.io/round-number-levels). For how AI fits in, read [when AI meets crypto](https://cryptobolt.io/ai-meets-crypto), [how the AI research stays grounded](https://cryptobolt.io/ai-research-grounded-data) and [why we don't predict prices](https://cryptobolt.io/why-we-dont-predict-crypto-prices).
+
+## How the articles are written
+
+Every article explains a mechanism with calculated examples, avoids price targets and names its sources where it uses research. Numbers are illustrations, not results. See the [editorial policy](https://cryptobolt.io/editorial-policy) for the full standard, and the [glossary](https://cryptobolt.io/glossary) for any term you do not recognise.
+
+## Frequently asked questions
+
+**Where should a complete beginner start?** With [position sizing](https://cryptobolt.io/position-sizing-and-the-one-percent-rule) and [spot versus futures](https://cryptobolt.io/spot-vs-futures), then the free [course](https://cryptobolt.io/trading-course).
+
+**Do the articles give trading advice?** No. They explain how things work and use calculated examples. Nothing here is financial, investment, legal or tax advice.
+
+**How often are they updated?** Pages show their last reviewed date, and corrections are recorded in the changelog when they are material.
 
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

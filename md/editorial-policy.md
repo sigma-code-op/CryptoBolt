@@ -50,5 +50,37 @@ Trading crypto, and especially trading with leverage, can lose you more than you
 
 If you find a mistake, an outdated figure or a calculation that does not match your exchange, please tell us at [info@cryptobolt.io](mailto:info@cryptobolt.io) or through the [contact page](https://cryptobolt.io/contact). We read every message and fix confirmed errors as quickly as we can.
 
+## What "worked examples" mean on this site
+
+Most articles and calculators include examples with specific numbers, such as a $1,000 account risking 1%, or a 10x long that moves 5%. These are illustrations of a method, chosen because the arithmetic is clear. They are not historical results, recommendations or forecasts, and they are not taken from anyone's trading account. When an example uses a price for a real coin, it is rounded and labelled as an illustration. The purpose is to let you follow every step and reproduce it with your own figures.
+
+## How a page is reviewed
+
+A review means checking the formulas, the figures and the links on a page against the calculators' automated tests and the cited sources. It does not mean the page was rewritten. If a figure cannot be verified at its source, it is removed instead of kept. When an exchange or protocol changes its rules, which happens regularly, pages that depend on those rules are checked again, and readers are told to confirm current terms on the exchange itself.
+
+## What we do not publish
+
+- Price targets, forecasts or calls to buy or sell a particular coin.
+- Reviews or rankings that are paid for, or influenced by payment.
+- Claims of guaranteed or typical profits.
+- Statistics that cannot be traced to a primary source.
+- Screenshots of trading results presented as proof of a method.
+
+## Conflicts of interest and how they are handled
+
+The site earns money from advertising and from its own ebook and course. That is a conflict worth stating openly. The safeguards are simple: paid products are labelled, kept separate from free tools and never presented as required to use them, and advertisers have no say over what is written. Where an article mentions a paid product, it says so. If you believe a page has been influenced by money, report it, because the policy is only worth something if it can be tested.
+
+## Corrections
+
+When a mistake is found, it is fixed on the page itself. For material changes, such as a changed formula or a wrong figure, the change is recorded in the changelog so that readers can see what was altered and when. To report an error, use the contact page and include the page address, what you believe is wrong, and the source or calculation that supports your view. Reports with specifics can be checked quickly and are the most helpful kind.
+
+## AI assistance, stated plainly
+
+Some drafting and coding uses AI assistance. The risk with AI-written text is that it can sound confident while being wrong, so every figure and formula is verified by calculation and testing, and pages are reviewed by a person before publication. Where the site offers AI-generated market commentary as a feature, that output is labelled as educational, can be wrong and is not advice. You can read how it is grounded in live data in [how CryptoBolt's AI research stays grounded](https://cryptobolt.io/ai-research-grounded-data).
+
+## How to use this policy
+
+A policy is useful when you can check it. Pick any calculator, reproduce its result by hand using the formula on the page, and see whether it matches. Pick any article statistic and follow the source link. If either step fails, tell us. These checks take a few minutes, and they are the best evidence of whether the site does what this page says.
+
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

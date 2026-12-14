@@ -84,6 +84,24 @@ ROI is not symmetrical. After a −50% result you need +100% to get back to wher
 
 For an honest ROI, count the full cost: purchase fees, withdrawal or network fees, and any funding or borrowing costs. Leaving these out can turn a small apparent gain into a small real loss. If you used leverage, calculate ROI on the margin you put in, not on the full position value, or the percentages will look far smaller than the risk you actually took.
 
+## ROI over different time spans
+
+A return of 50% means very different things over one month and over five years. Return on investment, by itself, ignores time, so comparing investments held for different periods requires an annualised figure. The conversion is (1 + total return) raised to the power of 1 ÷ years, minus 1. A 50% gain over two years is about 22.5% per year, because 1.5 to the power of 0.5 is about 1.2247. The same 50% over six months is about 125% per year when annualised, but that figure should be treated cautiously, since it assumes the same pace could be repeated.
+
+## Losses and recovery
+
+ROI is not symmetrical. A fall of 50% needs a gain of 100% to get back to the starting point, and a fall of 80% needs a gain of 400%. This asymmetry is why ROI figures after big drawdowns look so different in each direction. When you review your results, look at both the percentage and the dollar amounts, because a 400% gain on a tiny position is worth less than a 10% gain on a large one.
+
+## What to include in the cost basis
+
+An accurate ROI uses the full amount you paid, not just the price of the coins. Include trading fees, network fees for moving funds, and any withdrawal or deposit charges. If you bought several times, use the weighted average price from the [average price calculator](https://cryptobolt.io/crypto-average-price-calculator). If you earned rewards, such as from staking, decide whether to count them in the return, and be consistent. For leveraged positions, the base should be the margin you put up, which is a different measure called return on equity.
+
+## ROI is not the whole picture
+
+Two investments can show the same ROI with very different risk. One may have risen steadily, and the other may have fallen 60% along the way before recovering. The final figure hides the experience of holding each. Looking at the largest drop from peak to trough, known as maximum drawdown, gives a more honest view of what you had to endure. Also consider what the money could have earned elsewhere over the same period, since a positive ROI that trails a simple alternative is not necessarily a success.
+
+For regular purchases over time, use the [DCA calculator](https://cryptobolt.io/dca-calculator), and for a detailed walkthrough of trade results see [how to calculate crypto profit and loss](https://cryptobolt.io/how-to-calculate-crypto-profit-and-loss).
+
 Check your understanding
 
 ## Worked example: a $2,000 spot trade

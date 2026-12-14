@@ -42,7 +42,7 @@ Slippage is not a malfunction. It is the direct, mechanical result of your order
 
 The number next to each price is the quantity resting there. Adding those quantities up as you move away from the middle price gives the [order book depth](glossary#order-book-depth). A deep book has a lot of size close to the current price, so a big order moves the price only slightly. A shallow book has gaps, so the same order walks through several price levels.
 
-This is the main reason large-cap pairs such as BTC/USDT behave differently from small altcoins. With the same $50,000 market order, one book barely notices and the other can move by several percent. If you trade smaller coins, check the depth before you check the chart. The terminal's depth view is built for exactly that.
+This is the main reason large-cap pairs such as BTC/USDT behave differently from small altcoins. With the same $50,000 market order, one book barely notices and the other can move by several percent. If you trade smaller coins, check the depth before you check the chart. The [crypto trading terminal](crypto-trading-terminal)'s depth view is built for exactly that.
 
 ## Reading imbalance, carefully
 

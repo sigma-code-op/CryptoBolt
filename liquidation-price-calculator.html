@@ -96,7 +96,7 @@
 
     <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 881px)">
         <link rel="stylesheet" href="css/dist/bundle-marketing.css?v=20261203">
     <link rel="stylesheet" href="css/video.css?v=20261115">
     <style>
@@ -116,7 +116,7 @@
         .lc-warning.show{display:block;}
         @media(max-width:640px){.lc-grid{grid-template-columns:1fr;}}
     .lc-field{min-width:0;}.lc-field input,.lc-field select{width:100%;min-width:0;box-sizing:border-box;}.lc-grid,.lc-grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.lc-grid3{grid-template-columns:repeat(3,minmax(0,1fr));}@media(max-width:640px){.lc-calc{padding:18px;}.lc-grid,.lc-grid3{grid-template-columns:minmax(0,1fr);}}</style>
-    <link rel="stylesheet" href="css/mega-nav.css?v=20261205b">
+    <link rel="stylesheet" href="css/mega-nav.css?v=20261205">
 </head>
 <body class="mk">
 <a class="mk-skip" href="#main">Skip to main content</a>
@@ -138,6 +138,7 @@
                 <p class="mn-label">Explore</p>
                 <a class="mn-link" href="/features">Features</a>
                 <a class="mn-link" href="/crypto-pro-tools">Pro Tools</a>
+                <a class="mn-link" href="/chrome-extension">Chrome extension</a>
                 <a class="mn-link" href="/invest">Invest</a>
                 <a class="mn-link" href="/bitcoin">Bitcoin price</a>
                 <a class="mn-link" href="/ethereum">Ethereum price</a>
@@ -162,6 +163,7 @@
                 <a class="mn-link" href="/funding-fee-calculator">Funding fee</a>
                 <a class="mn-link" href="/grid-bot-profit-calculator">Grid bot profit</a>
                 <a class="mn-link" href="/hyperliquid-position-size-calculator">Hyperliquid size</a>
+                <a class="mn-link" href="/dca-bot-safety-order-calculator">DCA bot safety orders</a>
             </div>
         </div>
     </div>
@@ -226,6 +228,7 @@
             <div class="mn-sub">
                 <a class="mn-link" href="/features">Features</a>
                 <a class="mn-link" href="/crypto-pro-tools">Pro Tools</a>
+                <a class="mn-link" href="/chrome-extension">Chrome extension</a>
                 <a class="mn-link" href="/invest">Invest</a>
                 <a class="mn-link" href="/bitcoin">Bitcoin price</a>
                 <a class="mn-link" href="/ethereum">Ethereum price</a>
@@ -247,6 +250,7 @@
                 <a class="mn-link" href="/funding-fee-calculator">Funding fee</a>
                 <a class="mn-link" href="/grid-bot-profit-calculator">Grid bot profit</a>
                 <a class="mn-link" href="/hyperliquid-position-size-calculator">Hyperliquid size</a>
+                <a class="mn-link" href="/dca-bot-safety-order-calculator">DCA bot safety orders</a>
             </div>
         </div>
     </div>
@@ -296,9 +300,9 @@
 
 <section class="mk-section" id="lc-calculator">
     <div class="lc-calc">
-        <div class="lc-toggle" role="tablist" aria-label="Position side">
-            <button type="button" id="lc-side-long" class="active">Long</button>
-            <button type="button" id="lc-side-short">Short</button>
+        <div class="lc-toggle" role="group" aria-label="Position side">
+            <button type="button" id="lc-side-long" class="active" aria-pressed="true">Long</button>
+            <button type="button" id="lc-side-short" aria-pressed="false">Short</button>
         </div>
         <div class="lc-grid">
             <div class="lc-field">
@@ -347,7 +351,7 @@
     <h2>How likely is it that you reach the liquidation price?</h2>
     <p>The liquidation price tells you where the position ends; it does not tell you how likely that is. A 9.5% cushion is very different on a slow coin than on a volatile one, and very different over a day than over a month. The <a href="liquidation-probability-calculator">liquidation probability calculator</a> turns the distance into odds, the time it takes, and the highest leverage that fits a risk you accept.</p>
     <h2>Plan the whole trade, not just the liquidation price</h2>
-    <p>Liquidation price is one input. Use the <a href="position-size-calculator">position size calculator</a> to size a trade from your risk and stop-loss, the <a href="crypto-profit-calculator">futures profit calculator</a> to check reward against fees, and the <a href="funding-fee-calculator">funding fee calculator</a> to price in the cost of holding a perpetual position. All four live on the <a href="crypto-calculators">crypto calculators</a> page.</p>
+    <p>Liquidation price is one input. Use the <a href="position-size-calculator">position size calculator</a> to size a trade from your risk and stop-loss, the <a href="crypto-profit-calculator">futures profit calculator</a> to check reward against fees, and the <a href="funding-fee-calculator">funding fee calculator</a> to price in the cost of holding a perpetual position. All four live on the <a href="crypto-calculators">crypto calculators</a> page, and to see the odds of the price actually reaching your liquidation level within a set time, try the <a href="liquidation-probability-calculator">liquidation probability calculator</a>. The same four quick checks are also built into the free <a href="chrome-extension">CryptoBolt Chrome extension</a>.</p>
     <p><a href="app">See estimated liquidation price update live next to your open positions in the terminal →</a></p>
 <!-- long:start -->
 <div class="cb-longform">
@@ -501,13 +505,13 @@
     </div>
 </footer>
 
-<script defer src="js/lucide-slim.js?v=20261205b"></script>
+<script defer src="js/lucide-slim.js?v=20261214"></script>
 <script defer src="js/icons-init.js"></script>
-<script src="js/cookie-consent.js?v=20261018" defer></script>
+<script src="js/cookie-consent.js?v=20261214" defer></script>
 <script src="js/live.js?v=20261117" defer></script>
 <script src="js/engage.js?v=20261126" defer></script>
 <script src="js/mobile-nav.js?v=20260825" defer></script>
-<script src="js/liquidation-calculator.js?v=20260926" defer></script>
+<script src="js/liquidation-calculator.js?v=20261214" defer></script>
 <script defer src="js/webmcp.js?v=20261101"></script>
 <script src="js/lang-switcher.js?v=20261114b" defer></script>
 <script src="js/mega-nav.js?v=20261205" defer></script>

@@ -66,7 +66,7 @@ A realistic goal for a beginner is not to match a screenshot, it is to end the y
 
 ## A more honest way to explore this
 
-If the goal is figuring out whether a strategy could actually work, the useful move isn't picking a dollar target — it's testing the strategy against real, live price data without risking anything while you find out.
+If the goal is figuring out whether a strategy could actually work, the useful move isn't picking a dollar target — it's testing the strategy against real, live price data without risking anything while you find out. Start with history: the free [crypto backtester](crypto-backtester) runs a rule over real Binance candles with fees and slippage included, then the [losing streak calculator](losing-streak-calculator) shows how many losses in a row your win rate should prepare you for.
 
 CryptoBolt's [paper trading simulator](trade) runs on live market data with real leaderboard tracking, so you can see how a strategy actually performs — win rate, drawdowns, how funding costs eat into a leveraged position over time — before any of it involves real money. Judge the result by [profit factor and max drawdown](glossary#drawdown) as well as win rate. Pair that with the terminal's live [funding rate and open interest](app) data and the [Fear & Greed index](fear-and-greed-index) for context, not as signals to chase.
 

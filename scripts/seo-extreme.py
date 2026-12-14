@@ -3,7 +3,8 @@
 - adds max-image-preview:large to indexable pages that lack it
 - adds theme-color where missing
 - adds BreadcrumbList JSON-LD to pages that lack one
-- syncs sitemap <lastmod> to each page's JSON-LD dateModified (only when the page states one)
+- moves sitemap <lastmod> forward to a page's JSON-LD dateModified when that is newer
+  (scripts/sync-sitemap-lastmod.py sets it from real content changes in git)
 Preserves CRLF line endings."""
 import re, glob, json, os
 ORIGIN = 'https://cryptobolt.io'
@@ -30,7 +31,7 @@ for f in sorted(glob.glob('*.html')):
     noindex = re.search(r'<meta[^>]+name="robots"[^>]*noindex', s, re.I)
     if not noindex:
         s = re.sub(r'(<meta name="robots" content=")([^"]*)(")',
-                   lambda m: m.group(0) if 'max-image-preview' in m.group(2) else f'{m.group(1)}{m.group(2)}, max-image-preview:large{m.group(3)}', s, 1)
+                   lambda m: m.group(0) if 'max-image-preview' in m.group(2) else f'{m.group(1)}{m.group(2)}, max-image-preview:large{m.group(3)}', s, count=1)
         if 'name="theme-color"' not in s:
             s = s.replace('<meta name="viewport"', '<meta name="theme-color" content="#0b0e11">\r\n    <meta name="viewport"', 1) if '\r\n' in s else s.replace('<meta name="viewport"', '<meta name="theme-color" content="#0b0e11">\n    <meta name="viewport"', 1)
     if f in CRUMBS and '"BreadcrumbList"' not in s:
@@ -57,6 +58,6 @@ for f in glob.glob('*.html'):
     slug = f[:-5]; loc = ORIGIN + ('/' if slug == 'index' else '/' + slug)
     pat = re.compile(r'(<loc>' + re.escape(loc) + r'</loc>\s*<lastmod>)([^<]+)(</lastmod>)')
     mm = pat.search(sm)
-    if mm and mm.group(2) != m.group(1):
+    if mm and m.group(1) > mm.group(2):  # only move forward; see scripts/sync-sitemap-lastmod.py
         sm = pat.sub(lambda x: x.group(1) + m.group(1) + x.group(3), sm, 1); n += 1
 wr('sitemap.xml', sm); print('sitemap lastmod synced:', n)

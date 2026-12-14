@@ -65,6 +65,27 @@ The interval matters less than consistency. Weekly, fortnightly and monthly sche
 
 Real prices do not move in straight lines, so your true average cost will differ. Trading fees, spreads, taxes and any rewards earned while holding are not included. Use the [average price calculator](https://cryptobolt.io/crypto-average-price-calculator) to enter your actual buys, and the [crypto ROI calculator](https://cryptobolt.io/crypto-roi-calculator) to include fees. For a fuller discussion read [dollar-cost averaging in crypto](https://cryptobolt.io/dollar-cost-averaging-crypto).
 
+## Reading the output
+
+The calculator shows how much you invested, how many coins you accumulated, your average cost, and the current value. The average cost is the most informative figure. Because a fixed amount buys more coins when the price is low, the average cost is lower than the simple average of the prices on your purchase dates. Comparing your average cost with the current price tells you whether the plan is ahead, but a single snapshot can mislead, since the outcome at any date depends heavily on where the price happens to be.
+
+## Testing different schedules
+
+Try the same total amount over different intervals: weekly, every two weeks and monthly. You will find the results are usually close, and that the main differences come from fees. A small amount bought frequently with a flat fee can lose a large share to costs, while a larger monthly purchase pays proportionally less. Fees are therefore a better guide to the interval than any prediction about prices.
+
+## Back-testing is not forecasting
+
+Running the calculator on past data shows what would have happened in that particular period. A plan started before a long rise looks excellent, and one started before a long fall looks poor. Neither says what will happen next. The value of the exercise is to see how the method behaves: how deep the temporary losses were, how long it took to recover, and whether you could have stayed with the plan through the worst stretch. If the worst stretch would have made you quit, the amount is too high for your comfort.
+
+## Questions to settle before you start
+
+- Is the amount one you could leave untouched for years without needing it?
+- Are the fees a small percentage of each purchase?
+- Will you continue buying when the price has fallen, which is when the plan matters most?
+- Do you know how purchases are treated for tax where you live?
+
+For the reasoning behind the method and its weaknesses, read [dollar-cost averaging in crypto](https://cryptobolt.io/dollar-cost-averaging-crypto), and use the [average price calculator](https://cryptobolt.io/crypto-average-price-calculator) to check your real purchase history.
+
 Check your understanding
 
 ## Worked example: six $100 buys while price falls from $100 to $50

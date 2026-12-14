@@ -62,6 +62,7 @@ MENU = [
         "links": [
             ("Features", "/features"),
             ("Pro Tools", "/crypto-pro-tools"),
+            ("Chrome extension", "/chrome-extension"),
             ("Invest", "/invest"),
             ("Bitcoin price", "/bitcoin"),
             ("Ethereum price", "/ethereum"),
@@ -83,6 +84,7 @@ MENU = [
             ("Funding fee", "/funding-fee-calculator"),
             ("Grid bot profit", "/grid-bot-profit-calculator"),
             ("Hyperliquid size", "/hyperliquid-position-size-calculator"),
+            ("DCA bot safety orders", "/dca-bot-safety-order-calculator"),
         ],
     },
     {

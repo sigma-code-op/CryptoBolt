@@ -84,7 +84,7 @@ A realistic goal for a beginner is not to match a screenshot, it is to end the y
 
 ## A more honest way to explore this
 
-If the goal is figuring out whether a strategy could actually work, the useful move isn't picking a dollar target — it's testing the strategy against real, live price data without risking anything while you find out.
+If the goal is figuring out whether a strategy could actually work, the useful move isn't picking a dollar target — it's testing the strategy against real, live price data without risking anything while you find out. Start with history: the free [crypto backtester](https://cryptobolt.io/crypto-backtester) runs a rule over real Binance candles with fees and slippage included, then the [losing streak calculator](https://cryptobolt.io/losing-streak-calculator) shows how many losses in a row your win rate should prepare you for.
 
 CryptoBolt's [paper trading simulator](https://cryptobolt.io/trade) runs on live market data with real leaderboard tracking, so you can see how a strategy actually performs — win rate, drawdowns, how funding costs eat into a leveraged position over time — before any of it involves real money. Judge the result by [profit factor and max drawdown](https://cryptobolt.io/glossary#drawdown) as well as win rate. Pair that with the terminal's live [funding rate and open interest](https://cryptobolt.io/app) data and the [Fear & Greed index](https://cryptobolt.io/fear-and-greed-index) for context, not as signals to chase.
 
@@ -93,6 +93,30 @@ For a look at why the headline numbers hook people in the first place, read [why
 This isn't financial advice, and nothing here predicts what any specific trade will do — it's a summary of what the published research on day traders has found, and a more realistic starting point than a dollar figure pulled from a headline.
 
 [Practice with real market data, zero real risk →](https://cryptobolt.io/trade)
+
+## Why costs decide the outcome for frequent traders
+
+The most consistent finding behind the research is that trading frequency and costs work against the individual. Each trade pays a fee on the way in and another on the way out, and market orders add [slippage](https://cryptobolt.io/glossary#slippage). Suppose a trader pays 0.1% per side, so 0.2% for a round trip, and makes ten round trips a day. That is 2% of the traded amount in fees every day before any profit or loss, and over twenty trading days it adds up to a hurdle of about 40% of the traded capital. A strategy has to be unusually good just to pay for its own activity.
+
+The point is not that day trading is impossible, only that the required edge is larger than most beginners assume. Lower costs, fewer and better trades and more patient entries all help, because they shrink the hurdle that every trade has to clear.
+
+## Time, attention and the emotional load
+
+Statistics leave out the human side. Day trading means being alert during volatile hours, making decisions quickly and accepting many small losses with a calm mind. Poor sleep, a bad week at work or a few losses in a row can change how a person decides without that person noticing. Typical symptoms include moving a stop further away, adding to a loser, or taking a trade that does not meet the written rules because the last one hurt.
+
+If you plan to trade actively, it is worth deciding in advance what makes you stop: a maximum number of trades per day, a maximum loss per day, and a rule that you do not trade after breaking either limit. These rules are dull and effective. They are the practical form of the discipline that the profitable minority describe.
+
+## A fair way to test yourself
+
+Rather than asking "can I make a living at this", ask a smaller question that you can answer with evidence: does my method have positive expectancy after costs over a meaningful number of trades? To find out:
+
+1. Write the rules for entries, exits and size before you start. 2. Record every trade, including the ones you did not want to take, in a journal. 3. Include fees and slippage in each result. 4. Wait for a sample large enough to mean something. Dozens of trades is a bare minimum, and a hundred or more is better. 5. Compare the result with simply holding the coin over the same period.
+
+If the method beats both zero and the holding alternative after costs, you have something to refine. If it does not, you have learned that cheaply, ideally on a [paper trading account](https://cryptobolt.io/crypto-paper-trading) and not with savings.
+
+## Alternatives that fit most people better
+
+For many people the honest answer is that active day trading is a poor match for their time, capital or temperament, and that does not mean they should stay out of crypto. Longer holding periods reduce costs and stress. A steady plan such as [dollar-cost averaging](https://cryptobolt.io/dollar-cost-averaging-crypto) removes the timing decisions. Learning risk management first, using the [position sizing](https://cryptobolt.io/position-sizing-and-the-one-percent-rule) rules, protects you whichever style you pick later. Choosing the approach that suits your life is not a lack of ambition; it is the decision most of the profitable minority made early.
 
 ## Sources
 

@@ -131,5 +131,36 @@ Track ETH market movement and connect price action with AI analysis.
 
 Link: https://cryptobolt.io/ethereum
 
+## What a grounded read actually contains
+
+A useful market read answers a handful of specific questions, each tied to something you can see. What is the trend on the timeframe you chose? Is momentum strengthening or fading? How are leveraged traders positioned, according to the funding rate? What is the mood of the market, according to the Fear & Greed index? Is there recent news that explains the move, and how old is it? When an AI answer covers these points and cites where they come from, you can check each statement. When it replaces them with confident phrases about where price is "heading", it is guessing.
+
+## How to question the output
+
+The point of a grounded read is that you can disagree with it. A short routine helps.
+
+1. Pick two figures from the summary, such as the funding rate and the RSI, and find them in the terminal.
+2. Check the age of any news it mentions. A story from last month presented as current is a warning sign.
+3. Ask what the read leaves out. Does it name the main risk to its own view?
+4. Ask what would change its conclusion, and watch for that on your screen.
+5. Decide for yourself, and note your reasoning so you can compare it later with what happened.
+
+## Better questions to ask
+
+The quality of the answer depends on the question. "Will ETH go up?" asks for a prediction and will get a hedged non-answer at best. Better questions ask for conditions: "Is ETH trending or ranging on the 4-hour chart?", "What does funding suggest about positioning?", "What is the biggest risk to a long here?", or "Explain the RSI reading in this situation." Each of these produces something you can verify and use in a plan.
+
+## Where AI helps and where it does not
+
+AI is good at gathering and summarising a lot of context quickly, and at explaining unfamiliar terms in plain language. It is not good at knowing which of two reasonable readings of the market is correct, at timing, or at telling you how much to risk. Those decisions belong to you and to your written plan. If the AI desk saves you ten minutes of collecting context, it has done its job. If you find yourself using it to decide for you, step back.
+
+## Known limitations
+
+- Data can be delayed, incomplete or wrong, so check anything that matters at the source.
+- News coverage is thin for smaller coins, which makes their reads shallower.
+- Summaries compress, and compression loses nuance.
+- The output is educational and not financial advice, and it can be wrong.
+
+For the design behind the approach, read [how CryptoBolt's AI research stays grounded in real data](https://cryptobolt.io/ai-research-grounded-data), and for the reasoning behind not offering forecasts, see [why CryptoBolt doesn't predict crypto prices](https://cryptobolt.io/why-we-dont-predict-crypto-prices).
+
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

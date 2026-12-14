@@ -116,7 +116,7 @@ A number on its own means little. To make open interest useful, give it context:
 4. Is open interest high or low against its own recent history?
 5. Where would forced closures cluster, and is my stop beyond that area or inside it?
 
-If you cannot answer the last question, treat the signal as information about risk, not as a reason to enter. Open interest rewards patience and context far more than speed, and you can see it live next to price and funding in the terminal while you practise reading it without risking money.
+If you cannot answer the last question, treat the signal as information about risk, not as a reason to enter. Open interest rewards patience and context far more than speed, and you can see it live next to price and funding in the [crypto trading terminal](crypto-trading-terminal) while you practise reading it without risking money.
 
 ## What it cannot do
 

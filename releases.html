@@ -7,7 +7,7 @@
     <!-- Google tag (gtag.js) + Consent Mode v2 -->
     <!-- Consent defaults to "denied" for ad/analytics cookies until the visitor accepts via
          the cookie banner (js/cookie-consent.js) or a stored choice is re-applied on load. -->
-    <script defer src="js/lucide-slim.js?v=20261205b"></script>
+    <script defer src="js/lucide-slim.js?v=20261214"></script>
     <script defer src="js/icons-init.js"></script>
     <script src="js/consent-default.js"></script>
     <script src="js/error-reporter.js"></script>
@@ -50,7 +50,7 @@
 
     <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 881px)">
         <link rel="stylesheet" href="css/dist/bundle-marketing.css?v=20261203">
     <style>
         .mkx-rel-wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 100px; display: grid; grid-template-columns: 200px 1fr; gap: 56px; align-items: start; }
@@ -101,7 +101,7 @@
     {"@context": "https://schema.org", "@type": "Organization", "@id": "https://cryptobolt.io/#organization", "name": "CryptoBolt", "alternateName": "Crypto Bolt", "founder": {"@type": "Person", "name": "Harman", "jobTitle": "Founder & Developer", "url": "https://cryptobolt.io/about"}, "url": "https://cryptobolt.io/", "logo": {"@type": "ImageObject", "url": "https://cryptobolt.io/assets/android-chrome-512.png", "width": 512, "height": 512}, "image": "https://cryptobolt.io/assets/og-image.png", "description": "CryptoBolt is a free crypto market research and analysis platform with live Binance spot and futures data, charts, paper trading, calculators and AI-assisted research. It is an education and analysis tool, not an exchange and not financial advice.", "email": "info@cryptobolt.io", "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "email": "info@cryptobolt.io", "url": "https://cryptobolt.io/contact", "availableLanguage": ["English"]}], "knowsAbout": ["Cryptocurrency market data", "Technical analysis", "Crypto paper trading", "Perpetual futures"], "sameAs": ["https://x.com/cryptobolt5fvj", "https://github.com/sigma-code-op/CryptoBolt", "https://youtube.com/@cryptobolt-1", "https://www.facebook.com/profile.php?id=61595142351905"]}
     </script>
 <link rel="stylesheet" href="css/engage.css?v=20261128">
-    <link rel="stylesheet" href="css/mega-nav.css?v=20261205b">
+    <link rel="stylesheet" href="css/mega-nav.css?v=20261205">
 </head>
 
 <body class="mk">
@@ -124,6 +124,7 @@
                 <p class="mn-label">Explore</p>
                 <a class="mn-link" href="/features">Features</a>
                 <a class="mn-link" href="/crypto-pro-tools">Pro Tools</a>
+                <a class="mn-link" href="/chrome-extension">Chrome extension</a>
                 <a class="mn-link" href="/invest">Invest</a>
                 <a class="mn-link" href="/bitcoin">Bitcoin price</a>
                 <a class="mn-link" href="/ethereum">Ethereum price</a>
@@ -148,6 +149,7 @@
                 <a class="mn-link" href="/funding-fee-calculator">Funding fee</a>
                 <a class="mn-link" href="/grid-bot-profit-calculator">Grid bot profit</a>
                 <a class="mn-link" href="/hyperliquid-position-size-calculator">Hyperliquid size</a>
+                <a class="mn-link" href="/dca-bot-safety-order-calculator">DCA bot safety orders</a>
             </div>
         </div>
     </div>
@@ -213,6 +215,7 @@
             <div class="mn-sub">
                 <a class="mn-link" href="/features">Features</a>
                 <a class="mn-link" href="/crypto-pro-tools">Pro Tools</a>
+                <a class="mn-link" href="/chrome-extension">Chrome extension</a>
                 <a class="mn-link" href="/invest">Invest</a>
                 <a class="mn-link" href="/bitcoin">Bitcoin price</a>
                 <a class="mn-link" href="/ethereum">Ethereum price</a>
@@ -234,6 +237,7 @@
                 <a class="mn-link" href="/funding-fee-calculator">Funding fee</a>
                 <a class="mn-link" href="/grid-bot-profit-calculator">Grid bot profit</a>
                 <a class="mn-link" href="/hyperliquid-position-size-calculator">Hyperliquid size</a>
+                <a class="mn-link" href="/dca-bot-safety-order-calculator">DCA bot safety orders</a>
             </div>
         </div>
     </div>
@@ -287,6 +291,7 @@
 
 <section class="mkx-rel-wrap">
     <nav class="mkx-rel-side" aria-label="Jump to release">
+            <a href="#rel-1-31-0"><span class="mkx-rel-date">Dec 14, 2026</span><span class="mkx-rel-ver">v1.31.0</span></a>
             <a href="#rel-1-30-0"><span class="mkx-rel-date">Dec 6, 2026</span><span class="mkx-rel-ver">v1.30.0</span></a>
             <a href="#rel-1-29-0"><span class="mkx-rel-date">Dec 4, 2026</span><span class="mkx-rel-ver">v1.29.0</span></a>
             <a href="#rel-1-28-0"><span class="mkx-rel-date">Dec 3, 2026</span><span class="mkx-rel-ver">v1.28.0</span></a>
@@ -321,6 +326,23 @@
             <a href="#data-sources"><span class="mkx-rel-date">Reference</span><span class="mkx-rel-ver">Data sources</span></a>
     </nav>
     <div>
+        <article class="mkx-rel-entry" id="rel-1-31-0">
+            <div class="mkx-rel-meta"><span class="mkx-rel-tag">v1.31.0</span><span class="mkx-rel-when">December 14, 2026</span></div>
+            <h2>The CryptoBolt Chrome extension, plus faster, more accessible pages.</h2>
+            <p class="mkx-rel-label">What's new</p>
+            <ul>
+                <li>The <a href="chrome-extension">CryptoBolt Trader Toolkit</a> Chrome extension is live on the Chrome Web Store: a live watchlist with a price badge, background price alerts, and the position size, liquidation, profit and funding calculators in one popup. Free, no account.</li>
+                <li>The extension page now has a two-minute setup guide, a worked Bitcoin sizing example, an "extension or website" guide and troubleshooting for notifications.</li>
+                <li>The Chrome extension is in the Products menu and the footer on every page, and the DCA bot safety order calculator is in the Tools menu.</li>
+                <li>More links between related guides and calculators, so it is easier to go from an explanation to the tool that does the maths.</li>
+            </ul>
+            <p class="mkx-rel-label">Fixes</p>
+            <ul>
+                <li>The "open cookie preferences" button on the privacy page works again (it was blocked by the site's security policy).</li>
+                <li>Text links are underlined and the long/short switch on the liquidation calculator is announced correctly to screen readers.</li>
+                <li>Phones download less before a page appears: the code font is no longer preloaded on small screens, and extension screenshots come in a phone-sized version.</li>
+            </ul>
+        </article>
         <article class="mkx-rel-entry" id="rel-1-30-0">
             <div class="mkx-rel-meta"><span class="mkx-rel-tag">v1.30.0</span><span class="mkx-rel-when">December 6, 2026</span></div>
             <h2>Trading Course Pro grows to 25 lessons, with a certificate.</h2>
@@ -806,11 +828,11 @@
     </div>
 </footer>
 
-<script src="js/lucide-slim.js?v=20261205b"></script>
+<script src="js/lucide-slim.js?v=20261214"></script>
 <script src="js/icons-init.js"></script>
 <script src="js/footer-year.js"></script>
 <script src="js/mobile-nav.js?v=20260825" defer></script>
-<script src="js/cookie-consent.js?v=20261018" defer></script>
+<script src="js/cookie-consent.js?v=20261214" defer></script>
 <script src="js/live.js?v=20261117" defer></script>
 <script src="js/engage.js?v=20261126" defer></script>
 <script src="js/shadcn-ui.js?v=20260823" defer></script>

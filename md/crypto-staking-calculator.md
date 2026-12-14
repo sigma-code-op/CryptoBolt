@@ -78,6 +78,27 @@ The calculator multiplies your balance by a rate over time. That is arithmetic, 
 
 Run it twice: once with the current advertised rate and once with half of it. Rates often fall as more people stake. If the lower figure still justifies locking your coins, the decision is sturdier. Also compare compounding on and off, to see how much of the result depends on reinvesting rewards, which may need manual action on some platforms.
 
+## APR, APY and compounding in numbers
+
+APR is the simple annual rate. APY includes the effect of compounding, which means rewards are added to your stake and then earn rewards themselves. The conversion is APY = (1 + APR ÷ n)^n − 1, where n is the number of compounding periods per year. A 5% APR compounded monthly gives about 5.12% APY, and compounded daily about 5.13%. At low rates the difference is small. At 50% APR compounded daily the APY is about 64.8%, which is why very high advertised yields look so large.
+
+## The dollar problem
+
+Staking rewards are usually paid in the same token you stake, so the dollar value of your earnings depends on the token's price. If you stake a token that offers 8% a year and the price falls by 30%, your tokens increased in number but the value of your holding fell. The calculator shows the token amounts. The honest comparison is to ask what your position would be worth in dollars under different price scenarios, not only how many tokens you will hold.
+
+## Inflation and who really benefits
+
+Many networks pay staking rewards by creating new tokens. If total supply grows by 6% a year and you receive a 6% reward, your share of the network has not changed. Stakers keep their proportion, while holders who do not stake are diluted. A high nominal yield on a token with high inflation is therefore not a pure gain; the part that merely offsets dilution does not increase your share. Look for the real yield, meaning the reward rate minus the rate of new supply.
+
+## Lock-ups, fees and risks to add to the estimate
+
+- **Unbonding time.** Many networks hold your tokens for days or weeks after you unstake.
+- **Validator or platform fees.** A commission of 5% to 10% of rewards reduces your net rate.
+- **Slashing.** On some networks, a validator that misbehaves or goes offline can lose part of the stake delegated to it.
+- **Platform risk.** If you stake through an exchange or a protocol, its failure can mean losing access to your tokens.
+
+Use the calculator with a conservative net rate, after fees, and run it with a lower price scenario as well as the current one. For the concepts in more detail, read [crypto staking: APR vs APY](https://cryptobolt.io/staking-apr-vs-apy).
+
 Check your understanding
 
 ## Worked example: 8% APR compounded daily for 3 years

@@ -122,5 +122,40 @@ Pick a tab in the tool box above to try any of them free, with no signup.
 
 Related: [risk of ruin](https://cryptobolt.io/risk-of-ruin-calculator), [losing streak](https://cryptobolt.io/losing-streak-calculator), [liquidation price](https://cryptobolt.io/liquidation-price-calculator), [position size](https://cryptobolt.io/position-size-calculator).
 
+## How to read the journal analyzer's results
+
+The journal analyzer takes a list of profit and loss figures and returns statistics that describe your trading. The important ones are these.
+
+- **Win rate** is the share of trades that made money. By itself it says little.
+- **Average win and average loss** show the size of your typical gain and loss. A high win rate with small wins and large losses is a warning.
+- **Expectancy** is the average result per trade. Positive after fees means the method has made money so far; it does not prove it will continue.
+- **Profit factor** is total gains divided by total losses. Above 1 means gains exceeded losses.
+- **Drawdown** is the fall from a peak, and it shows what you had to endure to earn the result.
+- **Streaks and fee drag** show how long bad runs lasted and how much fees took from the total.
+
+With fewer than about thirty trades, treat every number as a rough indication. A single large win can hide a method that otherwise loses, so check whether the result survives when you remove the best trade.
+
+## What the challenge odds simulator is telling you
+
+Funded or prop-style challenges set a profit target alongside limits on daily loss and total drawdown. Many traders fail them not because they cannot make money but because a normal losing run breaches a limit before the target is reached. The simulator repeats the challenge thousands of times with your win rate, reward-to-risk ratio and risk per trade, and shows how often you pass and which rule usually stops you. If the most common failure is the daily loss limit, the fix is usually smaller risk per trade, not a better strategy.
+
+## The safe leverage finder: why your stop should fire first
+
+A stop only protects you if it triggers before liquidation. The finder takes the distance to your stop, then subtracts fees, slippage and a safety buffer, and returns the highest leverage at which the stop still comes first. If the answer is lower than the leverage you planned to use, the plan was putting liquidation inside your stop, which means the stop could never have worked. The finder assumes isolated margin and a linear contract, so check your exchange's rules for anything different.
+
+## The slippage checker and the scale-in ladder
+
+The slippage checker walks a live order book to show the average price a market order of your size would get, compared with the best price on screen. Use it before any large order, and prefer smaller pieces or limit orders when the cost is high. The scale-in ladder helps you plan buying in several steps so that the combined position risks a fixed amount, instead of doubling your risk with every addition. Adding to a position is only sensible when the total loss at the stop stays within your limit.
+
+## A way to use all five together
+
+1. Analyze your recent trades to find out whether you have an edge after costs.
+2. Use that win rate and reward-to-risk in the challenge simulator if you are considering a funded account.
+3. Before each trade, find the leverage that keeps the stop ahead of liquidation.
+4. Check slippage for your order size.
+5. If scaling in, plan the ladder so that total risk stays fixed.
+
+The tools run in your browser, and your trades are never uploaded. For the reasoning behind each one, read [the most useful crypto tools in 2027](https://cryptobolt.io/most-useful-crypto-tools-2027), and see the full set of [calculators](https://cryptobolt.io/crypto-calculators).
+
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

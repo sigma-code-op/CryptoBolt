@@ -72,7 +72,7 @@ Practical consequence: when you test an idea, record your real costs in R from t
 
 ## Do not trust a short sample
 
-A win rate measured over twenty trades is nearly meaningless: luck dominates. Record every trade, including the ones you skipped for rule violations, and look at expectancy over at least a few dozen trades before changing anything. If you are new, test the plan with virtual funds in [paper trading](crypto-paper-trading) first. Beware also of survivorship bias: the traders who post screenshots of 10R wins rarely show the dozens of −1R trades around them.
+A win rate measured over twenty trades is nearly meaningless: luck dominates. Record every trade, including the ones you skipped for rule violations, and look at expectancy over at least a few dozen trades before changing anything. If you are new, test the plan with virtual funds in [paper trading](crypto-paper-trading) first, and run the rules over a few years of past candles in the [crypto backtester](crypto-backtester), which reports win rate, expectancy and drawdown after fees and checks the result on data the strategy has not seen. Beware also of survivorship bias: the traders who post screenshots of 10R wins rarely show the dozens of −1R trades around them.
 
 ## A short checklist
 

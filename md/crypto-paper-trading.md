@@ -161,5 +161,24 @@ Step one: every account starts with $10,000 in virtual funds. Step two: pick a m
 
 [Position size calculator](https://cryptobolt.io/position-size-calculator)
 
+## What to measure in a paper account
+
+A balance that goes up tells you very little by itself. To learn from practice, track measures that reveal how your process behaves.
+
+- **Win rate and average win versus average loss.** Together they give your expectancy, the average result per trade.
+- **Largest drawdown.** The biggest fall from a peak shows how much pain the method can inflict.
+- **Plan adherence.** Mark each trade as followed the plan or did not. If your best results come from trades where you broke the rules, that is useful information too.
+- **Holding time and costs.** Short trades pay fees more often. Count them, even when the simulator does not charge them in full.
+
+## Habits to build while it is free
+
+Use position sizes you would really use. Set the stop and target before every entry. Keep a short note on why you took each trade. Resist the temptation to take oversized positions because the money is not real, since that practises the wrong behaviour. The aim is to make the right actions automatic, so that they hold up when the pressure is real.
+
+## Using paper trading to test an idea
+
+Write the rule precisely, such as "enter on a close above the 20-period average with the stop below the last swing low, risking 1%". Take every signal that matches, not just the ones you like. After thirty or more trades, review the results with the [risk-reward calculator](https://cryptobolt.io/risk-reward-calculator) and compare them with the break-even win rate. A small sample is only a hint, but it is a far better basis for a decision than a hunch.
+
+The [short video on how paper trading works](https://cryptobolt.io/paper-trading-how-it-works-video) shows the first steps, and the [free course](https://cryptobolt.io/trading-course) explains the reasoning behind each habit.
+
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

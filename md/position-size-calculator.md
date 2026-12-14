@@ -56,7 +56,7 @@ If the stop fills, you lose about $50 whether you used 5x or 10x. The 10x trade 
 
 ## Check your stop against your liquidation price
 
-A stop-loss only protects you if it triggers *before* the exchange liquidates the position. As a rough guide, a position at leverage L is liquidated after a move of about 1/L minus the maintenance margin rate. At 20x that is roughly 4.5%; at 50x, about 1.5%. If your stop sits further away than that, liquidation arrives first. Use the [liquidation price calculator](https://cryptobolt.io/liquidation-price-calculator) to compare the two numbers for your exact setup.
+A stop-loss only protects you if it triggers *before* the exchange liquidates the position. As a rough guide, a position at leverage L is liquidated after a move of about 1/L minus the maintenance margin rate. At 20x that is roughly 4.5%; at 50x, about 1.5%. If your stop sits further away than that, liquidation arrives first. Use the [liquidation price calculator](https://cryptobolt.io/liquidation-price-calculator) to compare the two numbers for your exact setup. If you size trades often, the free [CryptoBolt Chrome extension](https://cryptobolt.io/chrome-extension) remembers your balance and risk percentage, so the same calculation takes a few seconds from the browser toolbar.
 
 ## How much should you risk per trade?
 
@@ -67,6 +67,22 @@ There is no universally correct number. Many traders who write about risk manage
 "R" is the amount you risk on the trade. A 2R target is a profit twice the size of the loss you accepted. The calculator shows the price for 1R, 2R and 3R in the direction of your trade so you can check whether a take-profit level is realistic against nearby support, resistance or round-number levels.
 
 [See live prices and charts to pick your entry and stop in the terminal →](https://cryptobolt.io/app)
+
+## Lot sizes, tick sizes and why your exact result is not tradable
+
+The calculator returns the exact position size that matches your risk. Exchanges, however, only accept sizes in fixed steps. A contract may require a minimum quantity of 0.001 BTC and increments of 0.001, so a result of 0.0147 BTC has to be rounded to 0.014. Always round down, not up, so that the real risk is at or below your limit. The difference is small on large positions but can matter on small accounts, where the minimum size may be larger than the position you wanted, in which case the trade needs a smaller stop distance or a bigger account, not a larger risk.
+
+## A full example with fees
+
+Take a $10,000 account risking 1%, so $100. You plan to buy at $50 with a stop at $48.75, a distance of $1.25, or 2.5%. The position size is $100 ÷ $1.25 = 80 units, worth $4,000. If fees are 0.1% per side, the round trip costs about $8, so the loss at the stop is closer to $108. To keep the total within $100, reduce the risk figure to about $92 and the size to roughly 73 units. The difference is minor on a liquid coin and larger where slippage is likely.
+
+## Leverage is a result, not an input
+
+A position worth $4,000 on a $10,000 account is 0.4x of the account value. You need no leverage to open it. Leverage only enters when the position is larger than the margin you want to commit. The calculator shows the leverage that would be required for a given margin, and that figure is a check on the trade: if the stop distance is so small that you would need 30x leverage to take the position, you will be liquidated close to the stop and the setup deserves a second look. See [liquidation price calculator](https://cryptobolt.io/liquidation-price-calculator).
+
+## Several positions at once
+
+Each position is sized on its own, but your total exposure is the sum. If you hold three trades each risking 1%, and they are correlated, a single market move can hit all of them. Set a limit on total open risk, for example 3% to 5%, and size new trades with the remaining allowance. The reasoning behind this is covered in [position sizing and the 1% rule](https://cryptobolt.io/position-sizing-and-the-one-percent-rule), and the [risk-reward calculator](https://cryptobolt.io/risk-reward-calculator) tells you whether the trade is worth taking at that size.
 
 Check your understanding
 

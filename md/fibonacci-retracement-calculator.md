@@ -58,6 +58,29 @@ Once you have a level you care about, check the trade: the [risk-reward calculat
 
 Different traders pick different swings, so different charts show different levels. Levels do not predict direction; they only describe where a move might pause. Strong trends can slice through every level, and ranging markets can ignore them. This calculator uses the standard ratios; some platforms add extras such as 88.6% or 141.4%.
 
+## Where the levels come from
+
+Fibonacci retracement levels are drawn as percentages of a previous price move. The numbers 23.6%, 38.2%, 61.8% and 78.6% come from relationships in the Fibonacci sequence: dividing a number in the sequence by the one that follows it approaches 0.618, dividing by the number two places later approaches 0.382, and so on. The 50% level is not a Fibonacci ratio, but most charting tools include it because traders watch the halfway point of a move.
+
+## A worked example
+
+Suppose a coin rises from a swing low of $100 to a swing high of $200. The move is $100. A 38.2% retracement is $200 − $38.20 = $161.80. A 50% retracement is $150.00. A 61.8% retracement is $138.20. If price pulls back, traders watch these areas for signs of a reaction, such as a slowdown, a wick or a change in volume.
+
+In a downtrend the process is mirrored. You measure from the high down to the low, and the retracement levels sit above the low, as places where a bounce might stall.
+
+## Why the levels sometimes seem to work
+
+There is no physical reason for 61.8% to matter more than 60% or 63%. The tool works, to the extent that it does, because many traders use it. When lots of people place orders near the same levels, price can react there. This is a self-fulfilling effect, similar to the one described in [why round numbers act like support and resistance](https://cryptobolt.io/round-number-levels). It also means the levels are zones, not exact prices, and that they fail often.
+
+## Using retracements sensibly
+
+- Choose clear swing points. The levels are only as meaningful as the high and low you pick, and different traders will pick different ones.
+- Look for confluence. A retracement level that lines up with a previous support area or a round number has more reasons behind it than one in empty space.
+- Always define the stop. Place it beyond the level where your idea is wrong, and size the trade from it with the [position size calculator](https://cryptobolt.io/position-size-calculator).
+- Do not treat a level as a prediction. A shallow retracement can signal strength, a deep one weakness, but price can run through every level in a strong move.
+
+Test the tool on past charts before using it with money. Mark the levels on a dozen old moves and count how often price reacted. The honest result is usually mixed, which is a good reason to treat it as one input among several.
+
 Check your understanding
 
 ## Worked example: an uptrend from $60,000 to $70,000

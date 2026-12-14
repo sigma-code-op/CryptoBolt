@@ -48,7 +48,7 @@ Many exchanges let you choose what triggers the stop: the last traded price or t
 
 ## On futures: stops and liquidation
 
-If you trade with [leverage](glossary#leverage), the stop and the [liquidation price](glossary#liquidation-price) interact. A stop that sits beyond your liquidation price is useless, because the exchange will close the position first. Work out your liquidation level before you pick a stop, and keep the stop comfortably inside it. The [liquidation price calculator](liquidation-price-calculator) can do that arithmetic for you.
+If you trade with [leverage](glossary#leverage), the stop and the [liquidation price](glossary#liquidation-price) interact. A stop that sits beyond your liquidation price is useless, because the exchange will close the position first. Work out your liquidation level before you pick a stop, and keep the stop comfortably inside it. The [liquidation price calculator](liquidation-price-calculator) can do that arithmetic for you, and the [liquidation probability calculator](liquidation-probability-calculator) estimates how often a move of that size actually happens for a given volatility and holding time.
 
 ## Placing a stop with a reason
 

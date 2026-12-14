@@ -351,3 +351,9 @@ main > .px-search .px-count { flex: 1 1 100%; margin: 2px 0 0; text-align: left;
   main > .px-search input { flex: 0 0 220px; }
   main > .px-search .px-count { flex: 0 0 auto; margin: 0 0 0 auto; }
 }
+/* Accessibility (Lighthouse "link-in-text-block"): links inside running text must not rely on
+   colour alone, so plain text links get an underline. Buttons and styled links keep their look. */
+.mk main p > a:not([class]),
+.mk main td > a:not([class]) { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.mk main p > a:not([class]):hover,
+.mk main td > a:not([class]):hover { text-decoration-thickness: 2px; }

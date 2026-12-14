@@ -99,4 +99,4 @@ This matters most when you may need the money. A person who stakes an amount the
 4. Why is the rate this high? Unusually high yields usually mean higher risk.
 5. Am I comfortable holding this token if its price halves?
 
-Staking is one way to earn from holding; trading and providing liquidity are others, each with different risks. For the liquidity-provider side, see [impermanent loss explained](impermanent-loss-explained). This article is educational and is not financial advice.
+Staking is one way to earn from holding; trading and providing liquidity are others, each with different risks. For the liquidity-provider side, see [impermanent loss explained](impermanent-loss-explained) and check a pool before you deposit with the [impermanent loss calculator](impermanent-loss-calculator). This article is educational and is not financial advice.

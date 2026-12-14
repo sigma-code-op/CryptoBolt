@@ -135,5 +135,26 @@ Yes. The separate paper trading account lets you test strategies with virtual fu
 
 TradingView's free tier is stronger for pure charting across many exchanges. CryptoBolt trades some of that charting depth for having live price, order book depth, portfolio tracking, and AI research together in one terminal, so you're not switching tabs to answer one question about a position.
 
+## A simple routine for using the terminal
+
+A terminal with many panels can overwhelm a new user. A routine keeps the attention on the questions that matter. Start at the top of the market: look at bitcoin on the daily chart to see the broad trend, because most coins follow it to some degree. Then open the coin you care about and match the timeframe to your intention, with the 1-hour or 4-hour chart for short trades and the daily for longer ones. Check the spread and the order book depth to see what it would cost to trade at your size. Finally, ask the AI desk for a read and compare it with what you have already observed.
+
+## Spot and futures data side by side
+
+The terminal streams both spot and futures data. They answer different questions. Spot prices show where the asset itself is trading. Futures prices, funding rates and open interest show how leveraged traders are positioned. When the two disagree, such as a spot price that is flat while funding becomes strongly positive, it can mean that leveraged longs are building up and the market is more fragile than it looks. Learn what these numbers mean in [funding rates explained](https://cryptobolt.io/funding-rate-explained) and [open interest explained](https://cryptobolt.io/open-interest-explained).
+
+## Using alerts to avoid chasing
+
+Many poor trades come from watching the screen and entering because something moved. A better habit is to decide the level where you would act, set an alert, and do something else. When the alert fires, you check whether the setup still makes sense, calculate the size and place the order with a stop. This replaces reaction with a plan and reduces the number of low-quality trades.
+
+## Before you place a real order
+
+1. What is the stop, and where is the liquidation price if you use leverage?
+2. What will the trade cost in fees and slippage at your size?
+3. What is the reward compared with the risk?
+4. What is your total open risk, including other positions?
+
+The terminal shows public market data and does not place real trades. Orders are made on the exchange of your choice, and the terminal is not financial advice. Use the [calculators](https://cryptobolt.io/crypto-calculators) to answer the four questions above before you act.
+
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io
