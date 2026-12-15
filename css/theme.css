@@ -1132,6 +1132,53 @@ body:has(.cw-cc-banner.cw-cc-visible) .eg-chip { opacity: 0 !important; visibili
 .mk .mk-section:has(> .mk-section-head:only-child) { padding-bottom: 0; }
 .mk .mk-section:has(> .mk-section-head:only-child) + .mk-section { padding-top: 0; }
 
+/* ------------------------------------------------ 5h. landing hero scene */
+/* styles.css gives every bare <header> the app bar's frosted glass
+   (backdrop-filter: blur). The landing hero and inner-page heroes are
+   <header>s too, so the page grid was blurred inside a hard 1180px box,
+   which showed as a darker rectangle with straight edges. */
+.mk header.mk-hero,
+.mk header.mk-fhero {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+}
+/* the 3D scene spans the full screen width (no side seams), starts below the
+   nav instead of being sliced by it, and fades out on every side */
+#mk-hero-canvas {
+    top: 0 !important;
+    bottom: auto !important;
+    left: 50% !important;
+    right: auto !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100% !important;
+    margin-left: -50vw;
+    opacity: 0.82 !important;
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0, #000 16%, #000 52%, transparent 90%),
+        radial-gradient(ellipse 44% 80% at 50% 38%, #000 55%, transparent 100%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-image:
+        linear-gradient(to bottom, transparent 0, #000 16%, #000 52%, transparent 90%),
+        radial-gradient(ellipse 44% 80% at 50% 38%, #000 55%, transparent 100%) !important;
+    mask-composite: intersect !important;
+}
+/* a soft dark pool behind the headline so the wireframe never runs through
+   the letters at full strength */
+.mk .mk-hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 12%;
+    width: min(1100px, 92vw);
+    height: 52%;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(5, 7, 11, 0.5), rgba(5, 7, 11, 0.22) 60%, transparent);
+    pointer-events: none;
+}
+
 /* ------------------------------------------- 5g. no orphan cards in grids */
 /* 3-column card grids ending in 1 or 2 cards left a hole on the right. On a
    6-track grid the last two cards share a row 50/50, and a single leftover

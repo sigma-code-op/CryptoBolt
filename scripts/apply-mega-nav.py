@@ -18,7 +18,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "20261215"
-THEME_VERSION = "20261215"  # bump when css/theme.css or js/theme.js change
+THEME_VERSION = "20261215b"  # bump when css/theme.css or js/theme.js change
 
 # ---------------------------------------------------------------- icons (lucide, 24x24)
 ICONS = {

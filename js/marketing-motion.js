@@ -221,8 +221,11 @@
             camera.aspect = aspect;
             // Portrait screens: pull the camera back so the shape fits the narrow
             // width, and lift it toward the top of the hero (behind the headline).
-            camera.position.z = aspect < 1.2 ? Math.min(20, 8.2 / (0.828 * aspect)) : 9;
-            group.position.y = aspect < 1 ? 0.25 * 0.828 * camera.position.z : 0;
+            // Wide screens: pull back so the whole shape (about 60% of the hero height)
+            // fits, and lift it behind the headline; it used to fill the hero and get
+            // sliced flat by the nav bar.
+            camera.position.z = aspect < 1.2 ? Math.min(20, 8.2 / (0.828 * aspect)) : 14;
+            group.position.y = aspect < 1 ? 0.25 * 0.828 * camera.position.z : (aspect < 1.2 ? 0 : 1.9);
             camera.updateProjectionMatrix();
         }
         window.addEventListener('resize', resize, { passive: true });
