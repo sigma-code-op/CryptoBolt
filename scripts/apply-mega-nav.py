@@ -18,6 +18,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "20261205"
+THEME_VERSION = "20261214"  # bump when css/theme.css or js/theme.js change
 
 # ---------------------------------------------------------------- icons (lucide, 24x24)
 ICONS = {
@@ -255,6 +256,23 @@ def process(text):
     else:
         i = t.index("</body>")
         t = t[:i] + js + eol_at(t, i) + t[i:]
+
+    # Design system v2 (css/theme.css + js/theme.js) must load after every other
+    # stylesheet, so it goes last in <head>; the script goes right after mega-nav.js.
+    tcss = '<link rel="stylesheet" href="css/theme.css?v=%s">' % THEME_VERSION
+    tjs = '<script src="js/theme.js?v=%s" defer></script>' % THEME_VERSION
+    t = re.sub(r'[ \t]*<link rel="stylesheet" href="css/theme\.css[^"]*">\r?\n?', "", t)
+    if "</head>" in t:
+        i = t.index("</head>")
+        t = t[:i] + "    " + tcss + eol_at(t, i) + t[i:]
+    else:
+        i = t.index("<body")
+        t = t[:i] + tcss + eol_at(t, i) + t[i:]
+    if "js/theme.js" in t:
+        t = re.sub(r'<script src="js/theme\.js[^"]*" defer></script>', tjs, t)
+    else:
+        i = t.index(js) + len(js)
+        t = t[:i] + eol_at(t, i) + tjs + t[i:]
     return t
 
 

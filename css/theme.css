@@ -1,0 +1,792 @@
+/* ==========================================================================
+   CryptoBolt design system v2 (2026-12-14)
+   Loaded LAST on every marketing/content page (after mega-nav.css), so the
+   rules here win the cascade without having to fight file order. The few
+   !important flags below only exist to beat older !important rules in
+   styles.css (e.g. the global `h1 { font-size: ... !important }` that was
+   shrinking every page title to ~22px).
+   Inserted on every page by scripts/apply-mega-nav.py (npm run build:nav).
+   ========================================================================== */
+
+:root {
+    --th-bg: #05070b;
+    --th-ink: #0a0e14;
+    --th-ink-2: #0d121a;
+    --th-text: #eef2f6;
+    --th-body: #c3ccd6;
+    --th-dim: #8f9bab;
+    --th-line: rgba(150, 172, 194, 0.13);
+    --th-line-2: rgba(150, 172, 194, 0.22);
+    --th-green: #14d38a;
+    --th-green-2: #2ef0a8;
+    --th-cyan: #45d3ea;
+    --th-violet: #8f7dff;
+    --th-amber: #ffb547;
+    --th-grad: linear-gradient(110deg, #14d38a 0%, #45d3ea 55%, #8f7dff 100%);
+    --th-card: linear-gradient(180deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.014) 100%);
+    --th-card-solid: linear-gradient(180deg, #0e131b 0%, #0a0e14 100%);
+    --th-edge: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --th-depth: 0 30px 70px -38px rgba(0, 0, 0, 0.85);
+    --th-glow: 0 0 0 1px rgba(20, 211, 138, 0.28), 0 24px 60px -30px rgba(20, 211, 138, 0.45);
+    --th-r: 18px;
+    --th-r-sm: 12px;
+    --th-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --th-display: 'Space Grotesk', 'Space Grotesk Fallback', 'Inter', 'Inter Fallback', system-ui, sans-serif;
+
+    /* re-point the older marketing tokens so every component that already
+       uses them (hundreds of rules) picks up the new palette */
+    --mk-bg: var(--th-bg);
+    --mk-line: var(--th-line);
+    --mk-line-hi: var(--th-line-2);
+    --mk-text: var(--th-text);
+    --mk-text-dim: var(--th-dim);
+    --mk-surface: rgba(255, 255, 255, 0.034);
+    --mk-surface-strong: #10151d;
+    --mk-radius: 16px;
+    --mk-radius-lg: 22px;
+}
+
+/* --------------------------------------------------------------- canvas */
+html { background: var(--th-bg); }
+body.mk { background: var(--th-bg); color: var(--th-text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+.mk ::selection { background: rgba(20, 211, 138, 0.32); color: #fff; }
+
+.mk-field {
+    background:
+        radial-gradient(900px 520px at 8% -8%, rgba(20, 211, 138, 0.13), transparent 60%),
+        radial-gradient(820px 520px at 92% -4%, rgba(69, 211, 234, 0.10), transparent 58%),
+        radial-gradient(1100px 700px at 50% 118%, rgba(143, 125, 255, 0.07), transparent 60%),
+        var(--th-bg) !important;
+}
+.mk-field::after {
+    opacity: 1 !important;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px) !important;
+    background-size: 56px 56px !important;
+    -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 0%, transparent 75%);
+}
+
+/* thin, dark scrollbars that match the page */
+.mk { scrollbar-color: rgba(150, 172, 194, 0.28) transparent; }
+.mk ::-webkit-scrollbar { width: 10px; height: 10px; }
+.mk ::-webkit-scrollbar-thumb { background: rgba(150, 172, 194, 0.22); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+.mk ::-webkit-scrollbar-thumb:hover { background-color: rgba(150, 172, 194, 0.36); }
+.mk ::-webkit-scrollbar-track { background: transparent; }
+
+.mk :focus-visible { outline: 2px solid var(--th-cyan); outline-offset: 3px; border-radius: 6px; }
+
+/* ----------------------------------------------------------- typography */
+.mk h1, .mk h2, .mk h3, .mk .mk-section-head h2 { font-family: var(--th-display); }
+.mk h2, .mk h3 { letter-spacing: -0.022em; }
+
+.th-grad-text,
+.mk .mk-grad,
+.mk .mk-gradient-text {
+    background: var(--th-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ------------------------------------------------------------------ nav */
+.mk-nav {
+    background: rgba(5, 7, 11, 0.72) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    border-bottom: 1px solid transparent !important;
+    box-shadow: none;
+}
+.mk-nav::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(20, 211, 138, 0.35) 22%, rgba(69, 211, 234, 0.25) 60%, transparent);
+    pointer-events: none;
+}
+.mk-logo { font-family: var(--th-display); letter-spacing: -0.02em; }
+.mk-logo-mark { box-shadow: 0 0 0 1px rgba(20, 211, 138, 0.35), 0 6px 18px -6px rgba(20, 211, 138, 0.7); }
+
+/* -------------------------------------------------------------- buttons */
+.mk .mk-btn {
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    transition: transform 0.2s var(--th-ease), box-shadow 0.2s var(--th-ease), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+.mk .mk-btn-primary {
+    background: linear-gradient(135deg, #2ef0a8 0%, #14d38a 48%, #10bfa3 100%);
+    color: #03130c;
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 10px 28px -12px rgba(20, 211, 138, 0.75);
+}
+.mk .mk-btn-primary:hover {
+    filter: brightness(1.05) saturate(1.05);
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 16px 36px -12px rgba(20, 211, 138, 0.85);
+}
+.mk .mk-btn-primary:active { transform: translateY(0); }
+.mk .mk-btn-ghost {
+    color: #dfe6ed;
+    background: rgba(255, 255, 255, 0.035);
+    border-color: var(--th-line-2);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+.mk .mk-btn-ghost:hover { color: #fff; border-color: rgba(20, 211, 138, 0.45); background: rgba(20, 211, 138, 0.07); transform: translateY(-1px); }
+
+/* -------------------------------------------------------------- eyebrow */
+.mk .mk-eyebrow {
+    display: inline-flex !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    white-space: nowrap;
+    padding: 6px 12px 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(20, 211, 138, 0.26);
+    background: linear-gradient(90deg, rgba(20, 211, 138, 0.12), rgba(20, 211, 138, 0.03));
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #6ff0bd;
+    line-height: 1.2;
+    width: fit-content;
+}
+.mk .mk-eyebrow::before { box-shadow: 0 0 0 3px rgba(20, 211, 138, 0.18), 0 0 10px rgba(20, 211, 138, 0.9); }
+.mk .mk-eyebrow a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; }
+@media (pointer: coarse) { .mk .mk-eyebrow:has(> a) { padding-top: 0; padding-bottom: 0; } }
+.mk .mk-eyebrow-purple { color: #c4b8ff; border-color: rgba(143, 125, 255, 0.3); background: linear-gradient(90deg, rgba(143, 125, 255, 0.14), rgba(143, 125, 255, 0.03)); }
+
+/* ----------------------------------------------------- inner page hero */
+main > .mk-fhero,
+header.mk-fhero {
+    position: relative;
+    isolation: isolate;
+    padding-top: clamp(48px, 8vw, 104px) !important;
+    padding-bottom: clamp(30px, 4vw, 44px) !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+}
+header.mk-fhero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: calc(var(--cb-gut, 24px) - 120px);
+    top: 10px;
+    width: min(760px, 90vw);
+    height: 340px;
+    background:
+        radial-gradient(closest-side at 30% 45%, rgba(20, 211, 138, 0.16), transparent),
+        radial-gradient(closest-side at 70% 55%, rgba(69, 211, 234, 0.09), transparent);
+    filter: blur(10px);
+    pointer-events: none;
+}
+header.mk-fhero .mk-eyebrow { margin-bottom: 20px; }
+.mk header.mk-fhero h1 {
+    font-family: var(--th-display);
+    font-size: clamp(34px, 4.6vw, 60px) !important;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.038em !important;
+    max-width: 920px;
+    margin: 0 0 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #b8c4d1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-wrap: balance;
+    padding-bottom: 0.06em;
+}
+header.mk-fhero p {
+    font-size: clamp(16px, 1.4vw, 18.5px);
+    line-height: 1.6;
+    color: #a3afbd;
+    max-width: 700px;
+    text-wrap: pretty;
+}
+/* the old header line sat 1px tall across the column; now a soft gradient rule */
+header.mk-fhero {
+    background-image: linear-gradient(90deg, rgba(20, 211, 138, 0.45), rgba(69, 211, 234, 0.22) 30%, rgba(150, 172, 194, 0.12) 60%, transparent) !important;
+}
+/* the block right after the hero used to start 80-130px lower than needed */
+main > .mk-fhero + .mk-section,
+main > .mk-fhero + .mk-article,
+main > .mk-fhero + section,
+main > .mk-fhero + .eg2,
+main > .mk-fhero + .lc-meta + .mk-section { padding-top: clamp(32px, 4vw, 48px) !important; }
+
+/* --------------------------------------------------------------- landing */
+.mk .mk-hero h1 {
+    font-family: var(--th-display);
+    font-size: clamp(34px, 4.9vw, 66px) !important;
+    font-weight: 700;
+    line-height: 1.03;
+    letter-spacing: -0.042em !important;
+    max-width: 1060px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.mk .mk-hero h1 .mk-accent,
+.mk .mk-hero h1 em,
+.mk .mk-hero h1 span[class*="green"],
+.mk .mk-hero h1 .mk-hero-accent {
+    background: var(--th-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-style: normal;
+}
+.mk .mk-hero > p,
+.mk .mk-hero .mk-hero-sub { font-size: clamp(16px, 1.5vw, 19px); color: #a7b2bf; line-height: 1.6; }
+
+/* -------------------------------------------------------- section heads */
+.mk .mk-section-head h2 {
+    font-size: clamp(28px, 3.8vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    background: linear-gradient(180deg, #fff 40%, #b9c5d2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.06em;
+}
+.mk .mk-section-head p { font-size: 16px; color: #9aa6b4; text-wrap: pretty; }
+.mk-section { scroll-margin-top: 90px; }
+
+/* ---------------------------------------------------------------- cards */
+.mk .mk-card,
+.mk .px-card,
+.mk .eg2-card,
+.mk .mk-step,
+.mk .mk-coin-stat,
+.mk .mk-compare-col,
+.mk .tr-box,
+.mk .cb-quiz,
+.mk .cb-myth {
+    border: 1px solid var(--th-line) !important;
+    border-radius: var(--th-r);
+    background: var(--th-card);
+    box-shadow: var(--th-edge), var(--th-depth);
+}
+.mk a.mk-card:hover,
+.mk .mk-card:hover {
+    border-color: rgba(20, 211, 138, 0.32) !important;
+    box-shadow: var(--th-edge), var(--th-glow);
+    transform: translateY(-3px);
+}
+.mk .mk-card-icon {
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 20px -10px rgba(0, 0, 0, 0.8);
+}
+.mk .mk-card h3 { font-size: 17px; letter-spacing: -0.015em; }
+.mk .mk-card p { color: #9ba7b5; line-height: 1.6; }
+
+.mk .eg2-in {
+    border: 1px solid var(--th-line);
+    border-radius: 24px;
+    background:
+        radial-gradient(600px 240px at 0% 0%, rgba(20, 211, 138, 0.08), transparent 70%),
+        var(--th-card);
+    box-shadow: var(--th-edge), var(--th-depth);
+}
+.mk .eg2-card b { background: var(--th-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ------------------------------------------------- calculators (lc-*) */
+.mk .lc-calc {
+    border: 1px solid transparent !important;
+    border-radius: 22px !important;
+    background:
+        linear-gradient(180deg, #0f151d, #0a0e14) padding-box,
+        linear-gradient(150deg, rgba(20, 211, 138, 0.55), rgba(69, 211, 234, 0.18) 38%, rgba(150, 172, 194, 0.10) 70%, rgba(143, 125, 255, 0.25)) border-box !important;
+    box-shadow: var(--th-edge), 0 40px 90px -45px rgba(20, 211, 138, 0.35), var(--th-depth) !important;
+    padding: clamp(18px, 2.6vw, 28px) !important;
+}
+.mk .lc-toggle {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--th-line);
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+}
+.mk .lc-toggle button {
+    border-radius: 10px !important;
+    border: 0 !important;
+    min-height: 42px;
+    font-weight: 600;
+    color: var(--th-dim);
+    background: transparent !important;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.mk .lc-toggle button.active,
+.mk .lc-toggle button[aria-pressed="true"] {
+    color: #03130c !important;
+    background: linear-gradient(135deg, #2ef0a8, #14d38a) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px -10px rgba(20, 211, 138, 0.8);
+}
+.mk .lc-toggle button:not(.active):not([aria-pressed="true"]):hover { color: #fff; background: rgba(255, 255, 255, 0.05) !important; }
+.mk .lc-field label,
+.mk .cc-field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #9aa7b6;
+}
+.mk .lc-result {
+    border-radius: 16px !important;
+    border: 1px solid rgba(20, 211, 138, 0.25) !important;
+    background:
+        radial-gradient(420px 140px at 50% 0%, rgba(20, 211, 138, 0.16), transparent 75%),
+        rgba(0, 0, 0, 0.28) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.mk .lc-price {
+    font-size: clamp(30px, 4vw, 44px) !important;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 32px rgba(20, 211, 138, 0.45);
+}
+.mk .lc-stat {
+    border-radius: 14px;
+    border: 1px solid var(--th-line);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* ---------------------------------------------------------------- forms */
+.mk main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),
+.mk main select,
+.mk main textarea {
+    background-color: rgba(3, 6, 10, 0.62);
+    border: 1px solid var(--th-line-2);
+    border-radius: 12px;
+    color: var(--th-text);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.mk main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),
+.mk main select { min-height: 46px; font-size: 15px; }
+.mk main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover,
+.mk main select:hover,
+.mk main textarea:hover { border-color: rgba(150, 172, 194, 0.34); }
+.mk main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+.mk main select:focus,
+.mk main textarea:focus {
+    outline: none;
+    border-color: rgba(20, 211, 138, 0.7);
+    background-color: rgba(3, 6, 10, 0.85);
+    box-shadow: 0 0 0 4px rgba(20, 211, 138, 0.14);
+}
+.mk main input::placeholder,
+.mk main textarea::placeholder { color: #6f7b89; }
+.mk main input[type="range"] { accent-color: var(--th-green); }
+.mk main input[type="checkbox"],
+.mk main input[type="radio"] { accent-color: var(--th-green); }
+
+/* --------------------------------------------------------------- prose */
+main > .mk-article { padding-bottom: 56px; }.mk .mk-article > p,
+.mk .cb-longform > p,
+.mk .mk-article > ul > li,
+.mk .cb-longform > ul > li,
+.mk .mk-article > ol > li,
+.mk .cb-longform > ol > li {
+    font-size: 16.5px;
+    line-height: 1.8;
+    color: var(--th-body);
+}.mk .mk-article > p,
+.mk .cb-longform > p { margin-bottom: 20px; }
+.mk .mk-article strong { color: #f3f6f9; font-weight: 650; }.mk .mk-article > h2,
+.mk .cb-longform > h2 {
+    font-size: clamp(24px, 2.5vw, 32px) !important;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    margin: 2.2em 0 0.65em !important;
+    color: #f6f8fa;
+    text-wrap: balance;
+}.mk .mk-article > h2::before,
+.mk .cb-longform > h2::before {
+    content: "";
+    display: block;
+    width: 34px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--th-grad);
+    margin-bottom: 16px;
+    box-shadow: 0 0 14px rgba(20, 211, 138, 0.5);
+}.mk .mk-article > h2:first-child,
+.mk .cb-longform > h2:first-child { margin-top: 0.4em !important; }.mk .mk-article > h3,
+.mk .cb-longform > h3 { font-size: 19px; letter-spacing: -0.015em; color: #eef2f6; margin: 1.9em 0 0.6em; }.mk .mk-article > ul,
+.mk .cb-longform > ul,
+.mk .mk-article > ol,
+.mk .cb-longform > ol { padding-left: 24px; margin-bottom: 22px; }.mk .mk-article > ul > li,
+.mk .cb-longform > ul > li { padding-left: 4px; margin-bottom: 9px; }.mk .mk-article > ul > li::marker,
+.mk .cb-longform > ul > li::marker { color: var(--th-green); font-size: 1.05em; }.mk .mk-article > ol > li::marker,
+.mk .cb-longform > ol > li::marker { color: var(--th-cyan); font-family: var(--th-display); font-weight: 700; }
+.mk .mk-article a:not([class]) { color: #6fe3f2; text-decoration-color: rgba(111, 227, 242, 0.45); text-underline-offset: 3px; }
+.mk .mk-article a:not([class]):hover { color: #a8f2fb; text-decoration-color: currentColor; }.mk .mk-article > blockquote,
+.mk .cb-longform > blockquote {
+    margin: 28px 0;
+    padding: 18px 22px;
+    border-left: 3px solid var(--th-green);
+    border-radius: 0 14px 14px 0;
+    background: linear-gradient(90deg, rgba(20, 211, 138, 0.08), transparent);
+    color: #dde5ec;
+    font-size: 17px;
+    line-height: 1.7;
+}
+.mk .mk-article code,
+.mk .mk-article kbd {
+    font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace;
+    font-size: 0.88em;
+    padding: 0.15em 0.4em;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--th-line);
+    color: #e6edf3;
+}.mk .mk-article > hr,
+.mk .cb-longform > hr,
+.mk .mk-article-divider { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--th-line-2), transparent); margin: 48px 0; }
+.mk .mk-article img,
+.mk .mk-figure img { border-radius: 16px; }
+.mk .mk-figure figcaption,
+.mk .mk-article figcaption { color: #8794a3; font-size: 13.5px; line-height: 1.55; margin-top: 10px; }
+.mk .tr-byline { font-size: 13.5px; color: #8f9bab; }
+.mk .tr-byline a { color: #dfe6ed; }
+
+/* callouts keep their colour coding, just softer and rounder */
+.mk .mk-callout {
+    border-radius: 16px !important;
+    padding: 18px 20px !important;
+    box-shadow: var(--th-edge);
+    line-height: 1.7;
+}
+
+/* "At a glance" + "Try the numbers" boxes */
+.mk .cb-glance {
+    border: 1px solid transparent !important;
+    border-radius: 20px !important;
+    background:
+        linear-gradient(180deg, #0f151d, #0b1017) padding-box,
+        linear-gradient(150deg, rgba(20, 211, 138, 0.45), rgba(150, 172, 194, 0.12) 45%, rgba(69, 211, 234, 0.25)) border-box !important;
+    box-shadow: var(--th-edge), var(--th-depth);
+}
+.mk .cb-glance-title { font-size: 15px !important; letter-spacing: 0.02em; text-transform: uppercase; color: #6ff0bd !important; }
+.mk .cb-facts > div {
+    border-radius: 14px !important;
+    border: 1px solid var(--th-line) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+.mk .cb-facts dt { font-family: var(--th-display); letter-spacing: -0.02em; }
+.mk .cb-toc a {
+    border-radius: 999px !important;
+    border: 1px solid var(--th-line) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.mk .cb-toc a:hover { border-color: rgba(20, 211, 138, 0.45) !important; color: #fff !important; background: rgba(20, 211, 138, 0.08) !important; }
+.mk .cb-widget { border-radius: 20px !important; box-shadow: var(--th-edge), var(--th-depth); }
+
+/* ---------------------------------------------------------------- tables */
+.mk .mk-table-wrap,
+.mk .lc-tbl-wrap,
+.mk .cb-table-wrap {
+    border: 1px solid var(--th-line) !important;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.018);
+    overflow-x: auto;
+    box-shadow: var(--th-edge);
+}.mk .mk-table-wrap table,
+.mk .lc-tbl-wrap table,
+.mk .cb-table-wrap table,
+.mk .mk-article > table,
+.mk .cb-longform > table { border-collapse: separate; border-spacing: 0; width: 100%; }.mk .mk-table-wrap th,
+.mk .lc-tbl-wrap th,
+.mk .cb-table-wrap th,
+.mk .mk-article > table th,
+.mk .cb-longform > table th {
+    background: rgba(255, 255, 255, 0.045) !important;
+    color: #aab6c4 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--th-line-2) !important;
+}
+.mk .mk-table-wrap tbody tr:nth-child(even) td,
+.mk .lc-tbl-wrap tbody tr:nth-child(even) td,
+.mk .cb-table-wrap tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.016); }
+.mk .mk-table-wrap tbody tr:hover td,
+.mk .lc-tbl-wrap tbody tr:hover td,
+.mk .cb-table-wrap tbody tr:hover td { background: rgba(20, 211, 138, 0.05); }
+.mk .mk-table-wrap td,
+.mk .lc-tbl-wrap td,
+.mk .cb-table-wrap td { border-bottom: 1px solid var(--th-line) !important; }
+.mk .mk-table-wrap tr:last-child td,
+.mk .lc-tbl-wrap tr:last-child td,
+.mk .cb-table-wrap tr:last-child td { border-bottom: 0 !important; }
+
+/* ------------------------------------------------------------ blog cards */
+.mk .mk-blog-card {
+    border: 1px solid var(--th-line) !important;
+    border-radius: 20px !important;
+    background: var(--th-card-solid) !important;
+    box-shadow: var(--th-edge), var(--th-depth);
+    overflow: hidden;
+    transition: transform 0.25s var(--th-ease), border-color 0.25s ease, box-shadow 0.25s var(--th-ease);
+}
+.mk .mk-blog-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(20, 211, 138, 0.35) !important;
+    box-shadow: var(--th-edge), var(--th-glow);
+}
+.mk .mk-blog-cover { overflow: hidden; }
+.mk .mk-blog-cover-img { transition: transform 0.6s var(--th-ease); }
+.mk .mk-blog-card:hover .mk-blog-cover-img { transform: scale(1.045); }
+.mk .mk-blog-body h3 { font-family: var(--th-display); letter-spacing: -0.015em; line-height: 1.3; }
+.mk .mk-blog-read { color: var(--th-green); font-weight: 600; }
+.mk .mk-blog-card:hover .mk-blog-read { color: var(--th-green-2); }
+
+/* -------------------------------------------------------------- glossary */
+/* home.css gives entries no side padding and a divider line, and pulls the
+   linked (:target) entry 12px outward; as cards they need inner padding,
+   a gap between them and no outward pull. */
+.mk .mk-gloss-item,
+.mk .mk-gloss-item:target {
+    margin: 0 0 12px !important;
+    padding: 18px 22px 16px !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--th-line) !important;
+    background: var(--th-card) !important;
+    box-shadow: var(--th-edge);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.mk .mk-gloss-item:last-child { margin-bottom: 0 !important; }
+.mk .mk-gloss-item:hover { border-color: rgba(150, 172, 194, 0.26) !important; }
+.mk .mk-gloss-item:target {
+    border-color: rgba(20, 211, 138, 0.5) !important;
+    background: linear-gradient(180deg, rgba(20, 211, 138, 0.09), rgba(20, 211, 138, 0.02)) !important;
+    box-shadow: var(--th-edge), 0 0 0 3px rgba(20, 211, 138, 0.1);
+}
+.mk .mk-gloss-item dd p:last-child { margin-bottom: 0; }
+@media (max-width: 640px) {
+    .mk .mk-gloss-item,
+    .mk .mk-gloss-item:target { padding: 16px 16px 14px !important; }
+}
+.mk .mk-gloss-letter { font-family: var(--th-display); background: var(--th-grad); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+
+/* ------------------------------------------------------------ chips/pills */
+.mk .px-chip,
+.mk .mk-chip,
+.mk .mk-pill {
+    border-radius: 999px !important;
+    border: 1px solid var(--th-line-2) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.mk .px-chip:hover { border-color: rgba(20, 211, 138, 0.45) !important; color: #fff !important; }
+.mk .px-chip.is-active,
+.mk .px-chip[aria-pressed="true"],
+.mk .px-chip.active {
+    background: linear-gradient(135deg, rgba(46, 240, 168, 0.22), rgba(20, 211, 138, 0.12)) !important;
+    border-color: rgba(20, 211, 138, 0.6) !important;
+    color: #bff7e0 !important;
+}
+
+/* ---------------------------------------------------------------- videos */
+.mk .cb-video-frame,
+.mk .cb-video video { border-radius: 20px !important; box-shadow: 0 0 0 1px var(--th-line), var(--th-depth); }
+
+/* ---------------------------------------------------------------- course */
+.mk .cc-side-box,
+.mk .cc-quiz,
+.mk .cc-try,
+.mk .cc-take {
+    border-radius: 18px !important;
+    border-color: var(--th-line) !important;
+    box-shadow: var(--th-edge), var(--th-depth);
+}
+.mk .cc-bar { border-radius: 999px; overflow: hidden; }
+
+/* ---------------------------------------------------------------- footer */
+.mk .mk-footer {
+    position: relative;
+    border-top: 0 !important;
+    margin-top: 40px;
+    background:
+        radial-gradient(800px 260px at 15% 0%, rgba(20, 211, 138, 0.07), transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0.03));
+}
+.mk .mk-footer::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(20, 211, 138, 0.4) 25%, rgba(69, 211, 234, 0.25) 60%, transparent);
+}
+.mk .mk-footer-col .mk-footer-title,
+.mk .mk-footer-col h4 { color: #7f8b9a; letter-spacing: 0.09em; }
+.mk .mk-footer-col a { opacity: 1; color: #b9c3ce; transition: color 0.15s ease, transform 0.15s ease; }
+.mk .mk-footer-col a:hover { color: var(--th-green-2); transform: translateX(2px); }
+.mk .mk-footer-social a { border-radius: 11px; background: rgba(255, 255, 255, 0.03); }
+.mk .mk-footer-bottom { border-top-color: var(--th-line) !important; }
+
+/* ===================================================== "On this page" rail
+   Built by js/theme.js on long pages. Fixed to the right of the reading
+   column on wide screens; hidden while the hero or footer is on screen. */
+.th-rail {
+    position: fixed;
+    top: 104px;
+    z-index: 20;
+    width: 268px;
+    left: calc(50% + (var(--cb-col, 1180px) / 2) - var(--cb-gut, 48px) - 268px);
+    max-height: calc(100vh - 140px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s var(--th-ease), visibility 0s linear 0.3s;
+}
+.th-rail.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s ease, transform 0.3s var(--th-ease), visibility 0s; }
+.th-rail-box {
+    border: 1px solid var(--th-line);
+    border-radius: 18px;
+    background: rgba(10, 14, 20, 0.78);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--th-edge), var(--th-depth);
+    padding: 16px 10px 12px 16px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.th-rail-h { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7f8b9a; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; padding-right: 6px; }
+.th-rail-pct { font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace; letter-spacing: 0; color: #6ff0bd; }
+.th-rail-bar { height: 2px; border-radius: 2px; background: var(--th-line); margin: 0 6px 10px 0; overflow: hidden; }
+.th-rail-bar i { display: block; height: 100%; width: 0; background: var(--th-grad); transition: width 0.15s linear; }
+.th-rail ol { list-style: none; margin: 0; padding: 0 6px 0 0; overflow-y: auto; min-height: 0; }
+.th-rail li { margin: 0; }
+.th-rail ol a {
+    display: block;
+    position: relative;
+    padding: 6px 8px 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #93a0af;
+    text-decoration: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+.th-rail ol a::before {
+    content: "";
+    position: absolute;
+    left: 4px; top: 50%;
+    width: 4px; height: 4px;
+    margin-top: -2px;
+    border-radius: 50%;
+    background: rgba(150, 172, 194, 0.35);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, height 0.15s ease;
+}
+.th-rail ol a:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+.th-rail ol a.is-active { color: #fff; background: rgba(20, 211, 138, 0.08); }
+.th-rail ol a.is-active::before { background: var(--th-green); box-shadow: 0 0 8px rgba(20, 211, 138, 0.9); height: 14px; margin-top: -7px; border-radius: 3px; }
+.th-rail-cta {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 18px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(160deg, rgba(14, 22, 28, 0.95), rgba(9, 13, 19, 0.95)) padding-box,
+        linear-gradient(150deg, rgba(20, 211, 138, 0.55), rgba(69, 211, 234, 0.15) 50%, rgba(143, 125, 255, 0.35)) border-box;
+    box-shadow: var(--th-depth);
+    transition: transform 0.2s var(--th-ease), box-shadow 0.2s var(--th-ease);
+}
+.th-rail-cta:hover { transform: translateY(-2px); box-shadow: var(--th-glow); }
+.th-rail-cta b { display: block; font-family: var(--th-display); font-size: 15px; color: #fff; letter-spacing: -0.01em; margin-bottom: 4px; }
+.th-rail-cta span { display: block; font-size: 12.5px; color: #93a0af; line-height: 1.45; }
+.th-rail-cta em { display: inline-block; margin-top: 10px; font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--th-green-2); }
+@media (max-width: 1239px) { .th-rail { display: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+    .th-rail, .th-rail-bar i, .mk .mk-blog-card, .mk .mk-blog-cover-img, .mk .mk-btn { transition: none !important; }
+}
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width: 640px) {
+    .mk header.mk-fhero h1 { font-size: clamp(30px, 8.6vw, 40px) !important; letter-spacing: -0.03em !important; }
+    header.mk-fhero p { font-size: 16px; }
+    header.mk-fhero::before { height: 260px; left: -80px; }.mk .mk-article > p,
+.mk .cb-longform > p,
+.mk .mk-article > ul > li,
+.mk .cb-longform > ul > li,
+.mk .mk-article > ol > li,
+.mk .cb-longform > ol > li { font-size: 16px; line-height: 1.75; }.mk .mk-article > h2,
+.mk .cb-longform > h2 { margin-top: 1.9em !important; }
+    .mk .lc-calc { border-radius: 18px !important; }
+    .mk .mk-card,
+    .mk .px-card,
+    .mk .eg2-card { border-radius: 16px; }
+    .mk .mk-hero h1 { letter-spacing: -0.035em !important; }
+}
+
+/* ------------------------------------------------- rhythm between blocks */
+main > .mk-section:has(> .lc-calc) { padding-bottom: clamp(24px, 3vw, 40px) !important; }
+main > .mk-section + .mk-article,
+main > .mk-section + .lc-meta + .mk-article { padding-top: clamp(16px, 2vw, 28px) !important; }
+.mk .cb-longform { margin-top: 8px; }
+.mk .cb-longform > h2:first-child { margin-top: 2.2em !important; }
+/* pages with the rail: keep calculators and article widgets inside the reading
+   column so they never run under it */
+@media (min-width: 1240px) {
+    body.th-has-rail main .lc-calc,
+    body.th-has-rail main > .mk-section > .lc-calc { max-width: 760px; }
+    body.th-has-rail main > .mk-article > *,
+    body.th-has-rail main .cb-longform > * { max-width: 760px; }
+}
+
+/* video watch pages and course lessons have their own headers; give their
+   titles the same display treatment as the shared page hero */
+.mk .cb-video > h1,
+.mk .cc-head h1 {
+    font-family: var(--th-display);
+    font-size: clamp(30px, 3.8vw, 48px) !important;
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.035em !important;
+    margin: 12px 0 14px;
+    background: linear-gradient(180deg, #fff 45%, #b8c4d1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-wrap: balance;
+    padding-bottom: 0.06em;
+}
+.mk .cb-video > h1 + p,
+.mk .cc-goal { font-size: 17px; color: #a3afbd; line-height: 1.6; }
+.mk .cb-crumbs,
+.mk .cc-crumbs { font-size: 13px; color: #7f8b9a; padding-top: 28px; }
+.mk .cb-crumbs a,
+.mk .cc-crumbs a { color: #b9c3ce; text-decoration: none; }
+.mk .cb-crumbs a:hover,
+.mk .cc-crumbs a:hover { color: var(--th-green-2); }
+.mk .cc-kicker { color: #6ff0bd; font-weight: 600; font-size: 13px; letter-spacing: 0.01em; }
+.mk .cc-side-list a[aria-current="page"] { background: rgba(20, 211, 138, 0.1); border-radius: 10px; }
+
+/* ---------------------------------------------- ebook page fixes (12-15) */
+/* phones: this block was meant to be unboxed (mega-nav.css), the card look
+   above put a border back with no padding; restore that and add room below */
+@media (max-width: 640px) {
+    .mk .eg2-in { border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0; }
+    .mk .eg2 { padding-bottom: 36px; }
+    .mk .eg2-try { border-radius: 16px; }
+}
+.mk .eg2 { padding-bottom: clamp(36px, 4vw, 48px); }
+/* "44% OFF" stuck 8px out of the cover with a flat right side and looked cut
+   off; now a pill inside the cover like the "PDF EBOOK" badge */
+.mk .eb-cover .ny-corner {
+    right: 12px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 6px 16px -6px rgba(255, 181, 71, 0.6);
+}
