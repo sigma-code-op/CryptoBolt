@@ -147,6 +147,7 @@
     function closeSheet(refocus) {
         if (!sheet || !burger) return;
         sheet.classList.remove('is-open');
+        document.documentElement.classList.remove('mn-sheet-open');
         burger.setAttribute('aria-expanded', 'false');
         if (refocus) burger.focus();
     }
@@ -155,6 +156,8 @@
             var willOpen = !sheet.classList.contains('is-open');
             if (willOpen) setNavHeight();
             sheet.classList.toggle('is-open', willOpen);
+            // the sheet now fills the screen, so stop the page scrolling under it
+            document.documentElement.classList.toggle('mn-sheet-open', willOpen);
             burger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         });
         Array.prototype.slice.call(sheet.querySelectorAll('.mn-acc-btn')).forEach(function (btn) {

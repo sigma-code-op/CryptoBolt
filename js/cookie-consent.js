@@ -48,27 +48,35 @@
     if (document.getElementById('cw-cookie-consent-styles')) return;
     var style = document.createElement('style');
     style.id = 'cw-cookie-consent-styles';
+    // Floating card (bottom-left on wide screens, inset sheet on phones) instead of a
+    // full-width bar, so it covers less of the page while still being easy to answer.
     style.textContent = [
-      '.cw-cc-banner{position:fixed;left:0;right:0;bottom:0;z-index:9999;',
-      'background:#11131a;border-top:1px solid #21242f;',
-      'box-shadow:0 -8px 30px rgba(0,0,0,.45);',
-      'padding:14px 16px;font-family:Inter,system-ui,sans-serif;',
-      'transform:translateY(100%);transition:transform .35s cubic-bezier(0.16,1,0.3,1);}',
-      '.cw-cc-banner.cw-cc-visible{transform:translateY(0);}',
-      '.cw-cc-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;',
-      'align-items:center;gap:14px;justify-content:space-between;}',
-      '.cw-cc-text{flex:1 1 320px;min-width:0;color:#c3c8d4;font-size:12.5px;line-height:1.5;}',
-      '.cw-cc-text a{color:#4fd8e8;text-decoration:underline;text-underline-offset:2px;}',
-      '.cw-cc-text a:hover{text-decoration:underline;}',
-      '.cw-cc-actions{display:flex;gap:8px;flex-shrink:0;}',
-      '.cw-cc-btn{font-size:12px;font-weight:600;padding:8px 16px;border-radius:8px;',
-      'cursor:pointer;border:1px solid #21242f;background:#151822;color:#e9ebf1;',
-      'transition:border-color .15s,background .15s;white-space:nowrap;}',
-      '.cw-cc-btn:hover{border-color:#2d3140;background:#191c27;}',
-      '.cw-cc-btn-accept{background:#14d38a;border-color:#14d38a;color:#04140d;}',
-      '.cw-cc-btn-accept:hover{background:#0f9c67;border-color:#0f9c67;}',
-      '@media (max-width:640px){.cw-cc-inner{flex-direction:column;align-items:stretch;}',
-      '.cw-cc-text{flex:0 0 auto;}.cw-cc-actions{justify-content:stretch;}.cw-cc-btn{flex:1;text-align:center;}}',
+      '.cw-cc-banner{position:fixed;left:20px;bottom:20px;z-index:9999;width:min(440px,calc(100vw - 40px));',
+      'box-sizing:border-box;padding:18px 18px 16px;border-radius:18px;border:1px solid transparent;',
+      'background:linear-gradient(180deg,#10161e,#0a0e14) padding-box,',
+      'linear-gradient(150deg,rgba(20,211,138,.5),rgba(150,172,194,.14) 45%,rgba(143,125,255,.35)) border-box;',
+      'box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 70px -20px rgba(0,0,0,.85);',
+      'font-family:Inter,system-ui,sans-serif;opacity:0;transform:translateY(16px);',
+      'transition:transform .4s cubic-bezier(0.16,1,0.3,1),opacity .3s ease;}',
+      '.cw-cc-banner.cw-cc-visible{opacity:1;transform:translateY(0);}',
+      '.cw-cc-inner{display:flex;flex-direction:column;gap:14px;}',
+      '.cw-cc-text{margin:0;color:#c3ccd6;font-size:13px;line-height:1.55;}',
+      '.cw-cc-text:before{content:"Your privacy";display:block;margin-bottom:4px;color:#f3f6f9;',
+      'font:700 14.5px/1.3 "Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.01em;}',
+      '.cw-cc-text a{color:#6fe3f2;text-decoration:underline;text-underline-offset:2px;}',
+      '.cw-cc-actions{display:flex;gap:8px;}',
+      '.cw-cc-btn{flex:1;min-height:42px;font:600 13.5px/1 Inter,system-ui,sans-serif;padding:0 16px;border-radius:11px;',
+      'cursor:pointer;border:1px solid rgba(150,172,194,.24);background:rgba(255,255,255,.04);color:#e9eef3;',
+      'transition:border-color .15s,background .15s,filter .15s;white-space:nowrap;}',
+      '.cw-cc-btn:hover{border-color:rgba(150,172,194,.4);background:rgba(255,255,255,.07);}',
+      '.cw-cc-btn:focus-visible{outline:2px solid #45d3ea;outline-offset:2px;}',
+      '.cw-cc-btn-accept{background:linear-gradient(135deg,#2ef0a8,#14d38a);border-color:transparent;color:#03130c;',
+      'box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -10px rgba(20,211,138,.8);}',
+      '.cw-cc-btn-accept:hover{background:linear-gradient(135deg,#2ef0a8,#14d38a);border-color:transparent;filter:brightness(1.06);}',
+      '@media (max-width:640px){.cw-cc-banner{left:10px;right:10px;width:auto;',
+      'bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:14px 14px 12px;border-radius:16px;}',
+      '.cw-cc-text{font-size:12.5px;}.cw-cc-text:before{font-size:14px;}}',
+      '@media (prefers-reduced-motion:reduce){.cw-cc-banner{transition:none;}}',
     ].join('');
     document.head.appendChild(style);
   }
@@ -95,6 +103,21 @@
       '</div>';
 
     document.body.appendChild(banner);
+
+    // Keep the card above fixed bottom bars (app tab bar, ebook buy bar) on phones.
+    try {
+      var lift = 0;
+      Array.prototype.forEach.call(document.querySelectorAll('body > nav, body > div, body > aside, main > div'), function (bar) {
+        if (bar === banner) return;
+        var r = bar.getBoundingClientRect();
+        // a full-width bar pinned to the bottom edge, not a floating chip or overlay
+        if (getComputedStyle(bar).position === 'fixed' && r.height > 0 && r.height < 120 &&
+            r.width >= window.innerWidth * 0.9 && Math.abs(r.bottom - window.innerHeight) < 2) {
+          lift = Math.max(lift, window.innerHeight - r.top);
+        }
+      });
+      if (lift > 0) banner.style.bottom = 'calc(' + Math.round(lift + 10) + 'px + env(safe-area-inset-bottom, 0px))';
+    } catch (e) { /* layout read failed: keep the default position */ }
 
     // Wait two frames (instead of forcing a synchronous reflow with offsetHeight) so the
     // off-screen start state is rendered once and the slide-up transition still runs.

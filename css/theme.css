@@ -790,3 +790,374 @@ main > .mk-section + .lc-meta + .mk-article { padding-top: clamp(16px, 2vw, 28px
     border-radius: 999px !important;
     box-shadow: 0 6px 16px -6px rgba(255, 181, 71, 0.6);
 }
+/* ==========================================================================
+   Design system v3 (2026-12-15) - whole-site design pass
+   1. one gutter + calmer vertical rhythm on every page
+   2. cards: icon-only covers become compact icon tiles, image covers stay
+   3. FAQ blocks flow in balanced columns (no orphan card at the end)
+   4. ebook covers no longer collapse to 0px on phones (lazy img in an
+      auto-margin box had no width, so the cover never appeared)
+   5. video blocks, course band, ebook page columns, footer, mobile menu
+   ========================================================================== */
+
+:root {
+    --cb-gut: clamp(20px, 4.4vw, 48px);
+    --mk-gutter: var(--cb-gut);
+    --th-sec: clamp(60px, 7.5vw, 104px);
+    --th-sec-sm: clamp(40px, 5vw, 64px);
+}
+
+/* ------------------------------------------------- 1. gutters + rhythm */
+.mk .mk-section {
+    padding-top: var(--th-sec);
+    padding-bottom: var(--th-sec);
+    padding-left: var(--cb-gut);
+    padding-right: var(--cb-gut);
+}
+.mk .mk-section-head { margin-bottom: clamp(28px, 3.6vw, 44px); }
+.mk .mk-section-head h2 { margin-top: 14px; }
+.mk .mk-hero { padding-left: var(--cb-gut); padding-right: var(--cb-gut); }
+.mk .mk-footer { padding-left: var(--cb-gut); padding-right: var(--cb-gut); }
+.mk .eg-band { padding-left: var(--cb-gut); padding-right: var(--cb-gut); }
+.mk .cb-vwrap { max-width: var(--cb-col); padding-left: var(--cb-gut); padding-right: var(--cb-gut); box-sizing: border-box; }
+@media (max-width: 640px) {
+    .mk .mk-section { padding-top: 56px; padding-bottom: 56px; }
+    /* sections that start with a card/poster already carry their own space */
+    .mk .mk-section[style*="padding-top:0"],
+    .mk .mk-section.mk-ai-poster-section { padding-top: 0; }
+    .mk .mk-section-head { margin-bottom: 24px; }
+    .mk .mk-section-head h2 { font-size: clamp(27px, 7.4vw, 32px); }
+    .mk .mk-section-head p { font-size: 15.5px; line-height: 1.6; }
+}
+
+/* the closing CTA band sat outside any section, so it never matched the column */
+.mk main > .mk-cta-band,
+.mk body > .mk-cta-band {
+    width: auto;
+    max-width: calc(var(--cb-col) - 2 * var(--cb-gut));
+    margin-left: max(var(--cb-gut), calc((100% - var(--cb-col)) / 2 + var(--cb-gut)));
+    margin-right: max(var(--cb-gut), calc((100% - var(--cb-col)) / 2 + var(--cb-gut)));
+}
+.mk .mk-cta-band {
+    border-radius: 24px !important;
+    border: 1px solid transparent !important;
+    background:
+        radial-gradient(520px 220px at 0% 0%, rgba(20, 211, 138, 0.16), transparent 70%),
+        radial-gradient(520px 220px at 100% 100%, rgba(143, 125, 255, 0.14), transparent 70%),
+        linear-gradient(180deg, #0f151d, #0a0e14) padding-box,
+        linear-gradient(140deg, rgba(20, 211, 138, 0.5), rgba(150, 172, 194, 0.12) 45%, rgba(143, 125, 255, 0.4)) border-box !important;
+    box-shadow: var(--th-edge), var(--th-depth);
+}
+.mk .mk-cta-band h2,
+.mk .mk-cta-band h3 { font-family: var(--th-display); letter-spacing: -0.03em; }
+
+/* ------------------------------------------------------------ 2. cards */
+.mk .mk-blog-grid { gap: clamp(14px, 1.6vw, 20px); }
+.mk .mk-blog-card { position: relative; }
+.mk .mk-blog-body { padding: 20px 22px 22px; gap: 9px; }
+.mk .mk-blog-meta { color: #7f8c9b; letter-spacing: 0.08em; }
+.mk .mk-blog-body h3 { font-size: 16.5px; color: #f3f6f9; }
+.mk .mk-blog-body p { font-size: 13.8px; line-height: 1.6; color: #98a4b2; }
+.mk .mk-blog-read { display: inline-flex; align-items: center; gap: 6px; padding-top: 6px; }
+.mk .mk-blog-read .mk-btn-icon { transition: transform 0.2s var(--th-ease); }
+.mk .mk-blog-card:hover .mk-blog-read .mk-btn-icon { transform: translateX(3px); }
+
+/* icon-only cover (tools, practice links, older post cards): the 128px empty
+   box with one tiny icon becomes a compact tile at the top of the card */
+.mk .mk-blog-card:has(> .mk-blog-cover:not(.mk-blog-cover-img)) {
+    padding: 20px 22px 22px;
+    background:
+        radial-gradient(260px 120px at 0% 0%, rgba(20, 211, 138, 0.07), transparent 70%),
+        var(--th-card-solid) !important;
+}
+.mk .mk-blog-cover:not(.mk-blog-cover-img) {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 auto;
+    border-radius: 14px;
+    border: 1px solid rgba(20, 211, 138, 0.28) !important;
+    background:
+        linear-gradient(160deg, rgba(20, 211, 138, 0.2), rgba(69, 211, 234, 0.06)) !important;
+    color: #5df0b4;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 22px -12px rgba(20, 211, 138, 0.7);
+    margin-bottom: 16px;
+    transition: transform 0.25s var(--th-ease), box-shadow 0.25s var(--th-ease);
+}
+.mk .mk-blog-cover:not(.mk-blog-cover-img) svg { width: 22px; height: 22px; }
+.mk .mk-blog-card:hover .mk-blog-cover:not(.mk-blog-cover-img) {
+    color: #8ff7cf;
+    transform: translateY(-2px) rotate(-4deg);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 26px -12px rgba(20, 211, 138, 0.9);
+}
+.mk .mk-blog-card:has(> .mk-blog-cover:not(.mk-blog-cover-img)) .mk-blog-body { padding: 0; }
+/* phones: icon beside the title, so 27 tool cards stop being 27 screens */
+@media (max-width: 640px) {
+    .mk .mk-blog-card:has(> .mk-blog-cover:not(.mk-blog-cover-img)) {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        column-gap: 14px;
+        padding: 16px 16px 18px;
+        align-items: start;
+    }
+    .mk .mk-blog-cover:not(.mk-blog-cover-img) { width: 44px; height: 44px; margin: 2px 0 0; border-radius: 13px; }
+    .mk .mk-blog-card:has(> .mk-blog-cover:not(.mk-blog-cover-img)) .mk-blog-body { gap: 6px; }
+    .mk .mk-blog-card:has(> .mk-blog-cover:not(.mk-blog-cover-img)) .mk-blog-body p { font-size: 13.5px; }
+    .mk .mk-blog-grid { gap: 12px; }
+}
+
+/* feature/step cards: one consistent inner rhythm */
+.mk .mk-card { padding: clamp(20px, 2vw, 26px); }
+.mk .mk-card h3 { margin-bottom: 8px; line-height: 1.3; }
+.mk .mk-step { padding: clamp(20px, 2vw, 26px); }
+
+/* ---------------------------------------------------------- 3. FAQ blocks */
+.mk .mk-section[id$="faq"] > .mk-bento {
+    display: block;
+    columns: 2 380px;
+    column-gap: 16px;
+}
+.mk .mk-section[id$="faq"] > .mk-bento > .mk-card {
+    display: block;
+    break-inside: avoid;
+    margin: 0 0 16px;
+    padding: 22px 24px 22px 58px;
+    position: relative;
+    transform: none !important;
+}
+.mk .mk-section[id$="faq"] > .mk-bento > .mk-card::before {
+    content: "?";
+    position: absolute;
+    left: 20px;
+    top: 21px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font: 700 13px/1 var(--th-display);
+    color: #5df0b4;
+    background: rgba(20, 211, 138, 0.12);
+    border: 1px solid rgba(20, 211, 138, 0.3);
+}
+.mk .mk-section[id$="faq"] > .mk-bento > .mk-card h3 { font-size: 16px; margin: 2px 0 8px; color: #f3f6f9; }
+.mk .mk-section[id$="faq"] > .mk-bento > .mk-card p { font-size: 14.5px; line-height: 1.65; margin: 0; }
+.mk .mk-section[id$="faq"] > .mk-bento > .mk-card p + p { margin-top: 10px; }
+.mk .mk-section[id$="faq"] > .mk-bento > .mk-card:hover { box-shadow: var(--th-edge), var(--th-depth); border-color: rgba(150, 172, 194, 0.26) !important; }
+@media (max-width: 640px) {
+    .mk .mk-section[id$="faq"] > .mk-bento > .mk-card { padding: 18px 18px 18px 52px; margin-bottom: 12px; }
+    .mk .mk-section[id$="faq"] > .mk-bento > .mk-card::before { left: 16px; top: 18px; }
+}
+/* details-based FAQs (course, ebook, extension pages) */
+.mk .cc-faq,
+.mk .eb-faq details,
+.mk .ext-faq details {
+    border: 1px solid var(--th-line) !important;
+    border-radius: 14px !important;
+    background: var(--th-card) !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.mk .cc-faq[open],
+.mk .eb-faq details[open],
+.mk .ext-faq details[open] { border-color: rgba(20, 211, 138, 0.35) !important; background: linear-gradient(180deg, rgba(20, 211, 138, 0.06), rgba(255, 255, 255, 0.012)) !important; }
+.mk .cc-faq summary,
+.mk .eb-faq summary,
+.mk .ext-faq summary { cursor: pointer; font-weight: 600; color: #eef2f6; }
+.mk .cc-faq summary:hover,
+.mk .eb-faq summary:hover,
+.mk .ext-faq summary:hover { color: #fff; }
+
+/* ------------------------------------------------- 4. covers on phones */
+@media (max-width: 860px) {
+    .mk .eb-cover { width: min(300px, 78vw); }
+}
+@media (max-width: 820px) {
+    .mk .ebx-cover { width: min(220px, 62vw); }
+    /* the "31 diagrams" sticker sat on top of the sample button */
+    .mk .ebx-sticker { left: -14px; bottom: 18px; }
+}
+
+/* --------------------------------------------------- 5a. video blocks */
+.mk .cb-video {
+    margin: clamp(32px, 5vw, 56px) 0;
+    padding: clamp(18px, 2.4vw, 28px);
+    border: 1px solid var(--th-line);
+    border-radius: 24px;
+    background:
+        radial-gradient(500px 200px at 100% 0%, rgba(69, 211, 234, 0.07), transparent 70%),
+        var(--th-card);
+    box-shadow: var(--th-edge), var(--th-depth);
+}
+.mk .cb-video > h2,
+.mk .cb-video > h3 { font-family: var(--th-display); font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.025em; line-height: 1.2; }
+.mk .cb-video > p { color: #9aa6b4; margin: 0 0 18px; }
+.mk .cb-video .cb-video-frame { border-radius: 16px !important; }
+.mk .cb-video .cb-video-frame figcaption { font-size: 13px; color: #8794a3; opacity: 1; }
+.mk .cb-video > ul {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    display: grid;
+    gap: 8px;
+}
+.mk .cb-video > ul > li {
+    position: relative;
+    padding: 0 0 0 26px;
+    margin: 0;
+    color: #c3ccd6;
+    font-size: 14.5px;
+    line-height: 1.55;
+}
+.mk .cb-video > ul > li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 6px;
+    width: 12px;
+    height: 7px;
+    border-left: 2px solid var(--th-green);
+    border-bottom: 2px solid var(--th-green);
+    transform: rotate(-45deg);
+}
+.mk .cb-video > details { border-color: var(--th-line) !important; background: rgba(0, 0, 0, 0.2); }
+.mk .cb-video > details summary { cursor: pointer; font-weight: 600; color: #dfe6ed; }
+@media (max-width: 640px) {
+    .mk .cb-video { padding: 16px; border-radius: 18px; }
+}
+
+/* ------------------------------------------------ 5b. course promo band */
+.mk .eg-band-in {
+    border: 1px solid transparent !important;
+    border-radius: 24px !important;
+    background:
+        radial-gradient(800px 320px at 0 0, rgba(20, 211, 138, 0.14), transparent 60%),
+        radial-gradient(700px 300px at 100% 100%, rgba(143, 125, 255, 0.14), transparent 60%),
+        linear-gradient(180deg, #0f151d, #0a0e14) padding-box,
+        linear-gradient(140deg, rgba(20, 211, 138, 0.45), rgba(150, 172, 194, 0.1) 45%, rgba(143, 125, 255, 0.35)) border-box !important;
+    box-shadow: var(--th-edge), var(--th-depth);
+}
+.mk .eg-band h2 { font-family: var(--th-display); letter-spacing: -0.03em; }
+.mk .eg-band-stats div { border-radius: 14px; background: rgba(0, 0, 0, 0.25); border-color: var(--th-line); }
+.mk .eg-band-stats dd { font-family: var(--th-display); letter-spacing: -0.02em; white-space: nowrap; font-size: clamp(18px, 2vw, 22px); }
+
+/* --------------------------------------- 5c. ebook / sales page columns */
+/* section heads sat at the left edge while the blocks under them were
+   centred in narrower boxes, so every section had two left edges */
+@media (min-width: 861px) {
+    .mk .mk-section > .eb-hero-grid,
+    .mk .mk-section > .eb-parts,
+    .mk .mk-section > .eb-steps,
+    .mk .mk-section > .eb-faq,
+    .mk .mk-section > .eb-disc,
+    .mk .mk-section > article.mk-article {
+        margin-left: 0 !important;
+        margin-right: auto !important;
+    }
+    .mk .mk-section > .eb-hero-grid,
+    .mk .mk-section > .eb-parts,
+    .mk .mk-section > .eb-steps { max-width: none !important; }
+    .mk .mk-section > article.mk-article { padding-left: 0 !important; padding-right: 0 !important; max-width: 760px; }
+}
+/* an article nested in a section kept the 84px top padding meant for a
+   standalone article, leaving a hole under every section heading */
+.mk .mk-section > article.mk-article { padding-top: 0 !important; padding-bottom: 0 !important; }
+.mk .mk-section > article.mk-article > h3:first-child { margin-top: 0; }
+.mk .eb-parts > * {
+    border: 1px solid var(--th-line) !important;
+    border-radius: 18px !important;
+    background: var(--th-card) !important;
+    box-shadow: var(--th-edge);
+}
+
+/* "Four simple steps" left one step alone on a second row */
+@media (min-width: 861px) {
+    .mk .mk-section > .eb-steps { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important; }
+}
+
+/* ------------------------------------------------------------ 5d. footer */
+.mk .mk-footer { padding-top: clamp(48px, 6vw, 72px); }
+.mk .mk-footer-col .mk-footer-title,
+.mk .mk-footer-col h4 { font-size: 11px; margin-bottom: 14px; }
+.mk .mk-footer-col a { font-size: 14px; }
+/* phone footer grid lives in home.css so app pages get it too */
+
+/* ---------------------------------------------------- 5e. mobile menu */
+@media (max-width: 1100px) {
+    .mn-mobile {
+        min-height: calc(100vh - var(--mn-nav-h, 64px));
+        min-height: calc(100dvh - var(--mn-nav-h, 64px));
+        background:
+            radial-gradient(500px 300px at 100% 0%, rgba(20, 211, 138, 0.08), transparent 70%),
+            rgba(6, 8, 12, 0.97) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(1.4);
+        backdrop-filter: blur(20px) saturate(1.4);
+        padding-top: 14px !important;
+        gap: 8px;
+        border-bottom: 0 !important;
+    }
+    .mn-acc {
+        border: 1px solid var(--th-line) !important;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.025);
+        padding: 0 14px;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .mn-acc.is-open { border-color: rgba(20, 211, 138, 0.3) !important; background: rgba(20, 211, 138, 0.04); }
+    .mn-acc-btn { padding: 16px 2px !important; font-family: var(--th-display) !important; font-size: 17px !important; letter-spacing: -0.01em; }
+    .mn-mobile-cta { margin-top: auto !important; padding-top: 18px; }
+    .mn-mobile-cta .mk-btn { min-height: 50px; font-size: 15px; }
+    html.mn-sheet-open,
+    html.mn-sheet-open body { overflow: hidden; }
+}
+
+/* ------------------------------------------------------ 5f. small fixes */
+/* hero note was a monospace line that wrapped into two centred rows */
+@media (max-width: 640px) {
+    .mk .mk-hero-note { font-size: 12px; letter-spacing: 0; max-width: 320px; margin-left: auto; margin-right: auto; }
+}
+/* author box under calculators matches the cards around it */
+.mk .tr-box { padding: 20px 22px; }
+
+
+/* the floating course chip and the cookie card both sit bottom-left; show the
+   chip again once the visitor has answered the cookie question */
+body:has(.cw-cc-banner.cw-cc-visible) .eg-chip { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+/* features page: the "More under the hood" cards each spanned the full width
+   (the default .mk-card span of 3 is meant for the 6-track bento), so a
+   3-column grid became one long column */
+.mk .mk-more-grid { padding-left: var(--cb-gut); padding-right: var(--cb-gut); padding-bottom: var(--th-sec); }
+@media (max-width: 880px) { .mk .mk-more-grid > * { grid-column: auto; } }
+/* a section holding only its heading (the grid follows outside it) kept its
+   full bottom padding, leaving a hole between the heading and the cards */
+.mk .mk-section:has(> .mk-section-head:only-child) { padding-bottom: 0; }
+.mk .mk-section:has(> .mk-section-head:only-child) + .mk-section { padding-top: 0; }
+
+/* ------------------------------------------- 5g. no orphan cards in grids */
+/* 3-column card grids ending in 1 or 2 cards left a hole on the right. On a
+   6-track grid the last two cards share a row 50/50, and a single leftover
+   turns the last four cards into two rows of two. */
+@media (min-width: 881px) {
+    .mk .mk-blog-grid,
+    .mk .mk-steps,
+    .mk .mk-more-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .mk .mk-blog-grid > *,
+    .mk .mk-steps > *,
+    .mk .mk-more-grid > * { grid-column: span 2; }
+    .mk .mk-blog-grid:has(> :last-child:nth-child(3n+2)) > :nth-last-child(-n+2),
+    .mk .mk-steps:has(> :last-child:nth-child(3n+2)) > :nth-last-child(-n+2),
+    .mk .mk-more-grid:has(> :last-child:nth-child(3n+2)) > :nth-last-child(-n+2),
+    .mk .mk-blog-grid:has(> :last-child:nth-child(3n+4)) > :nth-last-child(-n+4),
+    .mk .mk-steps:has(> :last-child:nth-child(3n+4)) > :nth-last-child(-n+4),
+    .mk .mk-more-grid:has(> :last-child:nth-child(3n+4)) > :nth-last-child(-n+4) { grid-column: span 3; }
+    /* bentos made only of one-third cards get the same treatment */
+    .mk .mk-bento:not(:has(> :not(.mk-span-2))):has(> :last-child:nth-child(3n+2)) > :nth-last-child(-n+2),
+    .mk .mk-bento:not(:has(> :not(.mk-span-2))):has(> :last-child:nth-child(3n+4)) > :nth-last-child(-n+4) { grid-column: span 3; }
+}
+/* a wide card with an image cover gets a shorter image so it is not mostly picture */
+@media (min-width: 881px) {
+    .mk .mk-blog-grid > .mk-blog-card { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mk .mk-blog-cover:not(.mk-blog-cover-img),
+    .mk .mk-blog-read .mk-btn-icon { transition: none !important; }
+}

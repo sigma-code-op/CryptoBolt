@@ -1685,3 +1685,8 @@ body {
     box-shadow: 0 0 0 3px rgba(20, 211, 138, .14);
 }
 .ai-card label { font-size: 10.5px; color: #8a95a3; letter-spacing: .06em; }
+
+/* 2026-12-15 design v3: the FAQ heading under the AI desk was body-sized and the
+   long-form guide had no breathing room on phones */
+#ai-faq-heading { font-family: 'Space Grotesk', 'Space Grotesk Fallback', 'Inter', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; color: #f3f6f9; }
+.ai-seo-features > article > span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; background: rgba(20, 211, 138, 0.12); border: 1px solid rgba(20, 211, 138, 0.3); color: #5df0b4; font-weight: 700; }

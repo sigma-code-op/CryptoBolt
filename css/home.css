@@ -958,3 +958,17 @@ main:focus { outline: none; }
 @media (max-width: 440px) { .mk-nav-cta:has(> .mk-lang[hidden])::before { width: 38px; } }
 #mk-ticker-updated { display: inline-block; min-width: 137px; text-align: right; }
 i[data-lucide].mk-btn-icon { display: inline-block; width: 15px; height: 15px; }
+
+/* 2026-12-15 design v3: on phones the footer was one long column of ~35 links;
+   two columns halve its height. Shared by marketing and app pages. */
+@media (max-width: 560px) {
+    .mk .mk-footer-grid,
+    .mk .mk-footer-grid:has(.mk-footer-col:nth-child(5)) {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 32px 20px !important;
+    }
+    .mk .mk-footer-brand { grid-column: 1 / -1; }
+    .mk .mk-footer-brand p { max-width: none; }
+    .mk .mk-footer-col a { font-size: 13.5px; }
+    .mk .mk-footer-bottom { gap: 8px !important; font-size: 11.5px; }
+}
