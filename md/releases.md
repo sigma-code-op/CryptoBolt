@@ -32,6 +32,26 @@ Behind-the-scenes tweaks are left out so the list stays useful.
 
 [Suggest a feature](https://cryptobolt.io/contact)
 
+v1.32.0
+
+December 15, 2026
+
+## A new look for the whole site, and a home page that shows the risk first.
+
+What's new
+
+- The home page opens with a live liquidation ladder: pick BTC, ETH or SOL, long or short, and see where a position opened at the current Binance price is liquidated at 2x to 100x. Rows that sit inside the coin's last 24 hours of movement are marked in red.
+- Every page shares one design: bold Space Grotesk headings with a green-to-violet gradient, IBM Plex for reading, a deep navy background with a soft glow, glass cards that lift when you hover, and glowing green buttons. Calculators, widgets and live panels get the same gradient frame as the home page ladder.
+- The home page now leads with what you can do: a live price strip, a three-step start, the terminal, paper trading, AI research and the backtester, the questions the calculators answer, the free course in order and the latest articles. The liquidation ladder also has a row where you type your own leverage.
+- The terminal, paper trading, AI research, account and invest pages use the same look, with larger, easier-to-read text on tablets and desktops.
+- The glossary search bar is compact and stays out of the way while you scroll, and every term is its own card.
+
+Fixes
+
+- Public pages load one stylesheet instead of five to eight, and the home page no longer downloads the 3D hero, GSAP or the scroll-effect script. Fewer requests before the first paint, especially on phones.
+- The 404 page now has the full navigation and works from any address (it used to lose its menu on deep links).
+- Nothing on a page waits for a scroll animation before it appears.
+
 v1.31.0
 
 December 14, 2026

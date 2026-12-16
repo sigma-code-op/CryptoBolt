@@ -20,6 +20,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "20261215"
 THEME_VERSION = "20261215b"  # bump when css/theme.css or js/theme.js change
 
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("apply_site_css", os.path.join(os.path.dirname(os.path.abspath(__file__)), "apply-site-css.py"))
+SITE_CSS = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(SITE_CSS)
+
 # ---------------------------------------------------------------- icons (lucide, 24x24)
 ICONS = {
     "terminal": '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
@@ -241,16 +246,9 @@ def process(text):
     t = put(t, "mobile", fit(mobile_block(), eol), PANEL_OLD,
             lambda s, b: s.replace("</nav>", "</nav>" + eol + b, 1))
 
-    css = '<link rel="stylesheet" href="css/mega-nav.css?v=%s">' % VERSION
+    # v3 (2026-12-15): menu styles live in css/dist/site.css, which apply-site-css.py
+    # links below, so no separate mega-nav.css / theme.css <link> is added any more.
     js = '<script src="js/mega-nav.js?v=%s" defer></script>' % VERSION
-    if "css/mega-nav.css" in t:
-        t = re.sub(r'<link rel="stylesheet" href="css/mega-nav\.css[^"]*">', css, t)
-    elif "</head>" in t:
-        i = t.index("</head>")
-        t = t[:i] + "    " + css + eol_at(t, i) + t[i:]
-    else:  # a few legacy pages never close <head>; the link still lands in the head, before <body>
-        i = t.index("<body")
-        t = t[:i] + css + eol_at(t, i) + t[i:]
     if "js/mega-nav.js" in t:
         t = re.sub(r'<script src="js/mega-nav\.js[^"]*" defer></script>', js, t)
     else:
@@ -259,21 +257,13 @@ def process(text):
 
     # Design system v2 (css/theme.css + js/theme.js) must load after every other
     # stylesheet, so it goes last in <head>; the script goes right after mega-nav.js.
-    tcss = '<link rel="stylesheet" href="css/theme.css?v=%s">' % THEME_VERSION
     tjs = '<script src="js/theme.js?v=%s" defer></script>' % THEME_VERSION
-    t = re.sub(r'[ \t]*<link rel="stylesheet" href="css/theme\.css[^"]*">\r?\n?', "", t)
-    if "</head>" in t:
-        i = t.index("</head>")
-        t = t[:i] + "    " + tcss + eol_at(t, i) + t[i:]
-    else:
-        i = t.index("<body")
-        t = t[:i] + tcss + eol_at(t, i) + t[i:]
     if "js/theme.js" in t:
         t = re.sub(r'<script src="js/theme\.js[^"]*" defer></script>', tjs, t)
     else:
         i = t.index(js) + len(js)
         t = t[:i] + eol_at(t, i) + tjs + t[i:]
-    return t
+    return SITE_CSS.process(t)
 
 
 def main():

@@ -2,9 +2,6 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 881px)">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://cdn.jsdelivr.net https://unpkg.com https://*.adtrafficquality.google https://cryptobolt.io https://www.cryptobolt.io https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cryptobolt.io https://www.cryptobolt.io https://www.gstatic.com https://translate.googleapis.com; font-src 'self' https://cryptobolt.io https://www.cryptobolt.io https://fonts.gstatic.com data:; img-src 'self' data: https://pagead2.googlesyndication.com https://www.googletagmanager.com https://api.producthunt.com https://ph-files.imgix.net https://launchzone.co https://sellwithboost.com https://foundrlist.com https://launchbuff.com https://images.dmca.com https://www.nxgntools.com https://*.adtrafficquality.google https://cryptobolt.io https://www.cryptobolt.io https://www.gstatic.com https://fonts.gstatic.com https://translate.google.com https://translate.googleapis.com; connect-src 'self' https://api.binance.com https://fapi.binance.com https://data-api.binance.vision https://stream.binance.com wss://stream.binance.com wss://stream.binance.com:9443 https://fstream.binance.com wss://fstream.binance.com https://api.coingecko.com https://api.alternative.me https://api.coinbase.com https://api.kraken.com https://api.bybit.com https://www.okx.com https://api.hyperliquid.xyz https://api.github.com https://api.cryptobolt.io https://xdfkumkkfskdmlemelso.supabase.co wss://xdfkumkkfskdmlemelso.supabase.co https://www.google-analytics.com https://analytics.google.com https://pagead2.googlesyndication.com https://www.googletagmanager.com https://*.adtrafficquality.google https://cryptobolt.io https://www.cryptobolt.io https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://*.adtrafficquality.google https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Page not found | CryptoBolt</title>
@@ -15,12 +12,11 @@
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#07090d">
-    <link rel="stylesheet" href="/css/dist/bundle-marketing.css?v=20261215">
-    <link rel="stylesheet" href="css/mega-nav.css?v=20261215">
-    <link rel="stylesheet" href="css/theme.css?v=20261215">
+    <meta name="theme-color" content="#0b1426">
+    <link rel="preload" href="/assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/dist/site.css?v=20261215v3">
 </head>
-<body>
+<body class="mk">
 <a class="mk-skip" href="#main">Skip to main content</a>
 <div class="mk-field" aria-hidden="true"></div>
 
@@ -194,21 +190,23 @@
 </div><!-- /mega-nav:mobile -->
 
 <main id="main" tabindex="-1">
+    <header class="mk-fhero">
+        <span class="mk-eyebrow">Error 404</span>
+        <h1>This page doesn't exist</h1>
+        <p>The link may be old or mistyped, or the page may have moved. These are the places most people are looking for.</p>
+    </header>
     <section class="mk-section">
-        <div class="mk-wrap" style="max-width: 720px; margin: 0 auto; padding: 96px 20px 64px;">
-            <p style="opacity:.7; margin:0 0 8px;">Error 404</p>
-            <h1>This page doesn't exist</h1>
-            <p>The link may be old, mistyped, or the page may have moved. These are the places most people are looking for:</p>
-            <ul>
-                <li><a href="/">CryptoBolt home</a>: live crypto prices and market overview</li>
-                <li><a href="/app">Live trading terminal</a>: charts, order book, spot and futures data</li>
-                <li><a href="/ai">AI crypto research</a>: market analysis grounded in live data</li>
-                <li><a href="/bitcoin">Bitcoin price</a>, <a href="/ethereum">Ethereum price</a>, <a href="/solana">Solana price</a></li>
-                <li><a href="/crypto-paper-trading">Crypto paper trading</a>: practice with virtual funds</li>
-                <li><a href="/blog">Blog</a> and <a href="/glossary">crypto trading glossary</a></li>
-                <li><a href="/contact">Contact us</a> if you followed a link from our site and it led here</li>
-            </ul>
-        </div>
+        <ul class="hp-questions nf-links">
+            <li><a href="/"><span class="hp-q">CryptoBolt home</span><span class="hp-t">Start here</span></a></li>
+            <li><a href="/app"><span class="hp-q">Live trading terminal</span><span class="hp-t">Charts, order book, funding</span></a></li>
+            <li><a href="/crypto-calculators"><span class="hp-q">Crypto calculators</span><span class="hp-t">Liquidation, position size and more</span></a></li>
+            <li><a href="/crypto-paper-trading"><span class="hp-q">Crypto paper trading</span><span class="hp-t">$10,000 of virtual money</span></a></li>
+            <li><a href="/ai"><span class="hp-q">AI crypto research</span><span class="hp-t">Answers with their sources</span></a></li>
+            <li><a href="/trading-course"><span class="hp-q">Free trading course</span><span class="hp-t">Twelve lessons</span></a></li>
+            <li><a href="/blog"><span class="hp-q">Articles</span><span class="hp-t">Funding, open interest, order books</span></a></li>
+            <li><a href="/glossary"><span class="hp-q">Glossary</span><span class="hp-t">Every term in plain English</span></a></li>
+        </ul>
+        <p class="hp-more">Followed a link on this site and ended up here? <a href="/contact">Tell us</a> and we will fix it.</p>
     </section>
 </main>
 
@@ -217,8 +215,8 @@
         <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/contact">Contact</a>
     </div>
 </footer>
-<script src="js/lang-switcher.js?v=20261114b" defer></script>
-<script src="js/mega-nav.js?v=20261215" defer></script>
-<script src="js/theme.js?v=20261215" defer></script>
+<script src="/js/lang-switcher.js?v=20261114b" defer></script>
+<script src="/js/mega-nav.js?v=20261215" defer></script>
+<script src="/js/theme.js?v=20261215" defer></script>
 </body>
 </html>

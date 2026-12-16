@@ -1,0 +1,337 @@
+/* ==========================================================================
+   CryptoBolt v3 app skin (2026-12-16)
+   Loaded last in bundle-home.css (app, trade, account, invest) and
+   bundle-ai.css (ai). It changes only colour, depth, type and shape, so the
+   terminal keeps its layout and every script keeps working. It brings the
+   app in line with the public site: chart-night navy, glass panels, green
+   gradient buttons, Space Grotesk headings.
+   ========================================================================== */
+
+:root {
+    --cw-bg: #060a13;
+    --cw-panel: #0d1524;
+    --cw-panel-alt: #111b2e;
+    --cw-panel-hi: #16223a;
+    --cw-border: rgba(148, 170, 200, .14);
+    --cw-border-hi: rgba(31, 209, 142, .45);
+    --cw-green: #1fd18e;
+    --cw-cyan: #38d4e6;
+    --cw-text: #f2f6fc;
+    --cw-text-dim: #8b98ae;
+    --cw-radius: 12px;
+
+    --el-bg-0: #060a13;
+    --el-bg-1: #0d1524;
+    --el-surface: #0d1524;
+    --el-border: rgba(148, 170, 200, .14);
+    --el-border-hi: rgba(31, 209, 142, .45);
+    --el-radius: 14px;
+    --el-radius-sm: 10px;
+    --el-shadow-card: inset 0 1px 0 rgba(255, 255, 255, .05), 0 24px 60px -32px rgba(0, 0, 0, .9);
+    --el-shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px rgba(31, 209, 142, .3), 0 24px 60px -28px rgba(31, 209, 142, .35);
+
+    /* Tailwind grays used all over the terminal markup */
+    --color-gray-950: #04070e;
+    --color-gray-900: #0d1524;
+    --color-gray-800: #1c2a44;
+    --color-gray-700: #2a3b5c;
+    --color-gray-600: #3d5078;
+    --color-gray-500: #7383a0;
+    --color-gray-400: #9aa7bc;
+    --color-gray-300: #c4cdda;
+
+    --ax-glass: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+    --ax-edge: inset 0 1px 0 rgba(255, 255, 255, .055);
+    --ax-lift: 0 22px 56px -32px rgba(0, 0, 0, .9);
+}
+
+html { background: #060a13; }
+body {
+    background:
+        radial-gradient(1100px 600px at 10% -10%, rgba(31, 209, 142, .10), transparent 62%),
+        radial-gradient(900px 540px at 95% -8%, rgba(139, 124, 255, .10), transparent 60%),
+        #060a13 !important;
+    background-repeat: no-repeat !important;
+}
+
+/* hard-coded panel colours from the markup and scripts */
+.bg-\[\#181a20\] { background-color: #0f1828 !important; }
+.bg-\[\#1e222b\] { background-color: #15213a !important; }
+.bg-\[\#1e222b\]\/50 { background-color: rgba(21, 33, 58, .5) !important; }
+.bg-\[\#14161c\] { background-color: #0b1322 !important; }
+.from-\[\#181a20\] { --tw-gradient-from: #0f1828 !important; }
+.text-\[\#4fd8e8\] { color: #38d4e6 !important; }
+.text-\[\#14d38a\] { color: #1fd18e !important; }
+
+/* headings and brand */
+h1, h2, h3, .pd-title, .ai-title-main, .ai-card-title, .cw-logo-gradient {
+    font-family: 'Space Grotesk', 'Space Grotesk Fallback', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+}
+.cw-logo-gradient {
+    background: linear-gradient(100deg, #1fd18e 0%, #38d4e6 50%, #8b7cff 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* header and side rail: frosted glass */
+.cw-app-hdr {
+    background: rgba(6, 10, 19, .78) !important;
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid rgba(148, 170, 200, .12) !important;
+}
+.cb-rail {
+    background: linear-gradient(180deg, rgba(13, 21, 36, .96), rgba(6, 10, 19, .96)) !important;
+    border-right: 1px solid rgba(148, 170, 200, .12) !important;
+}
+.cb-rail-item { border-radius: 12px !important; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.cb-rail-item:hover { background: rgba(255, 255, 255, .05) !important; }
+.cb-rail-item.is-active, .cb-rail-item[aria-current="page"] {
+    background: rgba(31, 209, 142, .14) !important;
+    color: #7ff0c2 !important;
+    box-shadow: inset 0 0 0 1px rgba(31, 209, 142, .35), 0 0 18px -6px rgba(31, 209, 142, .6) !important;
+}
+.cb-rail-logo { filter: drop-shadow(0 6px 14px rgba(31, 209, 142, .45)); }
+
+/* panels: glass with a soft top edge */
+.cw-card, .cw-card-interactive, .cw-panel-premium, .pd-pane, .pd, .ai-card, .ai-seo-card, .ai-sidebar .ai-card {
+    background: var(--ax-glass), #0d1524 !important;
+    border-color: rgba(148, 170, 200, .14) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--ax-edge), var(--ax-lift) !important;
+}
+.cw-card-interactive { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.cw-card-interactive:hover { border-color: rgba(31, 209, 142, .35) !important; box-shadow: var(--ax-edge), 0 0 0 1px rgba(31, 209, 142, .2), 0 22px 56px -28px rgba(31, 209, 142, .35) !important; }
+.cw-shine::after { opacity: .35; }
+
+/* controls */
+.tf-btn, .filter-btn, .ind-btn, .ctype-btn, .heatmap-scope-btn, .chart-overlay-btn, .auth-tab-btn, .ai-nav-button {
+    border-radius: 9px !important;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.tf-btn.active, .filter-btn.active, .ind-btn.active, .ctype-btn.active, .heatmap-scope-btn.active, .chart-overlay-btn.active, .auth-tab-btn.active,
+.tf-btn[aria-pressed="true"], .filter-btn[aria-pressed="true"], .ind-btn[aria-pressed="true"] {
+    background: rgba(31, 209, 142, .16) !important;
+    color: #b8f5dc !important;
+    box-shadow: inset 0 0 0 1px rgba(31, 209, 142, .4) !important;
+}
+button.bg-\[\#14d38a\], a.bg-\[\#14d38a\], .bg-\[\#14d38a\].text-\[\#0b0e11\] {
+    background: linear-gradient(180deg, #34e6a3 0%, #17c47f 100%) !important;
+    color: #03140c !important;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 26px -10px rgba(31, 209, 142, .75) !important;
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+button.bg-\[\#14d38a\]:hover, a.bg-\[\#14d38a\]:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 14px 32px -10px rgba(31, 209, 142, .9) !important; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea {
+    background-color: #0a1220 !important;
+    border-color: rgba(148, 170, 200, .22) !important;
+    border-radius: 10px !important;
+    color: #f2f6fc !important;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none !important; border-color: #8ec5ff !important; box-shadow: 0 0 0 3px rgba(142, 197, 255, .2) !important; }
+select option { background: #0d1524; color: #f2f6fc; }
+
+/* status, badges, scroll areas */
+.status-dot { box-shadow: 0 0 10px currentColor; }
+.pd-badge { border-radius: 999px !important; }
+.cw-kbd { background: #121d31 !important; border-color: rgba(148, 170, 200, .22) !important; border-radius: 6px !important; }
+* { scrollbar-color: #2a3b5c transparent; }
+::-webkit-scrollbar-thumb { background: #2a3b5c; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #3d5078; }
+
+/* AI page hero and orbs follow the site palette */
+.ai-orb-one { background: radial-gradient(closest-side, rgba(31, 209, 142, .35), transparent) !important; }
+.ai-orb-two { background: radial-gradient(closest-side, rgba(139, 124, 255, .35), transparent) !important; }
+.ai-seo-hero h1, .ai-title-main { letter-spacing: -0.035em; }
+
+@media (prefers-reduced-motion: reduce) {
+    button.bg-\[\#14d38a\]:hover, a.bg-\[\#14d38a\]:hover { transform: none; }
+}
+
+/* AI page: a wider left column so the coin chips and inputs fit at the larger text size */
+@media (min-width: 951px) {
+    .ai-main { grid-template-columns: 320px minmax(0, 1fr) !important; gap: 24px !important; }
+}
+@media (min-width: 1600px) {
+    .ai-shell { width: min(1640px, calc(100% - 48px)) !important; }
+    .ai-main { grid-template-columns: 360px minmax(0, 1fr) !important; }
+}
+
+/* terminal header: keep the asset search wide enough to read at the larger text size */
+@media (min-width: 768px) {
+    .cw-hdr-actions > div:has(> #search-input) { flex: 1 1 240px; min-width: 240px; }
+}
+
+/* >>> generated by scripts/app-type-scale.py: do not edit by hand >>> */
+@media (min-width: 768px) {
+    .text-\[8px\] { font-size: 11.5px !important; }
+    .text-\[8\.5px\] { font-size: 11.5px !important; }
+    .text-\[9px\] { font-size: 11.5px !important; }
+    .text-\[9\.5px\] { font-size: 12px !important; }
+    .text-\[10px\] { font-size: 12.5px !important; }
+    .text-\[10\.5px\] { font-size: 13px !important; }
+    .text-\[11px\] { font-size: 13.5px !important; }
+    .text-\[11\.5px\] { font-size: 13.5px !important; }
+    .text-\[12px\] { font-size: 14px !important; }
+    .text-\[13px\] { font-size: 14.5px !important; }
+    .text-xs { font-size: 13.5px !important; }
+    .text-sm { font-size: 15px !important; }
+    #mover-strip { font-size: 13.5px !important; }
+    .ai-action-buttons button { font-size: 13.5px !important; }
+    .ai-action-detail, .ai-action-reason, .ai-action-status { font-size: 13.5px !important; }
+    .ai-action-title { font-size: 14px !important; }
+    .ai-actions-heading { font-size: 12.5px !important; }
+    .ai-api-panel a { font-size: 13.5px !important; }
+    .ai-api-panel p { font-size: 13.5px !important; }
+    .ai-card label { font-size: 12.5px !important; }
+    .ai-card-title { font-size: 14px !important; }
+    .ai-disclaimer { font-size: 12.5px !important; }
+    .ai-live-badge { font-size: 11.5px !important; }
+    .ai-loading { font-size: 12.5px !important; }
+    .ai-nav-button { font-size: 13.5px !important; }
+    .ai-recovery button { font-size: 13.5px !important; }
+    .ai-seo-card li { font-size: 14px !important; }
+    .ai-seo-features p { font-size: 14px !important; }
+    .ai-seo-features span { font-size: 13.5px !important; }
+    .ai-subtitle { font-size: 14px !important; }
+    .ai-trades-row { font-size: 12.5px !important; }
+    .analysis-box span { font-size: 11.5px !important; }
+    .analysis-empty p { font-size: 13.5px !important; }
+    .analysis-section h3 { font-size: 12.5px !important; }
+    .analysis-section p, .analysis-section li { font-size: 13.5px !important; }
+    .analysis-share-btn { font-size: 13.5px !important; }
+    .analysis-share-msg { font-size: 13.5px !important; }
+    .asset-chip { font-size: 12.5px !important; }
+    .asset-input span { font-size: 13.5px !important; }
+    .cb-gauge-footnote { font-size: 11.5px !important; }
+    .cb-gauge-row-head { font-size: 12.5px !important; }
+    .cb-gauge-title { font-size: 12.5px !important; }
+    .cb-rail-item .cb-rail-tip { font-size: 13.5px !important; }
+    .chat-followups button { font-size: 12.5px !important; }
+    .chat-footer { font-size: 11.5px !important; }
+    .chat-input-area textarea { font-size: 13.5px !important; }
+    .chat-suggestions button { font-size: 11.5px !important; }
+    .chat-table { font-size: 13.5px !important; }
+    .chat-table thead th { font-size: 12.5px !important; }
+    .clear-chat { font-size: 11.5px !important; }
+    .coin-chip { font-size: 12.5px !important; }
+    .cw-chart-head-title { font-size: 12.5px !important; }
+    .cw-fs-exit { font-size: 14px !important; }
+    .cw-kbd { font-size: 12.5px !important; }
+    .cw-offline-banner { font-size: 13.5px !important; }
+    .eyebrow { font-size: 11.5px !important; }
+    .growth-badge { font-size: 11.5px !important; }
+    .growth-copy { font-size: 13.5px !important; }
+    .growth-primary, .growth-secondary { font-size: 12.5px !important; }
+    .growth-stats span { font-size: 11.5px !important; }
+    .market-price small { font-size: 12.5px !important; }
+    .market-stat span { font-size: 11.5px !important; }
+    .market-stat strong { font-size: 13.5px !important; }
+    .message-body strong { font-size: 12.5px !important; }
+    .message-text .chat-heading { font-size: 13.5px !important; }
+    .message-text code { font-size: 13.5px !important; }
+    .message-text p { font-size: 14px !important; }
+    .message-text ul, .message-text ol { font-size: 14px !important; }
+    .pd kbd, .pd-cmd kbd, .pd-pal kbd { font-size: 12.5px !important; }
+    .pd-about summary { font-size: 14px !important; }
+    .pd-about-body { font-size: 14px !important; }
+    .pd-badge:not(:empty) { font-size: 12.5px !important; }
+    .pd-cmd { font-size: 13.5px !important; }
+    .pd-controls { font-size: 14px !important; }
+    .pd-controls select, .pd-btn { font-size: 14px !important; }
+    .pd-empty { font-size: 14px !important; }
+    .pd-error { font-size: 14px !important; }
+    .pd-fine { font-size: 13.5px !important; }
+    .pd-foot { font-size: 13.5px !important; }
+    .pd-help-note { font-size: 13.5px !important; }
+    .pd-help-row { font-size: 14px !important; }
+    .pd-hud-lbl { font-size: 12.5px !important; }
+    .pd-k { font-size: 13.5px !important; }
+    .pd-notes ul { font-size: 14px !important; }
+    .pd-pal-empty { font-size: 14.5px !important; }
+    .pd-pal-foot { font-size: 13.5px !important; }
+    .pd-pal-sub { font-size: 13.5px !important; }
+    .pd-pal-tag { font-size: 12.5px !important; }
+    .pd-state { font-size: 12.5px !important; }
+    .pd-sub { font-size: 13.5px !important; }
+    .pd-table { font-size: 14px !important; }
+    .pd-tabs button { font-size: 14px !important; }
+    .pd-title { font-size: 14px !important; }
+    .question-chip { font-size: 12.5px !important; }
+    .rc-col h5 { font-size: 13.5px !important; }
+    .rc-pickers label { font-size: 12.5px !important; }
+    .rc-pickers select { font-size: 13.5px !important; }
+    .rh-main { font-size: 14px !important; }
+    .rh-trend { font-size: 12.5px !important; }
+    .rs-body h4, .rc-panel h4 { font-size: 12.5px !important; }
+    .rs-body p, .rs-body li, .rs-card p, .rc-panel p, .rc-panel li { font-size: 13.5px !important; }
+    .rs-btn { font-size: 13.5px !important; }
+    .rs-changed { font-size: 13.5px !important; }
+    .rs-chat-sources p, .rs-chat-sources li { font-size: 13.5px !important; }
+    .rs-chat-sources summary { font-size: 13.5px !important; }
+    .rs-item > summary { font-size: 13.5px !important; }
+    .rs-meta { font-size: 12.5px !important; }
+    .rs-panel > summary { font-size: 13.5px !important; }
+    .rs-table { font-size: 13.5px !important; }
+    .rs-table thead th { font-size: 12.5px !important; }
+    .sc-tooltip { font-size: 13.5px !important; }
+    .seo-card-label { font-size: 12.5px !important; }
+    .seo-kicker { font-size: 12.5px !important; }
+    .src-tag { font-size: 11.5px !important; }
+    .status-pill { font-size: 11.5px !important; }
+    table thead th { font-size: 12.5px !important; }
+    @media (max-width: 640px) {
+        #auth-user-chip #auth-user-email { font-size: 14.5px !important; }
+        #hud-funding, #hud-exchange-compare { font-size: 14.5px !important; }
+        #main > header:not(.cw-app-hdr) h1 { font-size: 14.5px !important; }
+        .cw-app-hdr .cw-hdr-actions > #pd-cmd-btn, .cw-app-hdr .cw-hdr-actions > #screener-open-btn, .cw-app-hdr .cw-hdr-actions > #auth-open-btn { font-size: 14px !important; }
+        .pd-cmd { font-size: 13.5px !important; }
+        .pd-table { font-size: 13.5px !important; }
+        .pd-tabs button { font-size: 14px !important; }
+    }
+    @media (max-width: 767px) {
+        .cw-tb-interval .tf-btn { font-size: 14px !important; }
+        .cw-tools-toggle { font-size: 14px !important; }
+        .cw-tools-toggle .cw-count { font-size: 12.5px !important; }
+        .ind-btn { font-size: 12.5px !important; }
+        .tf-btn, .ctype-btn { font-size: 13.5px !important; }
+        table { font-size: 13.5px !important; }
+    }
+}
+/* <<< end of generated type scale <<< */
+
+/* ---------- invest FAQ and side-card lists (v3.5) ---------- */
+#invest-faq { padding: 56px 0 72px !important; }
+#invest-faq .mk-section-head { max-width: 760px; margin-bottom: 28px; }
+#invest-faq .mk-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border: 1px solid rgba(31, 209, 142, .3); border-radius: 999px;
+    background: rgba(31, 209, 142, .08); color: #1fd18e; font-size: 13px; font-weight: 600;
+}
+#invest-faq .mk-eyebrow::before { content: none !important; }
+#invest-faq h2 {
+    margin: 16px 0 12px; font-family: "Space Grotesk", var(--font-sans, sans-serif);
+    font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: #f2f6fc;
+}
+#invest-faq .mk-section-head p { color: #b8c3d3; font-size: 17px; line-height: 1.6; }
+#invest-faq .mk-bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+#invest-faq .mk-card {
+    padding: 24px 22px; border: 1px solid rgba(148, 170, 200, .14); border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01)), #0d1524;
+    transition: border-color .2s, transform .2s;
+}
+#invest-faq .mk-card:hover { border-color: rgba(31, 209, 142, .35); transform: translateY(-2px); }
+#invest-faq .mk-card h3 { margin: 0 0 8px; font-family: "Space Grotesk", var(--font-sans, sans-serif); font-size: 18px; font-weight: 600; color: #f2f6fc; line-height: 1.3; }
+#invest-faq .mk-card p { margin: 0; color: #b8c3d3; font-size: 15px; line-height: 1.6; }
+
+/* numbered lists in side cards: keep links inline with their sentence */
+.cw-card-interactive ol > li.flex { display: block; padding-left: 1.5em; text-indent: -1.5em; }
+.cw-card-interactive ol > li.flex > span:first-child { display: inline-block; width: 1.5em; text-indent: 0; }
+@media (min-width: 900px) {
+    #invest-faq .mk-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #invest-faq .mk-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

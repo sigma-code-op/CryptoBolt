@@ -131,7 +131,7 @@ sales_body = f'''<main id="main" tabindex="-1">
     <span class="mk-eyebrow">Trading Course Pro</span>
     <h1>Build a trading plan you can actually test.</h1>
     <p>An online course for beginners who are done guessing. {N_LESSONS} lessons that take you from the maths of an edge to a tested, written system: measure an edge, size every trade, understand how crypto markets really work, and use tools that run on <em>your own trades</em>. Finish with a certificate. $6, one time.</p>
-    <div class="eb-actions" style="justify-content:center;margin-top:18px;">
+    <div class="eb-actions" style="justify-content:flex-start;margin-top:28px;">
         <a href="course-pro" class="mk-btn mk-btn-ghost">Try 2 lessons free</a>
         <a href="contact?topic=course" class="mk-btn mk-btn-primary">Order for $6</a>
     </div>

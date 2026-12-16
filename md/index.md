@@ -4,315 +4,212 @@
 
 Source: https://cryptobolt.io/
 
-2027
+[**BTC**—](https://cryptobolt.io/bitcoin)
 
-✨ New Year Offer · Limited time
+[**ETH**—](https://cryptobolt.io/ethereum)
 
-## Start the year smarter, not poorer.
+[**SOL**—](https://cryptobolt.io/solana)
 
-Both ebooks are now **$5** instead of $9, and every ebook order comes with **Trading Course Pro free**. One purchase, a full learning kit.
+[**BNB**—](https://cryptobolt.io/app)
 
-$9
+[**XRP**—](https://cryptobolt.io/app)
 
-$5per ebook
+[**DOGE**—](https://cryptobolt.io/app)
 
-**44%***OFF*
+[**ADA**—](https://cryptobolt.io/app)
 
-*📘* 2 ebooks · 160 pages each
+[**AVAX**—](https://cryptobolt.io/app)
 
-*🎓* Course Pro included
+[**LINK**—](https://cryptobolt.io/app)
 
-*💰* Save $4 per book
+[**SUI**—](https://cryptobolt.io/app)
 
-25 online lessons, a certificate of completion, a trade journal that finds your leaks, a risk simulator and a plan builder, unlocked in your CryptoBolt account when you buy any ebook.
+## Start in three steps. No account needed.
 
-Days
+The order most new traders wish they had followed: look first, size the risk, then practise with money that is not real.
 
-:
+1. 1 Pick a coin and watch it live Open the terminal, choose BTC or any of hundreds of pairs, and read the chart, order book and funding together. [Open the terminal](https://cryptobolt.io/app)
+2. 2 Size the trade before you take it Use the position size and liquidation calculators to see what you can lose and where the trade breaks. [Size a position](https://cryptobolt.io/position-size-calculator)
+3. 3 Practise with $10,000 of paper money Place the same trade in paper trading at live prices and keep a record of every fill and your equity curve. [Start practising](https://cryptobolt.io/trade)
 
-Hours
+## One desk. Everything you need to trade with a plan.
 
-:
+All of it runs in your browser. Look around without an account, and sign in only when you want your watchlist, alerts and paper trades on every device.
 
-Min
+### Trading terminal
 
-:
+Live Binance charts, order book, trade tape and funding rates, with prices from six exchanges side by side.
 
-Sec
+Open the terminal
 
-Offer time remaining
+Link: https://cryptobolt.io/app
 
-[Get the ebooks + free course →](https://cryptobolt.io/ebook?offer=newyear#crypto-clarity)
+### Paper trading
 
-[See Trading Course Pro](https://cryptobolt.io/trading-course-pro)
+Spot and futures with $10,000 of virtual money at live prices, with an equity curve and every fill kept.
 
-Order any ebook before the timer ends and Trading Course Pro is added free to your account. One free course per customer. Education only, not financial advice.
-
-NEW EBOOK · 160 PAGES
-
-## Don’t learn crypto
-from your losses.
-
-Crypto has no refund button. Most beginners lose money to the same few mistakes: **no risk plan, too much leverage, and scams they could have spotted.** Crypto Clarity teaches you all three in plain English, before they cost you real money.
-
-$9$5one-time · PDF · **44% off**
-
-[Get Crypto Clarity](https://cryptobolt.io/ebook)
-
-[Read a free sample](https://cryptobolt.io/assets/ebook/Crypto-Clarity-Sample.pdf)
-
-**A quick test:** a 10× leveraged long is liquidated by a drop of only about **9.5%**. At 50× it is about **1.5%**. If you did not know that number before trading, this book is for you.
-
-### Stay safe
-
-Wallets, seed phrases, exchange risk and the scam patterns that cost people the most, with a security checklist.
-
-### Size every trade
-
-Position sizing, stop-losses, expectancy and liquidation maths, with worked examples you can copy.
-
-### Follow a plan
-
-A written plan template, a trade journal and a 90-day roadmap so you act on rules, not emotions.
-
-- 17 chapters
-- 100+ glossary terms
-- Exercises in every chapter
-- No price predictions
-
-Education only. Not financial advice.
-
-Getting started
-
-## From open tab to live chart in under a minute.
-
-No account, no download, no credit card. The terminal loads with live data the moment you land on it.
-
-### Open the terminal
-
-Click Launch Terminal — prices, charts, and the order book start streaming from Binance immediately, no login wall in the way.
-
-### Pick your pair and set alerts
-
-Search any spot or futures pair, layer on indicators, and set a price alert so you can stop watching the screen.
-
-### Add AI research when you're ready
-
-Drop in a free Groq API key to unlock the AI research desk, or create an account to sync your watchlist and paper trades across devices.
-
-What's inside
-
-## One terminal, the whole desk.
-
-Everything you'd normally stitch together from five different tabs — prices, charts, order flow, positions, and research — built to work together.
-
-Charting
-
-### TradingView-grade charts, tuned for speed
-
-Candlesticks streamed straight from Binance with RSI, MACD, Bollinger Bands, EMA/MA and VWAP layered on — no plugin, no paywall.
-
-Link: https://cryptobolt.io/features#charting
-
-AI
-
-### AI Research desk
-
-Grounded in live news, funding rates, and Fear & Greed sentiment — not a single indicator guessing in the dark.
-
-Link: https://cryptobolt.io/features#ai-research
-
-Order flow
-
-### Order book & trade tape
-
-Live depth and prints so you can see where size is actually sitting, not just where price last was.
-
-Link: https://cryptobolt.io/features#orderbook
-
-Portfolio
-
-### Spot & futures tracking
-
-Holdings, leveraged positions, liquidation estimates, and unrealized P&L in one place.
-
-Link: https://cryptobolt.io/features#portfolio
-
-Alerts
-
-### Price alerts
-
-Set a level, keep browsing. CryptoBolt watches the tape and pings you when it's crossed.
-
-Link: https://cryptobolt.io/features#alerts
-
-Practice
-
-### Paper trading account
-
-Trade live prices with virtual funds first. See your equity curve before risking real money.
+Start practising
 
 Link: https://cryptobolt.io/trade
 
-[See every feature](https://cryptobolt.io/features)
+### AI research
 
-Crypto AI Research Desk
+Ask about any coin and see what the answer was built from: prices, funding, news and indicators.
 
-## Stop guessing. Let the crypto AI read the tape first.
+Ask the AI
 
-Ask about any pair and get a structured read — grounded in live news, multi-timeframe technicals, funding-rate positioning, and Fear & Greed sentiment. No hallucinated price predictions, just context.
+Link: https://cryptobolt.io/ai
 
-- Grounded in live news and sentiment, not a single indicator
-- Volatility-aware, ATR-based trade plan structure
-- Free — bring your own Groq API key to enable it
+### Backtester
 
-[Open AI Research](https://cryptobolt.io/ai)
+Test a rule on up to 5,000 real candles with fees and slippage, then check it on data it has not seen.
 
-No signup required to try it
+Test a strategy
 
-Live AI read
+Link: https://cryptobolt.io/crypto-backtester
 
-Live numbers load when this card scrolls into view.
+### Chrome extension
 
-Measured data and AI interpretation are shown separately. Education only, not financial advice.
+A watchlist, price alerts and the risk calculators right in your browser toolbar.
 
-Why CryptoBolt
+Add to Chrome
 
-## Built to replace the five tabs you already have open.
+Link: https://cryptobolt.io/chrome-extension
 
-Paid terminals bundle these tools behind a subscription and a signup wall. CryptoBolt doesn't.
+## Twenty calculators. Each answers one real question.
 
-### CryptoBolt
+Every result shows the formula and assumptions behind it, so you can check the number yourself.
 
-- Free, full-featured terminal — no tier locks core charting or the order book
-- Live data loads with no signup; create an account only if you want cross-device sync
-- AI research grounded in live news, funding rates, and sentiment — not one indicator
-- Open source on GitHub, so you can see exactly what runs and how your data's handled
+[See all twenty](https://cryptobolt.io/crypto-calculators)
 
-### Typical paid terminal
+[Where does this position get liquidated?*Liquidation price*](https://cryptobolt.io/liquidation-price-calculator)
 
-- Monthly subscription to unlock full charting and order flow
-- Account required before you can see live data at all
-- Indicator-only signals with no news or sentiment context
-- Closed source — you take the pricing and the data handling on faith
+[How big should this trade be?*Position size*](https://cryptobolt.io/position-size-calculator)
 
-Reality check
+[How likely is my liquidation?*Liquidation odds*](https://cryptobolt.io/liquidation-probability-calculator)
 
-## How far can price move before leverage ends the trade?
+[Is the target worth the stop?*Risk-reward*](https://cryptobolt.io/risk-reward-calculator)
 
-Drag the slider. It is simple arithmetic, and it is the number most new futures traders never look up before clicking buy.
+[How many losses in a row should I expect?*Losing streak*](https://cryptobolt.io/losing-streak-calculator)
 
-Leverage: **10x**
+[What does holding this perpetual cost?*Funding fee*](https://cryptobolt.io/funding-fee-calculator)
 
-fall that liquidates a long (approx.)
+[What did I really pay across my buys?*Average price*](https://cryptobolt.io/crypto-average-price-calculator)
 
-position opened with $1,000 margin
+[Will this grid bot cover its fees?*Grid bot profit*](https://cryptobolt.io/grid-bot-profit-calculator)
 
-swing in your account for each 1% price move
+## New to trading? Learn it in the right order.
 
-Simplified isolated-margin long with 0.5% maintenance margin. Real exchanges differ. Education only, not financial advice.
+Twelve short lessons, each with a quiz and a tool to try. Finish all twelve and download your certificate of completion. Free, and your progress stays in your browser.
 
-- **3x**about a 33% fall
-- **10x**about a 9.5% fall
-- **25x**about a 3.5% fall
-- **50x**about a 1.5% fall
-- **100x**about a 0.5% fall
+[Start lesson 1](https://cryptobolt.io/course-what-is-trading)
 
-[Open the liquidation calculator](https://cryptobolt.io/liquidation-price-calculator)
+[See the course](https://cryptobolt.io/trading-course)
 
-[Size a trade from your risk](https://cryptobolt.io/position-size-calculator)
+1. Foundations [What trading is, and what it is not](https://cryptobolt.io/course-what-is-trading) [How a market works](https://cryptobolt.io/course-how-markets-work) [Reading candles and timeframes](https://cryptobolt.io/course-how-to-read-candlestick-charts)
+2. Your first trade [Market, limit and stop orders](https://cryptobolt.io/course-order-types) [The real cost of a trade](https://cryptobolt.io/course-trading-costs) [Leverage and liquidation](https://cryptobolt.io/course-leverage-for-beginners)
+3. Protecting your money [How much to risk](https://cryptobolt.io/course-position-sizing) [Stops and risk-reward](https://cryptobolt.io/course-stop-loss-and-risk-reward) [Your biggest opponent](https://cryptobolt.io/course-trading-psychology)
+4. Building a process [Trend, support and resistance](https://cryptobolt.io/course-trend-support-resistance) [A trading plan and journal](https://cryptobolt.io/course-trading-plan-and-journal) [Your first 30 days](https://cryptobolt.io/course-first-30-days)
 
-Start here
+Looking something up? The [glossary](https://cryptobolt.io/glossary) explains every term in plain English, and the [articles](https://cryptobolt.io/blog) go deeper on funding, open interest and order books.
 
-## Pick what you are here to do.
+New Year offer
 
-Everything below is free and already on the site. Choose a path and we will point you to the three pages worth opening first.
+## Both ebooks for $5 each $9, plus Trading Course Pro free
 
-[**Free 12-lesson course**Four modules from what a market is to a written trading plan, with a quiz after each lesson.](https://cryptobolt.io/trading-course)
+*Crypto Clarity* and *The Complete Book of Candlestick Patterns*. Order either one before 3 January and Trading Course Pro ($6) is added to your account.
 
-[**Paper trade with $10,000 of virtual cash**Use live Binance prices with no real money at risk and see your equity curve.](https://cryptobolt.io/crypto-paper-trading)
+19d 00h 00m 00s
 
-[**Plain-English glossary**Every term you will hit in the first month, defined without jargon.](https://cryptobolt.io/glossary)
+[See the ebooks](https://cryptobolt.io/ebook)
 
-[**Liquidation price calculator**See exactly where leverage ends a trade, with worked examples and a leverage table.](https://cryptobolt.io/liquidation-price-calculator)
+## Built in public, by one developer.
 
-[**Funding fee calculator**Turn a funding rate into dollars per day, month and year.](https://cryptobolt.io/funding-fee-calculator)
+These are the rules the site follows.
 
-[**Risk of ruin calculator**Estimate how likely a given risk per trade is to blow up an account.](https://cryptobolt.io/risk-of-ruin-calculator)
+### No price predictions
 
-[**Crypto backtester**Test seven strategies on Binance candles with fees, slippage, leverage and an out-of-sample split.](https://cryptobolt.io/crypto-backtester)
+We explain what the numbers mean and how the tools work. We never say where a coin is going. [Why](https://cryptobolt.io/why-we-dont-predict-crypto-prices)
 
-[**Grid bot profit calculator**Check what a grid setup could earn, and where it stops working.](https://cryptobolt.io/grid-bot-profit-calculator)
+### Every number shows its source
 
-[**AI research desk**A structured read grounded in live data, with trade levels computed by code.](https://cryptobolt.io/ai)
+Prices come straight from exchange APIs in your browser, and AI answers list the data they used.
 
-[See every free calculator](https://cryptobolt.io/crypto-calculators)
+### The code is open
 
-From the desk
+Read how every calculator works on [GitHub](https://github.com/sigma-code-op/CryptoBolt).
 
-## Notes on reading the market.
+### Changes are written down
 
-Short, practical write-ups on the tools and mechanics inside the terminal — no price predictions, just how things actually work.
+Every feature and fix is dated in the [changelog](https://cryptobolt.io/releases), and the [editorial policy](https://cryptobolt.io/editorial-policy) explains how articles are checked.
 
-Sentiment · 4 min read
+## Fresh from the blog. Worked examples, no hype.
 
-### Reading the Fear & Greed index without overreacting to it
+Every article explains one idea with real numbers you can check in the calculators.
 
-What the index actually measures, and why it's a context clue, not a signal.
+[Read all articles](https://cryptobolt.io/blog)
 
-Read the post →
+Strategy · 9 min read
 
-Link: https://cryptobolt.io/fear-and-greed-index
+### The most useful crypto tools in 2027: 5 free tools every trader should use
 
-Mechanics · 5 min read
+Five free tools that manage risk: edge, leverage, slippage, challenge odds and scale-in sizing, with worked examples.
 
-### Spot vs. perpetual futures: what actually changes
+Read the post
 
-Ownership, leverage, funding, and liquidation — the differences that matter before you pick either.
+Link: https://cryptobolt.io/most-useful-crypto-tools-2027
 
-Read the post →
+Mechanics · 8 min read
 
-Link: https://cryptobolt.io/spot-vs-futures
+### How to calculate crypto profit and loss: spot, futures, fees and break-even
 
-Product · 4 min read
+The same price move can mean very different profit once fees, leverage and average cost are counted. Here is the maths, step by step.
 
-### How CryptoBolt's AI research stays grounded in real data
+Read the post
 
-Inside the two-pass pipeline that separates research from the final read.
+Link: https://cryptobolt.io/how-to-calculate-crypto-profit-and-loss
 
-Read the post →
+Risk · 7 min read
 
-Link: https://cryptobolt.io/ai-research-grounded-data
+### Risk-reward ratio and win rate: why a 40% win rate can still work
 
-FAQ
+A trader who wins 40% can beat one who wins 60%. The ratio, the win rate and the losing streaks, explained with arithmetic.
+
+Read the post
+
+Link: https://cryptobolt.io/risk-reward-ratio-and-win-rate
 
 ## Common questions about CryptoBolt
 
-### Is CryptoBolt free to use?
+Something else? [Send a message](https://cryptobolt.io/contact) or email [info@cryptobolt.io](mailto:info@cryptobolt.io).
+
+Is CryptoBolt free to use?
 
 Yes. CryptoBolt is free — live prices, charts, order book, portfolio tracking, and alerts all run with no signup. The AI market analysis feature uses a bring-your-own-key model with Groq, so you can add your own free Groq API key to enable it.
 
-### Where does CryptoBolt get its live crypto price data?
+Where does CryptoBolt get its live crypto price data?
 
 Prices, order book depth, and candlestick data stream directly from the Binance public spot and futures WebSocket and REST APIs, so quotes update in real time.
 
-### How does the crypto AI market analysis work?
+How does the crypto AI market analysis work?
 
 CryptoBolt's crypto AI combines multi-timeframe technical confluence, ATR volatility, volume trends, funding-rate positioning, live news, and the Fear & Greed index into a structured market read, rather than relying on a single indicator.
 
-### Can I practice trading before using real money?
+Can I practice trading before using real money?
 
 Yes. The paper trading account lets you buy and sell at live prices with virtual funds, and tracks holdings, P&L, and an equity curve so you can test a strategy risk-free.
 
-### Does CryptoBolt support both spot and futures tracking?
+Does CryptoBolt support both spot and futures tracking?
 
 Yes. CryptoBolt tracks spot portfolio holdings alongside leveraged futures positions, including an estimated liquidation price, stop-loss/take-profit risk-reward, and unrealized P&L.
 
-## Pull up the terminal. Watch the market live.
+## Open the terminal. Watch the market live.
 
-Free to use, nothing to install, no signup required to browse.
+No account, no card, no download. Live charts in a few seconds.
 
-[Launch Terminal](https://cryptobolt.io/app)
+[Launch the terminal](https://cryptobolt.io/app)
+
+[Try a calculator](https://cryptobolt.io/crypto-calculators)
 
 ---
 CryptoBolt is a market-data and education tool, not an exchange and not financial advice. Contact: info@cryptobolt.io

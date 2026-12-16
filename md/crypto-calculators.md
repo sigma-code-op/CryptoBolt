@@ -1,10 +1,10 @@
 # Free Crypto Calculators: Trading, DCA, Staking | CryptoBolt
 
-> Fourteen free crypto calculators: liquidation price and odds, position size, risk-reward, risk of ruin, losing streaks, futures profit, ROI, DCA and more.
+> Twenty free crypto calculators: liquidation price and odds, position size, risk-reward, risk of ruin, losing streaks, futures profit, ROI, DCA and more.
 
 Source: https://cryptobolt.io/crypto-calculators
 
-Fourteen calculators, one habit
+Twenty calculators, one habit
 
 ## The traders who last do the maths before the trade, not after.
 

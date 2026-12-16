@@ -85,19 +85,17 @@ const BUNDLES = {
   ],
   // trade.html
   // Landing page only: its deferred marketing scripts, in the original tag order, minified into one request.
+  // v3 home page (2026-12-15): the three.js hero, GSAP motion, ticker ribbon, live.js
+  // effects and home-extras widgets were retired; the liquidation ladder replaces them.
   'bundle-index.js': [
     'lucide-slim.js',
     'icons-init.js',
-    'marketing-motion.js',
-    'index-ticker-ribbon.js',
-    'index-ai-status.js',
     'cookie-consent.js',
-    'live.js',
-    'engage.js',
-    'home-extras.js',
     'mobile-nav.js',
     'webmcp.js',
     'lang-switcher.js',
+    'home-ladder.js',
+    'home-alive.js',
   ],
   'bundle-trade.js': [
     '00-config.js',

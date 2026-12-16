@@ -28,7 +28,7 @@
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0b0e11">
+    <meta name="theme-color" content="#0b1426">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CryptoBolt">
@@ -48,10 +48,8 @@
     <meta name="twitter:image" content="https://cryptobolt.io/assets/og-image.png">
     <meta name="twitter:image:alt" content="CryptoBolt Releases">
 
-    <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 881px)">
-        <link rel="stylesheet" href="css/dist/bundle-marketing.css?v=20261215">
+    <link rel="preload" href="/assets/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/dist/site.css?v=20261215v3">
     <style>
         .mkx-rel-wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 100px; display: grid; grid-template-columns: 200px 1fr; gap: 56px; align-items: start; }
         .mkx-rel-side { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 22px; }
@@ -100,9 +98,6 @@
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "Organization", "@id": "https://cryptobolt.io/#organization", "name": "CryptoBolt", "alternateName": "Crypto Bolt", "founder": {"@type": "Person", "name": "Harman", "jobTitle": "Founder & Developer", "url": "https://cryptobolt.io/about"}, "url": "https://cryptobolt.io/", "logo": {"@type": "ImageObject", "url": "https://cryptobolt.io/assets/android-chrome-512.png", "width": 512, "height": 512}, "image": "https://cryptobolt.io/assets/og-image.png", "description": "CryptoBolt is a free crypto market research and analysis platform with live Binance spot and futures data, charts, paper trading, calculators and AI-assisted research. It is an education and analysis tool, not an exchange and not financial advice.", "email": "info@cryptobolt.io", "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "email": "info@cryptobolt.io", "url": "https://cryptobolt.io/contact", "availableLanguage": ["English"]}], "knowsAbout": ["Cryptocurrency market data", "Technical analysis", "Crypto paper trading", "Perpetual futures"], "sameAs": ["https://x.com/cryptobolt5fvj", "https://github.com/sigma-code-op/CryptoBolt", "https://youtube.com/@cryptobolt-1", "https://www.facebook.com/profile.php?id=61595142351905"]}
     </script>
-<link rel="stylesheet" href="css/engage.css?v=20261128">
-    <link rel="stylesheet" href="css/mega-nav.css?v=20261215">
-    <link rel="stylesheet" href="css/theme.css?v=20261215">
 </head>
 
 <body class="mk">
@@ -292,6 +287,7 @@
 
 <section class="mkx-rel-wrap">
     <nav class="mkx-rel-side" aria-label="Jump to release">
+            <a href="#rel-1-32-0"><span class="mkx-rel-date">Dec 15, 2026</span><span class="mkx-rel-ver">v1.32.0</span></a>
             <a href="#rel-1-31-0"><span class="mkx-rel-date">Dec 14, 2026</span><span class="mkx-rel-ver">v1.31.0</span></a>
             <a href="#rel-1-30-0"><span class="mkx-rel-date">Dec 6, 2026</span><span class="mkx-rel-ver">v1.30.0</span></a>
             <a href="#rel-1-29-0"><span class="mkx-rel-date">Dec 4, 2026</span><span class="mkx-rel-ver">v1.29.0</span></a>
@@ -327,6 +323,22 @@
             <a href="#data-sources"><span class="mkx-rel-date">Reference</span><span class="mkx-rel-ver">Data sources</span></a>
     </nav>
     <div>
+        <article class="mkx-rel-entry" id="rel-1-32-0">
+            <div class="mkx-rel-meta"><span class="mkx-rel-tag">v1.32.0</span><span class="mkx-rel-when">December 15, 2026</span></div>
+            <h2>A new look for the whole site, and a home page that shows the risk first.</h2>
+            <p class="mkx-rel-label">What's new</p>
+            <ul>
+                <li>The home page opens with a live liquidation ladder: pick BTC, ETH or SOL, long or short, and see where a position opened at the current Binance price is liquidated at 2x to 100x. Rows that sit inside the coin's last 24 hours of movement are marked in red.</li>
+                <li>Every page shares one design: bold Space Grotesk headings with a green-to-violet gradient, IBM Plex for reading, a deep navy background with a soft glow, glass cards that lift when you hover, and glowing green buttons. Calculators, widgets and live panels get the same gradient frame as the home page ladder.</li>
+                <li>The home page now leads with what you can do: a live price strip, a three-step start, the terminal, paper trading, AI research and the backtester, the questions the calculators answer, the free course in order and the latest articles. The liquidation ladder also has a row where you type your own leverage.</li><li>The terminal, paper trading, AI research, account and invest pages use the same look, with larger, easier-to-read text on tablets and desktops.</li><li>The glossary search bar is compact and stays out of the way while you scroll, and every term is its own card.</li>
+            </ul>
+            <p class="mkx-rel-label">Fixes</p>
+            <ul>
+                <li>Public pages load one stylesheet instead of five to eight, and the home page no longer downloads the 3D hero, GSAP or the scroll-effect script. Fewer requests before the first paint, especially on phones.</li>
+                <li>The 404 page now has the full navigation and works from any address (it used to lose its menu on deep links).</li>
+                <li>Nothing on a page waits for a scroll animation before it appears.</li>
+            </ul>
+        </article>
         <article class="mkx-rel-entry" id="rel-1-31-0">
             <div class="mkx-rel-meta"><span class="mkx-rel-tag">v1.31.0</span><span class="mkx-rel-when">December 14, 2026</span></div>
             <h2>The CryptoBolt Chrome extension, plus faster, more accessible pages.</h2>
@@ -834,12 +846,11 @@
 <script src="js/footer-year.js"></script>
 <script src="js/mobile-nav.js?v=20260825" defer></script>
 <script src="js/cookie-consent.js?v=20261215" defer></script>
-<script src="js/live.js?v=20261117" defer></script>
 <script src="js/engage.js?v=20261126" defer></script>
 <script src="js/shadcn-ui.js?v=20260823" defer></script>
 <script defer src="js/webmcp.js?v=20261101"></script>
 <script src="js/lang-switcher.js?v=20261114b" defer></script>
 <script src="js/mega-nav.js?v=20261215" defer></script>
-<script src="js/theme.js?v=20261215" defer></script>
+<script src="js/theme.js?v=20261215b" defer></script>
 </body>
 </html>

@@ -28,7 +28,7 @@ Simulates thousands of funded-challenge attempts and shows which rule is most li
 2. Note the break-even win rate you needed against what you achieved.
 3. Paste your own numbers and compare.
 
-[See all 14 calculators](https://cryptobolt.io/crypto-calculators)
+[See all calculators](https://cryptobolt.io/crypto-calculators)
 
 [How the tools are built](https://cryptobolt.io/editorial-policy)
 

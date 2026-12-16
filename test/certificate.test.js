@@ -82,7 +82,9 @@ test('hub page ships the certificate section, assets and schema', () => {
   const hub = readFileSync(new URL('../trading-course.html', import.meta.url), 'utf8');
   assert.ok(hub.includes('data-cert-canvas'));
   assert.ok(hub.includes('js/certificate.js'));
-  assert.ok(hub.includes('css/certificate.css'));
+  // certificate styles ship inside the v3 site stylesheet (scripts/build-site-css.js bundles css/certificate.css)
+  assert.ok(hub.includes('css/dist/site.css'));
+  assert.ok(readFileSync(new URL('../scripts/build-site-css.js', import.meta.url), 'utf8').includes("'certificate.css'"));
   assert.ok(hub.includes('educationalCredentialAwarded'));
   assert.ok(hub.includes('Do I get a certificate?'));
 });

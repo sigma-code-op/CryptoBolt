@@ -45,6 +45,7 @@ const BUNDLES = {
     'ui-elevate.css',
     'home.css',
     'pro-desk.css',
+    'app-skin.css', // v3 look for the app pages, always last
   ],
   // index.html, features.html (no shadcn-ui.css)
   'bundle-marketing.css': [
@@ -78,6 +79,7 @@ const BUNDLES = {
     'ui-elevate.css',
     'home.css',
     'ai.css',
+    'app-skin.css', // v3 look for the app pages, always last
   ],
 };
 
