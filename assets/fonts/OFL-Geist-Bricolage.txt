@@ -1,0 +1,7 @@
+Fonts bundled with CryptoBolt (site v4), all licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org):
+
+- Geist and Geist Mono, Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
+- Bricolage Grotesque, Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+
+Distributed as variable WOFF2 subsets (Latin) via the Fontsource project (https://fontsource.org).

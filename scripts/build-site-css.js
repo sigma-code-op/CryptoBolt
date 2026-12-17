@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 // ---------------------------------------------------------------------------
-// CryptoBolt v3: build the one stylesheet every public page loads.
+// CryptoBolt v4 "Bolt Noir": build the one stylesheet every public page loads.
 //
-//   css/site-core.css      tokens, base type, nav, footer, shared parts
-//   + component modules    (course, certificate, offer, video),
-//                           unchanged sources
-//   + css/site-finish.css  brings the modules in line with v3
-//   + css/site-alive.css   depth, glow and hover layer (v3.1), always last
+//   css/site-core.css      tokens, backdrop, type, forms, buttons, nav, page heads,
+//                          article typography, tables, cards, footer
+//   css/site-home.css      home page (hp-*)
+//   + component modules    (video, course, certificate, offer)
+//   + css/site-finish.css  calculators, article add-ons, ebook / contact /
+//                          release / extension pages, module refinements
 //   = css/dist/site.css    (comments stripped, whitespace collapsed)
+//
+// css/site-alive.css (the v3.1 glow patch) is retired: v4 builds depth in
+// from the start instead of layering it on top.
 //
 // Edit the sources, then run `npm run build:site-css`. Pages point at the
 // output through scripts/apply-site-css.py (also run by `npm run build:nav`).
@@ -27,7 +31,6 @@ const ORDER = [
   'certificate.css',
   'offer.css',
   'site-finish.css',
-  'site-alive.css',
 ];
 
 function minify(css) {
