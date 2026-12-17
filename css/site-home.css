@@ -89,18 +89,18 @@
 .mk .hp-seg button[aria-pressed="true"] { background: rgba(45, 226, 163, .18); color: #c5fae3; box-shadow: inset 0 0 0 1px rgba(45, 226, 163, .4); }
 .mk .hp-ladder.is-short .hp-seg button[data-side="short"][aria-pressed="true"] { background: rgba(255, 93, 115, .17); color: #ffc7ce; box-shadow: inset 0 0 0 1px rgba(255, 93, 115, .45); }
 
-.mk .hp-quote { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 16px; padding: 26px 22px 20px; }
-.mk .hp-pair { grid-column: 1 / -1; color: var(--fog); font-size: 16px; }
-.mk .hp-price { color: var(--paper); font: 500 clamp(40px, 4.4vw, 58px)/1.02 var(--f-mono); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.mk .hp-quote { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 26px 22px 20px; min-width: 0; }
+.mk .hp-pair { flex: 0 0 100%; color: var(--fog); font-size: 16px; }
+.mk .hp-price { min-width: 0; max-width: 100%; color: var(--paper); font: 500 clamp(40px, 4.4vw, 58px)/1.02 var(--f-mono); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .mk .hp-price.is-up { animation: hp-up 1s ease-out; }
 .mk .hp-price.is-down { animation: hp-down 1s ease-out; }
 @keyframes hp-up { from { color: var(--bid-hi); text-shadow: 0 0 26px rgba(45, 226, 163, .8); } to { color: var(--paper); text-shadow: none; } }
 @keyframes hp-down { from { color: var(--ask); text-shadow: 0 0 26px rgba(255, 93, 115, .8); } to { color: var(--paper); text-shadow: none; } }
-.mk .hp-chg { white-space: nowrap; padding: 5px 11px; border-radius: 9px; font: 550 16px/1.2 var(--f-mono); color: var(--fog); background: rgba(255, 255, 255, .06); justify-self: start; }
+.mk .hp-chg { flex: none; max-width: 100%; white-space: nowrap; padding: 5px 11px; border-radius: 9px; font: 550 16px/1.2 var(--f-mono); color: var(--fog); background: rgba(255, 255, 255, .06); justify-self: start; }
 .mk .hp-chg:empty { display: none; }
 .mk .hp-chg.is-pos { color: var(--bid); background: rgba(45, 226, 163, .14); }
 .mk .hp-chg.is-neg { color: var(--ask); background: rgba(255, 93, 115, .14); }
-.mk .hp-status { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 9px; margin-top: 10px; color: var(--fog); font-size: 15px; }
+.mk .hp-status { flex: 0 0 100%; display: flex; align-items: center; gap: 9px; margin-top: 10px; color: var(--fog); font-size: 15px; }
 .mk .hp-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--fog); }
 .mk .hp-ladder[data-state="live"] .hp-status::before { background: var(--bid); box-shadow: 0 0 12px var(--bid); animation: hp-blink 2s ease-in-out infinite; }
 .mk .hp-ladder[data-state="example"] .hp-status::before { background: var(--amber); }
@@ -360,3 +360,14 @@
     .mk .hp-card:hover, .mk .hp-q:hover, .mk .hp-rule:hover, .mk .hp-step:hover { transform: none; }
     .mk .hp-ladder { transform: none; }
 }
+
+/* live quote on narrow phones: keep a six-figure price and the 24h badge inside the card */
+@media (max-width: 400px) {
+    .mk .hp-quote { padding: 22px 18px 18px; }
+    .mk .hp-price { font-size: clamp(31px, 10.4vw, 40px); }
+    .mk .hp-chg { font-size: 14.5px; padding: 4px 9px; }
+}
+
+/* every cell in a ladder row carries the same divider, so each row line runs the full width */
+.mk .hp-table > tbody > tr > th, .mk .hp-table > tbody > tr > td { border-top: 1px solid var(--rule); }
+.mk .hp-table > tfoot > tr > th, .mk .hp-table > tfoot > tr > td { border-top: 1px dashed rgba(45, 226, 163, .4); }

@@ -719,10 +719,11 @@ html:not(.mn-js) .mn-item:focus-within > .mn-panel { visibility: visible; opacit
 .mk th { padding: 15px 20px; text-align: left; vertical-align: bottom; background: rgba(255, 255, 255, .045); color: var(--paper); font: 650 14.5px/1.3 var(--f-sans); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; border-bottom: 1px solid var(--rule-2); }
 .mk td { padding: 15px 20px; text-align: left; vertical-align: top; color: var(--body); border-top: 1px solid var(--rule); line-height: 1.5; }
 .mk tr:first-child > td { border-top: 0; }
+.mk thead + tbody > tr:first-child > td, .mk thead + tbody > tr:first-child > th { border-top: 1px solid var(--rule); }
 .mk tbody tr { transition: background-color .15s ease; }
 .mk tbody tr:hover > * { background: rgba(45, 226, 163, .05); }
 .mk td strong { color: var(--paper); }
-.mk tbody th { white-space: normal; background: transparent; color: var(--paper); font-family: var(--f-sans); text-transform: none; letter-spacing: 0; font-size: 17px; border-top: 1px solid var(--rule); border-bottom: 0; }
+.mk tbody th { vertical-align: top; white-space: normal; background: transparent; color: var(--paper); font-family: var(--f-sans); text-transform: none; letter-spacing: 0; font-size: 17px; border-top: 1px solid var(--rule); border-bottom: 0; }
 .mk td:not(:first-child) { font-family: var(--f-mono); font-size: 16px; font-weight: 450; }
 .mk .mk-article td:not(:first-child), .mk .px-rows dd, .mk .cp-cmp td { font-family: inherit; }
 
@@ -827,10 +828,17 @@ html:not(.mn-js) .mn-item:focus-within > .mn-panel { visibility: visible; opacit
 .mk .mk-coin-stat-label { color: var(--fog); font-size: 15px; }
 .mk .mk-coin-stat-val { color: var(--paper); font: 550 19px/1.4 var(--f-mono); font-variant-numeric: tabular-nums; }
 .mk .mk-coin-stat-sub { color: var(--fog); font-size: 14.5px; }
+.mk .mk-coin-stat { min-width: 0; }
+.mk .mk-coin-stat-val { overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+    .mk .mk-coin-stat { padding: 15px 16px; }
+    .mk .mk-coin-stat-label, .mk .mk-coin-stat-sub { font-size: 14px; }
+    .mk .mk-coin-stat-val { font-size: 17px; letter-spacing: -.02em; }
+}
 .mk .mk-coin-note { margin: 0; padding: 14px 24px; border-top: 1px solid var(--rule); color: var(--fog); font-size: 15px; }
 @media (max-width: 700px) {
     .mk .mk-coin-main { grid-template-columns: 1fr; }
-    .mk .mk-coin-stats { grid-template-columns: 1fr 1fr; }
+    .mk .mk-coin-stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .mk .mk-coin-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
@@ -1065,4 +1073,9 @@ html.fx-on .fx.fx-in { opacity: 1; transform: none; }
     html, body.mk { background: #fff !important; color: #000 !important; }
     .mk h1, .mk h2, .mk h3, .mk h4, .mk strong, .mk a { color: #000 !important; -webkit-text-fill-color: #000 !important; background: none !important; }
     .mk .mk-article p, .mk .mk-article li { color: #111 !important; font-size: 12pt; }
+}
+
+/* coin pages: one stat per row on the narrowest phones (after the 700px two-column rule) */
+@media (max-width: 340px) {
+    .mk .mk-coin-stats { grid-template-columns: minmax(0, 1fr); }
 }
