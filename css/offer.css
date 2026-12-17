@@ -118,7 +118,7 @@
 /* animated gold/cyan rim */
 .ny-rim { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: 0; pointer-events: none;
   background: conic-gradient(from var(--ny-a), rgba(255,198,92,.95), rgba(255,255,255,.05) 22%, rgba(79,216,232,.9) 48%, rgba(255,255,255,.05) 72%, rgba(255,198,92,.95));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
   animation: ny-spin 8s linear infinite; }
 @keyframes ny-spin { to { --ny-a: 360deg; } }
 .ny-banner > *:not(.ny-rim):not(.ny-year):not(.ny-confetti) { position: relative; z-index: 2; }

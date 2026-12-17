@@ -517,6 +517,24 @@ html:not(.mn-js) .mn-item:focus-within > .mn-panel { visibility: visible; opacit
     .mk .mk-logo-mark { width: 30px; height: 30px; border-radius: 9px; }
     .mk .mk-logo-mark svg { width: 16px; height: 16px; }
 }
+/* phones at 360-400 px: the bar must hold logo + Launch Terminal + menu button without pushing the button off-screen */
+@media (max-width: 400px) {
+    .mk .mk-nav { gap: 6px; padding-inline: 14px; }
+    .mk .mk-logo { font-size: 18.5px; gap: 7px; min-width: 0; }
+    .mk .mk-logo-mark { width: 28px; height: 28px; border-radius: 8px; }
+    .mk .mk-nav-cta .mk-btn-primary { min-height: 40px; padding: 0 11px; font-size: 14px; white-space: nowrap; }
+    .mk .mk-burger { width: 40px; height: 40px; }
+}
+/* very narrow screens (320-339 px): the same Launch Terminal link sits at the top of the menu sheet, so the bar keeps only logo + menu */
+@media (max-width: 339px) {
+    .mk .mk-nav-cta .mk-btn-primary { display: none; }
+}
+/* long button labels wrap instead of being cut off */
+.mk .mk-btn { max-width: 100%; }
+@media (max-width: 520px) {
+    .mk .mk-btn { white-space: normal; text-align: center; line-height: 1.25; padding-block: 12px; }
+    .mk .mk-nav-cta .mk-btn { white-space: nowrap; padding-block: 0; }
+}
 
 /* ---------------------------------------------------------------- page heads
    <header class="mk-fhero"> = inner pages, <header class="mk-hero"> = hubs. */
@@ -704,7 +722,7 @@ html:not(.mn-js) .mn-item:focus-within > .mn-panel { visibility: visible; opacit
 .mk tbody tr { transition: background-color .15s ease; }
 .mk tbody tr:hover > * { background: rgba(45, 226, 163, .05); }
 .mk td strong { color: var(--paper); }
-.mk tbody th { background: transparent; color: var(--paper); font-family: var(--f-sans); text-transform: none; letter-spacing: 0; font-size: 17px; border-top: 1px solid var(--rule); border-bottom: 0; }
+.mk tbody th { white-space: normal; background: transparent; color: var(--paper); font-family: var(--f-sans); text-transform: none; letter-spacing: 0; font-size: 17px; border-top: 1px solid var(--rule); border-bottom: 0; }
 .mk td:not(:first-child) { font-family: var(--f-mono); font-size: 16px; font-weight: 450; }
 .mk .mk-article td:not(:first-child), .mk .px-rows dd, .mk .cp-cmp td { font-family: inherit; }
 
@@ -844,6 +862,7 @@ html:not(.mn-js) .mn-item:focus-within > .mn-panel { visibility: visible; opacit
 .mk .mk-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; grid-auto-rows: 1fr; align-items: stretch; }
 .mk .mk-more-grid > * { display: flex; flex-direction: column; gap: 10px; padding: 28px 26px; transition: transform .25s var(--ease), border-color .25s ease; }
 .mk .mk-more-grid > *:hover { transform: translateY(-4px); border-color: rgba(45, 226, 163, .4); }
+@media (max-width: 640px) { .mk .mk-more-grid { grid-auto-rows: auto; } .mk .mk-more-grid > * { padding: 24px 22px; } }
 .mk .mk-more-grid h3 { font-size: 22px; margin: 0; }
 .mk .mk-more-grid p { font-size: 17px; line-height: 1.6; color: var(--body); margin: 0; }
 @media (max-width: 860px) {
@@ -934,6 +953,9 @@ html:not(.mn-js) .mn-item:focus-within > .mn-panel { visibility: visible; opacit
 .mk .th-rail-cta:hover { border-color: rgba(45, 226, 163, .6); }
 @media (max-width: 1239px) { .th-rail { display: none !important; } }
 
+/* spam trap on the contact form: must stay out of sight and out of reach */
+.mk .hc-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+
 /* ---------------------------------------------------------------- cookie notice */
 body.mk .cw-cc-banner {
     left: max(16px, env(safe-area-inset-left)) !important;
@@ -956,6 +978,13 @@ body.mk .cw-cc-btn { min-height: 42px !important; border-radius: 12px !important
 body.mk .cw-cc-btn-accept { background: linear-gradient(180deg, #5cf0bd, #1fcf91) !important; color: var(--bid-ink) !important; border: 0 !important; }
 body.mk .cw-cc-btn-reject { background: rgba(255, 255, 255, .05) !important; color: var(--paper) !important; border: 1px solid var(--rule-2) !important; }
 @media (max-width: 520px) { body.mk .cw-cc-banner { left: 12px !important; right: 12px !important; bottom: 12px !important; max-width: none !important; } }
+@media (max-width: 520px) {
+    /* on a phone the notice should leave most of the screen visible */
+    body.mk .cw-cc-banner { padding: 13px 15px !important; border-radius: 18px !important; }
+    body.mk .cw-cc-inner { gap: 10px !important; }
+    body.mk .cw-cc-text { font-size: 13.5px !important; line-height: 1.45 !important; }
+    body.mk .cw-cc-btn { min-height: 40px !important; font-size: 15px !important; }
+}
 
 /* ---------------------------------------------------------------- footer */
 .mk .mk-footer {
@@ -1007,8 +1036,20 @@ html.fx-on .fx.fx-in { opacity: 1; transform: none; }
     .mk .mk-compare-them { border-left: 0; border-top: 1px solid var(--rule-2); }
     .mk .mk-article p, .mk .mk-article li, .mk .cb-longform p, .mk .cb-longform li { font-size: 18px; }
     .mk .mk-hero-cta .mk-btn { flex: 1 1 auto; }
-    .mk th, .mk td { padding: 12px 14px; }
-    .mk table { font-size: 16px; }
+    .mk th, .mk td { padding: 11px 11px; }
+    .mk table { font-size: 15.5px; }
+    .mk th { font-size: 12.5px; letter-spacing: .03em; white-space: normal; }
+    .mk tbody th { font-size: 15.5px; }
+    .mk td:not(:first-child) { font-size: 15px; }
+    /* tables that are still wider than the screen scroll sideways, with a fading edge to show there is more */
+    .mk .mk-table-wrap {
+        background:
+            linear-gradient(to right, #0b111d 30%, rgba(11, 17, 29, 0)) left center / 28px 100% no-repeat local,
+            linear-gradient(to left, #0b111d 30%, rgba(11, 17, 29, 0)) right center / 28px 100% no-repeat local,
+            radial-gradient(farthest-side at 0 50%, rgba(45, 226, 163, .28), rgba(45, 226, 163, 0)) left center / 12px 100% no-repeat scroll,
+            radial-gradient(farthest-side at 100% 50%, rgba(45, 226, 163, .28), rgba(45, 226, 163, 0)) right center / 12px 100% no-repeat scroll,
+            #0b111d;
+    }
     .mk .mk-field::before { animation: none; }
 }
 

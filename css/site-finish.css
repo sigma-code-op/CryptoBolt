@@ -391,7 +391,7 @@
 @media (max-width: 980px) {
     .mk .cc-layout { grid-template-columns: 1fr; }
     .mk .cc-mod { grid-template-columns: 1fr; }
-    .mk .cc-facts { grid-template-columns: 1fr 1fr; }
+    .mk .cc-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* ==========================================================================
@@ -548,3 +548,74 @@
 .mk .ext-perm th, .mk .ext-perm td { padding: 14px 18px; border-bottom: 0; border-top: 1px solid var(--rule); color: var(--body); }
 .mk .ext-perm th { color: var(--paper); font-family: var(--f-sans); letter-spacing: 0; text-transform: none; font-size: 17px; }
 @media (max-width: 860px) { .mk .ext-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* offer countdown labels were 10.5px */
+.mk .ny-unit span { font-size: 12px; letter-spacing: .1em; }
+@media (max-width: 480px) {
+    /* the giant 2027 watermark was wider than the offer card on phones */
+    .mk .ny-year { font-size: 26vw; }
+}
+@media (max-width: 400px) {
+    .mk .cc-facts { gap: 10px; }
+    .mk .cc-facts div { padding: 16px 14px; }
+    .mk .cc-facts dd { font-size: 22px; overflow-wrap: anywhere; }
+}
+
+/* phones: every table type gets tighter cells so most fit without sideways scrolling; the rest show a fading edge */
+@media (max-width: 560px) {
+    .mk .cb-vtable table, .mk .lc-fib, .mk .lc-calc .lc-tbl-wrap table, .mk .ext-perm { font-size: 15px; }
+    .mk .cb-vtable th, .mk .cb-vtable td { padding: 10px 10px; }
+    .mk .cb-vtable thead th { white-space: normal; font-size: 12.5px; letter-spacing: .03em; }
+    .mk .lc-fib th, .mk .lc-fib td, .mk .lc-calc .lc-tbl-wrap th, .mk .lc-calc .lc-tbl-wrap td { padding: 10px 10px; white-space: normal; font-size: 15px; }
+    .mk .lc-calc .lc-tbl-wrap thead th, .mk .lc-fib thead th { font-size: 12.5px; letter-spacing: .03em; }
+    .mk .ext-perm th, .mk .ext-perm td { padding: 11px 10px; font-size: 15px; }
+    .mk .ext-perm thead th { font-size: 12.5px; letter-spacing: .03em; white-space: normal; }
+    .mk .lc-tbl-wrap, .mk .cb-vtable {
+        background:
+            linear-gradient(to right, #0b111d 30%, rgba(11, 17, 29, 0)) left center / 28px 100% no-repeat local,
+            linear-gradient(to left, #0b111d 30%, rgba(11, 17, 29, 0)) right center / 28px 100% no-repeat local,
+            radial-gradient(farthest-side at 0 50%, rgba(45, 226, 163, .28), rgba(45, 226, 163, 0)) left center / 12px 100% no-repeat scroll,
+            radial-gradient(farthest-side at 100% 50%, rgba(45, 226, 163, .28), rgba(45, 226, 163, 0)) right center / 12px 100% no-repeat scroll,
+            #0b111d;
+    }
+    .mk .mk-article > table th, .mk .mk-article > table td { white-space: normal; padding: 11px 10px; font-size: 15px; }
+    .mk .mk-article > table thead th { font-size: 12.5px; letter-spacing: .03em; }
+    .mk .mk-article > table {
+        background:
+            linear-gradient(to right, #0b111d 30%, rgba(11, 17, 29, 0)) left center / 28px 100% no-repeat local,
+            linear-gradient(to left, #0b111d 30%, rgba(11, 17, 29, 0)) right center / 28px 100% no-repeat local,
+            radial-gradient(farthest-side at 0 50%, rgba(45, 226, 163, .28), rgba(45, 226, 163, 0)) left center / 12px 100% no-repeat scroll,
+            radial-gradient(farthest-side at 100% 50%, rgba(45, 226, 163, .28), rgba(45, 226, 163, 0)) right center / 12px 100% no-repeat scroll,
+            #0b111d;
+    }
+    /* the glossary letters wrap onto rows instead of hiding behind a sideways scroll */
+    .mk .mk-gloss-az { flex-wrap: wrap; overflow: visible; }
+}
+@media (max-width: 480px) {
+    /* ebook order buttons stack at one width instead of three different ones */
+    .mk .eb-actions > .mk-btn { flex: 1 1 100%; }
+}
+@media (max-width: 620px) {
+    /* the lesson rows kept a fourth grid column for the hidden reading time, which squeezed the title to ~100px */
+    .mk .cc-row { grid-template-columns: 42px minmax(0, 1fr) 18px; gap: 14px; padding: 16px; }
+    .mk .cc-row:hover { transform: none; }
+    .mk .cc-row-b strong { font-size: 18px; line-height: 1.3; }
+    .mk .cc-row-b span { font-size: 15.5px; }
+}
+@media (max-width: 400px) {
+    .mk .lc-fib th, .mk .lc-fib td, .mk .lc-calc .lc-tbl-wrap th, .mk .lc-calc .lc-tbl-wrap td,
+    .mk .mk-table-wrap th, .mk .mk-table-wrap td, .mk .mk-article > table th, .mk .mk-article > table td { padding: 9px 7px; font-size: 14px; }
+    .mk .lc-calc .lc-tbl-wrap thead th, .mk .mk-table-wrap thead th { font-size: 11.5px; letter-spacing: .02em; }
+}
+@media (max-width: 600px) {
+    /* Free vs Pro comparison: three columns do not fit a phone, so each row becomes a small card with both answers labelled */
+    .mk .cp-cmp, .mk .cp-cmp tbody, .mk .cp-cmp tr, .mk .cp-cmp th, .mk .cp-cmp td { display: block; width: 100%; }
+    .mk .cp-cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .mk .cp-cmp tbody tr { padding: 16px 0 14px; border-top: 1px solid var(--rule); }
+    .mk .cp-cmp tbody tr:first-child { border-top: 0; }
+    .mk .cp-cmp tbody th { padding: 0 4px 6px; border: 0; font-size: 18px; }
+    .mk .cp-cmp td { padding: 7px 4px; border: 0; font-size: 16px; line-height: 1.5; }
+    .mk .cp-cmp td::before { display: block; margin-bottom: 2px; color: var(--fog); font: 650 12px/1.2 var(--f-sans); letter-spacing: .09em; text-transform: uppercase; }
+    .mk .cp-cmp td:nth-of-type(1)::before { content: "Free course"; }
+    .mk .cp-cmp td:nth-of-type(2)::before { content: "Trading Course Pro"; color: var(--bid); }
+}

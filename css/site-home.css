@@ -342,6 +342,19 @@
     .mk .hp-offer-side { width: 100%; justify-content: space-between; }
     .mk main > .hp-offer { padding: 24px 20px; }
 }
+@media (max-width: 440px) {
+    /* the decorative bar column is what pushed the table past the card edge on phones */
+    .mk .hp-table .hp-bar, .mk .hp-table thead th:last-child { display: none; }
+    .mk .hp-table th, .mk .hp-table td { padding: 11px 10px; font-size: 15.5px; }
+    .mk .hp-table thead th { padding: 10px; font-size: 12px; letter-spacing: .03em; }
+    .mk .hp-table tbody th { width: auto; }
+    .mk .hp-table .hp-lev-field input { width: 58px; }
+}
+@media (max-width: 340px) {
+    .mk .hp-table th, .mk .hp-table td { padding: 10px 7px; font-size: 14px; }
+    .mk .hp-table thead th { padding: 9px 7px; font-size: 11px; letter-spacing: 0; }
+    .mk .hp-table .hp-lev-field input { width: 48px; padding: 4px 4px; }
+}
 @media (prefers-reduced-motion: reduce) {
     .mk .hp-hero-glow, .mk .hp-pulse::after, .mk .hp-tape-track, .mk .hp-ladder[data-state="live"] .hp-status::before { animation: none; }
     .mk .hp-card:hover, .mk .hp-q:hover, .mk .hp-rule:hover, .mk .hp-step:hover { transform: none; }
