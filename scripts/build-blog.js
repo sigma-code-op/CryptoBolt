@@ -219,15 +219,21 @@ const POST_VIDEOS = {
 function renderVideo(slug) {
   const v = POST_VIDEOS[slug];
   if (!v) throw new Error('Unknown video: ' + slug);
+  // Only the dedicated /<slug>-video watch page carries a real <video> element. Google indexes a
+  // video only on a watch page, so posts show a click-to-play poster card that links there
+  // (js/video-card.js swaps in a player on click). Keep in sync with the card markup in
+  // calculator pages (liquidation-price-calculator, position-size-calculator, ...).
   return [
     '    <link rel="stylesheet" href="css/video.css?v=20261111">',
-    '    <figure class="cb-video-frame cb-video-inline">',
-    `        <video controls preload="none" playsinline width="1280" height="720" poster="/assets/video/${slug}.jpg" aria-label="${escapeAttr(v.title)}, ${v.secs} second animated guide">`,
-    `            <source src="/assets/video/${slug}.mp4" type="video/mp4">`,
-    `            Your browser does not support HTML video. <a href="/assets/video/${slug}.mp4">Download the video</a>.`,
-    '        </video>',
+    `    <figure class="cb-video-frame cb-video-inline cb-vcard" data-video-src="/assets/video/${slug}.mp4" data-video-poster="/assets/video/${slug}.jpg" data-video-label="${escapeAttr(v.title)}, ${v.secs} second animated guide">`,
+    `        <a class="cb-vcard-link" href="${slug}-video" aria-label="Watch video: ${escapeAttr(v.title)} (${v.secs} seconds)">`,
+    `            <img src="/assets/video/${slug}.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Video thumbnail: ${escapeAttr(v.title)}">`,
+    '            <span class="cb-vcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>',
+    `            <span class="cb-vcard-badge" aria-hidden="true">0:${String(v.secs).padStart(2, '0')}</span>`,
+    '        </a>',
     `        <figcaption>Watch: ${escapeHtml(v.title)} (${v.secs} seconds, no sound needed). <a href="${slug}-video">Open the full video page</a></figcaption>`,
     '    </figure>',
+    '    <script src="js/video-card.js?v=20261218" defer></script>',
   ].join('\n');
 }
 

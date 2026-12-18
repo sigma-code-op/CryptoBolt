@@ -34,3 +34,15 @@
 .cb-vtable tbody th{font-weight:600}
 .cb-vnote{font-size:.85rem;opacity:.7}
 .cb-vnote a{color:inherit;text-decoration:underline}
+/* Click-to-play video cards: a poster that links to the watch page (js/video-card.js swaps in a player on click) */
+.cb-vcard-link{position:relative;display:block;color:inherit;text-decoration:none;background:#04060b;cursor:pointer}
+.cb-vcard-link img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.cb-vcard-link::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,11,0) 55%,rgba(4,6,11,.45));pointer-events:none}
+.cb-vcard-play{position:absolute;z-index:1;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:rgba(6,9,14,.72);border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 40px rgba(0,0,0,.45);transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.cb-vcard-play svg{width:30px;height:30px;margin-left:4px;fill:#fff}
+.cb-vcard-badge{position:absolute;z-index:1;right:14px;bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(6,9,14,.82);color:#fff;font:600 13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em}
+.cb-vcard-link:hover .cb-vcard-play,.cb-vcard-link:focus-visible .cb-vcard-play{transform:scale(1.08);background:rgba(34,197,140,.92);border-color:#fff}
+.cb-vcard-link:focus-visible{outline:3px solid #4fd8e8;outline-offset:-3px}
+.cb-vcard video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#04060b}
+@media (max-width:520px){.cb-vcard-play{width:60px;height:60px;margin:-30px 0 0 -30px}.cb-vcard-play svg{width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){.cb-vcard-play{transition:none}.cb-vcard-link:hover .cb-vcard-play{transform:none}}

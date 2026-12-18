@@ -130,7 +130,7 @@
 
     <link rel="preload" href="/assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/dist/site.css?v=20261216v6">
+    <link rel="stylesheet" href="/css/dist/site.css?v=20261218">
 </head>
 <body class="mk">
 <a class="mk-skip" href="#main">Skip to main content</a>
@@ -330,13 +330,15 @@
     <h2 id="it-starts-with-where-people-actually-place-orders">It starts with where people actually place orders</h2>
     <p>Most traders set limit orders, stop-losses, and take-profits at round numbers because they're easy to remember and easy to type. Nobody sets a buy order at $42,187.43. They set it at $42,000 or $42,500. When thousands of independent traders round their orders the same way, those levels accumulate real, visible liquidity in the <a href="glossary#order-book">order book</a> — which is exactly what CryptoBolt's order book <a href="glossary#order-book-depth">depth</a> view is showing you.</p>
     <p>Not sure how to read the depth view mentioned above? This 48-second guide shows bids, asks and the spread in action.</p>
-    <figure class="cb-video-frame cb-video-inline">
-        <video controls preload="none" playsinline width="1280" height="720" poster="/assets/video/order-book-explained.jpg" aria-label="How to read an order book, 48 second animated guide">
-            <source src="/assets/video/order-book-explained.mp4" type="video/mp4">
-            Your browser does not support HTML video. <a href="/assets/video/order-book-explained.mp4">Download the video</a>.
-        </video>
+    <figure class="cb-video-frame cb-video-inline cb-vcard" data-video-src="/assets/video/order-book-explained.mp4" data-video-poster="/assets/video/order-book-explained.jpg" data-video-label="How to read an order book, 48 second animated guide">
+        <a class="cb-vcard-link" href="order-book-explained-video" aria-label="Watch video: How to read an order book (48 seconds)">
+            <img src="/assets/video/order-book-explained.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Video thumbnail: How to read an order book">
+            <span class="cb-vcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="cb-vcard-badge" aria-hidden="true">0:48</span>
+        </a>
         <figcaption>Watch: How to read an order book (48 seconds, no sound needed). <a href="order-book-explained-video">Open the full video page</a></figcaption>
     </figure>
+    <script src="js/video-card.js?v=20261218" defer></script>
     <h2 id="why-that-turns-into-an-actual-price-reaction">Why that turns into an actual price reaction</h2>
     <p>A cluster of resting orders at a round number acts like a wall: buy orders pile up as <a href="glossary#support-and-resistance">support</a>, sell orders pile up as resistance. Price arriving at that level has to absorb all of that liquidity before it can keep moving, which is what produces the pause, the <a href="glossary#wick">wick</a>, or the rejection candle you see on the chart. It's a self-fulfilling pattern — round numbers matter *because* enough people believe round numbers matter and trade accordingly.</p>
     <div class="mk-callout mk-callout-example" role="note"><strong>Example:</strong> BTC rallies toward $50,000. Plenty of traders hold longs with take-profit orders at that price, and others have placed sell limits there to short the level. As price arrives, that cluster of sell orders meets the incoming buyers. If the buyers run out before the cluster is absorbed, price stalls or wicks back down. If they absorb it, those sell orders are gone and price can move quickly past the level, which is why a clean break of a round number often comes with a burst of volume.</div>

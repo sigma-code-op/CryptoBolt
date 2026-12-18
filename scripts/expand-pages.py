@@ -33,4 +33,10 @@ def apply(slug, html, mode):
     p.write_text(s, encoding='utf8', newline=''); print('ok', slug)
 for k, v in PAGES.items(): apply(k, v, 'page')
 for k, v in WRAPPED.items(): apply(k, v, 'wrapped')
-for k, v in VIDEO.items(): apply(k, v, 'video')
+# Watch pages (/...-video) stay lean on purpose: Google only indexes a video on a page that is mainly
+# that one video, so the long-form text lives on the written guides instead. Re-running this script
+# strips any long-form block from them; the text is kept in scripts/page_depth_video.py.
+for k in VIDEO:
+    p = ROOT / (k + '.html'); s = p.read_text(encoding='utf8')
+    t = re.sub(r'<!-- long:start -->.*?<!-- long:end -->\r?\n?', '', s, flags=re.S)
+    if t != s: p.write_text(t, encoding='utf8', newline=''); print('stripped long-form from', k)

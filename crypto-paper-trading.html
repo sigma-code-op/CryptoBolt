@@ -77,7 +77,7 @@
         <script defer src="js/deferred-loader.js?v=20261103b" data-gtag-lazy></script>
     <link rel="preload" href="/assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/dist/site.css?v=20261216v6">
+    <link rel="stylesheet" href="/css/dist/site.css?v=20261218">
 </head>
 <body class="mk">
 <a class="mk-skip" href="#main">Skip to main content</a>
@@ -373,11 +373,12 @@
 <article class="cb-video" aria-labelledby="paper-trading-how-it-works" id="v-paper-trading-how-it-works">
     <h2 id="paper-trading-how-it-works">Watch: How paper trading works</h2>
     <p>Practice with $10,000 of virtual money before risking real money.</p>
-    <figure class="cb-video-frame">
-        <video controls preload="none" playsinline width="1280" height="720" poster="/assets/video/paper-trading-how-it-works.jpg" aria-label="How paper trading works, 44 second animated guide">
-            <source src="/assets/video/paper-trading-how-it-works.mp4" type="video/mp4">
-            Your browser does not support HTML video. <a href="/assets/video/paper-trading-how-it-works.mp4">Download the video</a>.
-        </video>
+    <figure class="cb-video-frame cb-vcard" data-video-src="/assets/video/paper-trading-how-it-works.mp4" data-video-poster="/assets/video/paper-trading-how-it-works.jpg" data-video-label="How paper trading works, 44 second animated guide">
+        <a class="cb-vcard-link" href="paper-trading-how-it-works-video" aria-label="Watch video: How paper trading works (44 seconds)">
+            <img src="/assets/video/paper-trading-how-it-works.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Video thumbnail: How paper trading works">
+            <span class="cb-vcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="cb-vcard-badge" aria-hidden="true">0:44</span>
+        </a>
         <figcaption>44-second animated guide. No sound: everything is on screen. <a href="paper-trading-how-it-works-video">Open the full video page</a></figcaption>
     </figure>
     <ul><li>How a paper account starts with $10,000 of virtual funds</li><li>Why to set the stop-loss and take-profit before entering</li><li>What paper trading cannot teach you: emotion, fees and slippage</li></ul>
@@ -438,5 +439,6 @@
 <script src="js/mega-nav.js?v=20261215" defer></script>
 <script src="js/theme.js?v=20261215b" defer></script>
 <script src="/js/site-fx.js?v=20261216" defer></script>
+<script src="js/video-card.js?v=20261218" defer></script>
 </body>
 </html>

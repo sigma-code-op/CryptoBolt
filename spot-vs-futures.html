@@ -91,7 +91,7 @@
 
     <link rel="preload" href="/assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/dist/site.css?v=20261216v6">
+    <link rel="stylesheet" href="/css/dist/site.css?v=20261218">
 </head>
 <body class="mk">
 <a class="mk-skip" href="#main">Skip to main content</a>
@@ -288,13 +288,15 @@
         <noscript><p>This interactive example needs JavaScript.</p></noscript>
     </section>
     <p>Both show up as a price on a chart, which makes it easy to gloss over how differently they actually work underneath. Here is the short version before the detail:</p>
-    <figure class="cb-video-frame cb-video-inline">
-        <video controls preload="none" playsinline width="1280" height="720" poster="/assets/video/leverage-liquidation-explained.jpg" aria-label="Leverage and liquidation explained, 50 second animated guide">
-            <source src="/assets/video/leverage-liquidation-explained.mp4" type="video/mp4">
-            Your browser does not support HTML video. <a href="/assets/video/leverage-liquidation-explained.mp4">Download the video</a>.
-        </video>
+    <figure class="cb-video-frame cb-video-inline cb-vcard" data-video-src="/assets/video/leverage-liquidation-explained.mp4" data-video-poster="/assets/video/leverage-liquidation-explained.jpg" data-video-label="Leverage and liquidation explained, 50 second animated guide">
+        <a class="cb-vcard-link" href="leverage-liquidation-explained-video" aria-label="Watch video: Leverage and liquidation explained (50 seconds)">
+            <img src="/assets/video/leverage-liquidation-explained.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Video thumbnail: Leverage and liquidation explained">
+            <span class="cb-vcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="cb-vcard-badge" aria-hidden="true">0:50</span>
+        </a>
         <figcaption>Watch: Leverage and liquidation explained (50 seconds, no sound needed). <a href="leverage-liquidation-explained-video">Open the full video page</a></figcaption>
     </figure>
+    <script src="js/video-card.js?v=20261218" defer></script>
     <div class="mk-table-wrap">
         <table class="mk-table">
             <thead><tr><th scope="col">Feature</th><th scope="col">Spot</th><th scope="col">Perpetual futures</th></tr></thead>

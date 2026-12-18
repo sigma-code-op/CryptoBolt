@@ -146,7 +146,7 @@
 
     <link rel="preload" href="/assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/dist/site.css?v=20261216v6">
+    <link rel="stylesheet" href="/css/dist/site.css?v=20261218">
 </head>
 <body class="mk">
 <a class="mk-skip" href="#main">Skip to main content</a>
@@ -466,11 +466,12 @@
 <article class="cb-video" aria-labelledby="leverage-liquidation-explained" id="v-leverage-liquidation-explained">
     <h2 id="leverage-liquidation-explained">Watch: Leverage and liquidation explained</h2>
     <p>What actually happens when a leveraged futures position is liquidated.</p>
-    <figure class="cb-video-frame">
-        <video controls preload="none" playsinline width="1280" height="720" poster="/assets/video/leverage-liquidation-explained.jpg" aria-label="Leverage and liquidation explained, 50 second animated guide">
-            <source src="/assets/video/leverage-liquidation-explained.mp4" type="video/mp4">
-            Your browser does not support HTML video. <a href="/assets/video/leverage-liquidation-explained.mp4">Download the video</a>.
-        </video>
+    <figure class="cb-video-frame cb-vcard" data-video-src="/assets/video/leverage-liquidation-explained.mp4" data-video-poster="/assets/video/leverage-liquidation-explained.jpg" data-video-label="Leverage and liquidation explained, 50 second animated guide">
+        <a class="cb-vcard-link" href="leverage-liquidation-explained-video" aria-label="Watch video: Leverage and liquidation explained (50 seconds)">
+            <img src="/assets/video/leverage-liquidation-explained.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Video thumbnail: Leverage and liquidation explained">
+            <span class="cb-vcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="cb-vcard-badge" aria-hidden="true">0:50</span>
+        </a>
         <figcaption>50-second animated guide. No sound: everything is on screen. <a href="leverage-liquidation-explained-video">Open the full video page</a></figcaption>
     </figure>
     <ul><li>How margin multiplied by leverage sets your position size</li><li>Roughly how far price must fall to liquidate a long at 2x, 5x, 10x, 20x and 50x</li><li>Why a stop-loss belongs well inside the liquidation price</li></ul>
@@ -546,5 +547,6 @@
 <script src="js/mega-nav.js?v=20261215" defer></script>
 <script src="js/theme.js?v=20261215b" defer></script>
 <script src="/js/site-fx.js?v=20261216" defer></script>
+<script src="js/video-card.js?v=20261218" defer></script>
 </body>
 </html>

@@ -95,7 +95,7 @@
         <script defer src="js/deferred-loader.js?v=20261103b" data-gtag-lazy></script>
     <link rel="preload" href="/assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/dist/site.css?v=20261216v6">
+    <link rel="stylesheet" href="/css/dist/site.css?v=20261218">
 </head>
 <body class="mk">
 <a class="mk-skip" href="#main">Skip to main content</a>
@@ -344,11 +344,12 @@
     <div class="cb-vwrap">
         <article class="cb-video" aria-label="Video: how to read an order book">
             <h2>Watch: how to read the order book</h2>
-            <figure class="cb-video-frame">
-                <video controls preload="none" playsinline width="1280" height="720" poster="/assets/video/order-book-explained.jpg" aria-label="How to read an order book, 48 second animated guide">
-                    <source src="/assets/video/order-book-explained.mp4" type="video/mp4">
-                    Your browser does not support HTML video. <a href="/assets/video/order-book-explained.mp4">Download the video</a>.
-                </video>
+            <figure class="cb-video-frame cb-vcard" data-video-src="/assets/video/order-book-explained.mp4" data-video-poster="/assets/video/order-book-explained.jpg" data-video-label="How to read an order book, 48 second animated guide">
+                <a class="cb-vcard-link" href="order-book-explained-video" aria-label="Watch video: How to read an order book (48 seconds)">
+                    <img src="/assets/video/order-book-explained.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Video thumbnail: How to read an order book">
+                    <span class="cb-vcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span>
+                    <span class="cb-vcard-badge" aria-hidden="true">0:48</span>
+                </a>
                 <figcaption>48-second animated guide, no sound needed. <a href="order-book-explained-video">Transcript and details</a></figcaption>
             </figure>
         </article>
@@ -449,5 +450,6 @@
 <script src="js/mega-nav.js?v=20261215" defer></script>
 <script src="js/theme.js?v=20261215b" defer></script>
 <script src="/js/site-fx.js?v=20261216" defer></script>
+<script src="js/video-card.js?v=20261218" defer></script>
 </body>
 </html>

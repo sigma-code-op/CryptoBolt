@@ -126,7 +126,6 @@
     <link rel="preload" href="/assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/dist/site.css?v=20261216v6">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the 1% rule in trading?", "acceptedAnswer": {"@type": "Answer", "text": "It means risking no more than 1% of your account on a single trade. The risk is the amount you lose if your stop-loss is hit, not the size of the position."}}, {"@type": "Question", "name": "How do I calculate position size?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the amount you are willing to risk by the stop distance as a fraction of the entry price. Risk $10 with a 2% stop and the position is $500."}}, {"@type": "Question", "name": "Is 1% the right number for everyone?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a common starting point. Many beginners use 1% or less, while others choose different levels. The point is to choose a limit in advance and stick to it."}}, {"@type": "Question", "name": "Does position sizing work with leverage?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Leverage changes how much margin you need, not how much you lose at your stop. Size from the stop distance and keep the stop well inside liquidation."}}]}</script>
 </head>
 <body class="mk">
 <a class="mk-skip" href="#main">Skip to main content</a>
@@ -317,50 +316,8 @@
     <h2 class="cb-vh">What you will learn</h2>
     <ul><li>How to turn a 1% risk limit into a position size</li><li>The formula: position size = risk amount divided by stop distance</li><li>Why compounded losses at 10% risk hurt far more than at 1%</li></ul>
     <details open><summary>Read the transcript</summary><p>Start from what you are willing to lose. With a $1,000 account and a 1% risk limit, you risk $10 per trade. With an entry at $100 and a stop at $98, the stop distance is 2%, so the position size is $10 divided by 2%, which is $500. If the stop is hit you lose $10, which is 1% of the account. Why small risk matters: after ten losses in a row, risking 1% per trade leaves about $904 of the $1,000, while risking 10% per trade leaves about $349. Remember: decide the risk in dollars first, position size equals risk divided by stop distance, and smaller losses keep you in the game. The numbers are illustrative and this is educational content, not financial advice.</p></details>
-    <section class="cb-vextra" aria-label="More on this topic">
-<h2 class="cb-vh">A worked example</h2>
-<p>Account: $1,000. Risk limit: 1%, so $10 per trade. The same $10 risk gives a different position size depending on how far away the stop is.</p><div class="cb-vtable"><table><thead><tr><th scope="col">Stop distance</th><th scope="col">Position size (risk $10)</th><th scope="col">Loss if stopped out</th></tr></thead><tbody><tr><th scope="row">1%</th><td>$1,000</td><td>$10</td></tr><tr><th scope="row">2%</th><td>$500</td><td>$10</td></tr><tr><th scope="row">5%</th><td>$200</td><td>$10</td></tr><tr><th scope="row">10%</th><td>$100</td><td>$10</td></tr></tbody></table></div><p>The loss stays at $10 every time. Only the position size changes. Then see what a losing streak does at different risk levels, starting from $1,000:</p><div class="cb-vtable"><table><thead><tr><th scope="col">Risk per trade</th><th scope="col">After 10 losses in a row</th><th scope="col">Gain needed to get back</th></tr></thead><tbody><tr><th scope="row">1%</th><td>about $904</td><td>about 11%</td></tr><tr><th scope="row">2%</th><td>about $817</td><td>about 22%</td></tr><tr><th scope="row">5%</th><td>about $599</td><td>about 67%</td></tr><tr><th scope="row">10%</th><td>about $349</td><td>about 187%</td></tr></tbody></table></div><p class="cb-vnote">Illustrative figures. Use the <a href="position-size-calculator">position size calculator</a> or the <a href="losing-streak-calculator">losing streak calculator</a> with your own numbers.</p>
-<h2 class="cb-vh">Common mistakes</h2><ul><li>Deciding the position size first and the stop afterwards. Start with the risk in dollars.</li><li>Moving the stop further away to avoid being stopped out, which quietly raises the risk.</li><li>Raising risk after a loss to win it back faster. This is how small losses turn into big ones.</li><li>Ignoring fees and slippage, which make the real loss a little bigger than planned.</li></ul>
-<h2 class="cb-vh">Frequently asked questions</h2>
-<details><summary>What is the 1% rule in trading?</summary><p>It means risking no more than 1% of your account on a single trade. The risk is the amount you lose if your stop-loss is hit, not the size of the position.</p></details><details><summary>How do I calculate position size?</summary><p>Divide the amount you are willing to risk by the stop distance as a fraction of the entry price. Risk $10 with a 2% stop and the position is $500.</p></details><details><summary>Is 1% the right number for everyone?</summary><p>No. It is a common starting point. Many beginners use 1% or less, while others choose different levels. The point is to choose a limit in advance and stick to it.</p></details><details><summary>Does position sizing work with leverage?</summary><p>Yes. Leverage changes how much margin you need, not how much you lose at your stop. Size from the stop distance and keep the stop well inside liquidation.</p></details>
-<h2 class="cb-vh">Keep reading</h2><div class="cb-video-links"><a href="position-sizing-and-the-one-percent-rule">Position sizing and the 1% rule (guide)</a><a href="position-size-calculator">Position size calculator</a><a href="risk-of-ruin-calculator">Risk of ruin calculator</a><a href="losing-streak-calculator">Losing streak calculator</a></div>
-</section>
+    <p class="cb-video-note">Prefer to read? The <a href="position-sizing-and-the-one-percent-rule">position sizing and the 1% rule guide</a> covers this in depth, with worked examples.</p>
     <div class="cb-video-links"><a href="position-size-calculator">Position size calculator</a><a href="position-sizing-and-the-one-percent-rule">The 1% rule (guide)</a><a href="risk-reward-calculator">Risk-reward calculator</a></div>
-<!-- long:start -->
-<div class="cb-longform">
-<section class="cb-vextra cb-longform" aria-label="In depth">
-<h2 class="cb-vh">The logic of the video in four steps</h2>
-<p>Position sizing is the practice of deciding how much to trade after deciding how much you are willing to lose. The video follows four steps, and each one removes a common source of mistakes.</p>
-<ol>
-<li><strong>Fix the risk in dollars.</strong> Multiply your account by your risk percentage. On $1,000 at 1%, that is $10.</li>
-<li><strong>Place the stop where the idea is wrong.</strong> This is a chart decision, not a money decision. It should not move to fit the size you wanted.</li>
-<li><strong>Measure the stop distance.</strong> Entry at $100 and stop at $98 is 2%.</li>
-<li><strong>Divide.</strong> $10 divided by 2% gives a $500 position.</li>
-</ol>
-<p>At no point did you decide the position size first. That ordering is the entire lesson, and most blown accounts can be traced to reversing it.</p>
-<h2 class="cb-vh">Why the table of losing streaks matters more than the formula</h2>
-<p>The second table in the worked example shows what ten losses in a row do at different risk levels. At 1% per trade, ten consecutive losses leave about $904, a manageable setback. At 10% per trade, the same run leaves about $349, and getting back to $1,000 requires a gain of about 187%. The formula for sizing is simple; what makes it essential is the way losses compound against you.</p>
-<p>Ten losses in a row sounds extreme, but it is not rare for a strategy that wins 40% of the time. The probability of any given trade losing is 60%, so a streak of ten has a chance of about 0.6%. Across a few hundred trades, though, long streaks do happen, which is why the sizing must be able to survive them. You can test your own numbers with the <a href="losing-streak-calculator">losing streak calculator</a>.</p>
-<h2 class="cb-vh">How different accounts use the same rule</h2>
-<p>The 1% rule scales with the account. On $500, the risk per trade is $5, and with a 2% stop the position is $250. On $10,000, the risk is $100, and with the same stop the position is $5,000. In both cases the loss at the stop is 1% of the account. This is why small accounts can follow the rule with the same discipline as large ones, although minimum order sizes on exchanges may force a small account to use a tighter stop or skip some trades.</p>
-<h2 class="cb-vh">Common questions the video does not have time for</h2>
-<ul>
-<li><strong>What if my stop is very close?</strong> A tight stop gives a large position, and fees and slippage become a bigger share of the risk. Allow for them by reducing the dollar risk slightly.</li>
-<li><strong>What if I have several trades open?</strong> Your total risk is the sum. Many traders cap total open risk at a few percent of the account.</li>
-<li><strong>Should I risk more when I am confident?</strong> Confidence is a poor guide to outcomes. A fixed rule protects you from the times confidence is wrong.</li>
-<li><strong>Does the rule change with leverage?</strong> Not the risk, which comes from the stop distance. Leverage only changes how much margin you need and how close liquidation sits.</li>
-</ul>
-<h2 class="cb-vh">Practice exercises</h2>
-<ol>
-<li>Choose an account size and compute the position for stops of 1%, 2%, 5% and 10%. Check that the loss at the stop is the same each time.</li>
-<li>Use the <a href="position-size-calculator">position size calculator</a> with fees included and note how much the size drops.</li>
-<li>Write a rule for how much total risk you will have open at once, and the reason for the number you chose.</li>
-<li>Apply the full routine to three imaginary trades on a paper account, and record whether you followed it each time.</li>
-</ol>
-<p>For the longer discussion, including leverage, risk-reward and costs, read <a href="position-sizing-and-the-one-percent-rule">position sizing and the 1% rule</a>.</p>
-</section>
-</div>
-<!-- long:end -->
 </article>
 <section class="cb-more" aria-labelledby="more-videos">
     <h2 id="more-videos">More video guides</h2>
