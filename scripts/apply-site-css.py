@@ -29,7 +29,7 @@ import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SITE_VERSION = "20261216v6"  # bump when css/site-core.css, css/site-finish.css or a module changes
+SITE_VERSION = "20261218"  # bump when css/site-core.css, css/site-finish.css or a module changes
 FX_VERSION = "20261216"
 
 TERMINAL = {"app.html", "trade.html", "ai.html", "account.html", "invest.html"}

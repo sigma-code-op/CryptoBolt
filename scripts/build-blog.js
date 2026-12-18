@@ -224,7 +224,6 @@ function renderVideo(slug) {
   // (js/video-card.js swaps in a player on click). Keep in sync with the card markup in
   // calculator pages (liquidation-price-calculator, position-size-calculator, ...).
   return [
-    '    <link rel="stylesheet" href="css/video.css?v=20261111">',
     `    <figure class="cb-video-frame cb-video-inline cb-vcard" data-video-src="/assets/video/${slug}.mp4" data-video-poster="/assets/video/${slug}.jpg" data-video-label="${escapeAttr(v.title)}, ${v.secs} second animated guide">`,
     `        <a class="cb-vcard-link" href="${slug}-video" aria-label="Watch video: ${escapeAttr(v.title)} (${v.secs} seconds)">`,
     `            <img src="/assets/video/${slug}.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Video thumbnail: ${escapeAttr(v.title)}">`,
@@ -564,17 +563,20 @@ function replaceBetweenMarkers(html, marker, replacement) {
   );
 }
 
-// Keeps <lastmod> in sitemap.xml equal to each post's `updated:` date, so a
-// content edit in posts/*.md is reflected to crawlers without a manual step.
+// Keeps <lastmod> in sitemap.xml at least as new as each post's `updated:` date, so a
+// content edit in posts/*.md is reflected to crawlers without a manual step. A later
+// lastmod that was set on purpose (layout or markup change without an `updated:` bump)
+// is kept: the build never moves a date backwards, so it stays reproducible in CI.
 function syncSitemapLastmod(posts) {
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
   if (!existsSync(sitemapPath)) return;
   let xml = readFileSync(sitemapPath, 'utf8');
   for (const p of posts) {
     const re = new RegExp(
-      `(<loc>https://cryptobolt\\.io/${p.slug}</loc>\\s*<lastmod>)[^<]*(</lastmod>)`
+      `(<loc>https://cryptobolt\\.io/${p.slug}</loc>\\s*<lastmod>)([^<]*)(</lastmod>)`
     );
-    xml = xml.replace(re, `$1${p.updated}$2`);
+    xml = xml.replace(re, (m, start, current, end) =>
+      `${start}${current > p.updated ? current : p.updated}${end}`);
   }
   writeFileSync(sitemapPath, xml);
 }

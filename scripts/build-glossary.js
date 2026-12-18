@@ -161,9 +161,11 @@ const sitemapPath = path.join(ROOT, 'sitemap.xml');
 if (existsSync(sitemapPath)) {
   let xml = readFileSync(sitemapPath, 'utf8');
   const lastmod = data.updated || new Date().toISOString().slice(0, 10);
-  const re = /(<loc>https:\/\/cryptobolt\.io\/glossary<\/loc>\s*<lastmod>)[^<]*(<\/lastmod>)/;
+  const re = /(<loc>https:\/\/cryptobolt\.io\/glossary<\/loc>\s*<lastmod>)([^<]*)(<\/lastmod>)/;
   if (re.test(xml)) {
-    xml = xml.replace(re, `$1${lastmod}$2`);
+    // never move an existing lastmod backwards (keeps the build reproducible in CI)
+    xml = xml.replace(re, (m, start, current, end) =>
+      `${start}${current > lastmod ? current : lastmod}${end}`);
   } else {
     const nl = xml.includes('\r\n') ? '\r\n' : '\n';
     const entry = [
