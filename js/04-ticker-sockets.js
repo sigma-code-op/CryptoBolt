@@ -33,7 +33,7 @@
                     updateDOMRowRealtime(asset, oldPrice);
                     if (selectedAsset && selectedAsset.id === idKey) updateHUDDisplayValues(asset);
                     checkPriceAlerts(asset);
-                    checkPositionRiskTriggers(asset);
+                    if (typeof checkPositionRiskTriggers === 'function') checkPositionRiskTriggers(asset);
                 }
             });
         };
@@ -70,7 +70,7 @@
                     updateDOMRowRealtime(asset, oldPrice);
                     if (selectedAsset && selectedAsset.id === idKey) updateHUDDisplayValues(asset);
                     checkPriceAlerts(asset);
-                    checkPositionRiskTriggers(asset);
+                    if (typeof checkPositionRiskTriggers === 'function') checkPositionRiskTriggers(asset);
                 }
             });
         };
