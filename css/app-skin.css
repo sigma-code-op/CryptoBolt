@@ -335,3 +335,147 @@ select option { background: #0d1524; color: #f2f6fc; }
     #invest-faq .mk-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #invest-faq .mk-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+/* ==========================================================================
+   Phone polish pass (2026-12-21)
+   One last-word block for the app pages (account, trade, invest, terminal, AI)
+   on phones. Earlier phone rules in styles.css / pro-desk.css / app-skin.css
+   each sized the header buttons differently, so here the whole header action
+   area becomes one tidy grid instead.
+   ========================================================================== */
+
+/* Checkboxes and radios must never inherit the 38-44px input height. */
+input[type="checkbox"],
+input[type="radio"] {
+    min-height: 0 !important;
+    height: 16px !important;
+    width: 16px !important;
+    padding: 0 !important;
+    flex: 0 0 auto;
+}
+
+@media (max-width: 767px) {
+    /* -- Header actions: 4-column grid (46px 1fr 46px 1fr) ------------------
+       Sign In = full row. Signed in: [sync][email.........] then
+       [Sign Out][Terminal] (or Reset / Practice instead). */
+    #main > header:not(.cw-app-hdr) > div:last-child {
+        display: grid !important;
+        grid-template-columns: 46px minmax(0, 1fr) 46px minmax(0, 1fr);
+        gap: 8px !important;
+        width: 100%;
+        align-items: stretch;
+    }
+    #main > header:not(.cw-app-hdr) > div:last-child > .hidden,
+    #main > header:not(.cw-app-hdr) #auth-user-chip > .hidden { display: none !important; }
+    #main > header:not(.cw-app-hdr) > div:last-child > *:not(.hidden) {
+        grid-column: span 2;
+        order: 5 !important;
+    }
+    #main > header:not(.cw-app-hdr) > div:last-child > #auth-open-btn:not(.hidden) {
+        grid-column: 1 / -1;
+        order: 1 !important;
+    }
+    #main > header:not(.cw-app-hdr) #auth-user-chip:not(.hidden) {
+        display: contents !important;
+    }
+    #main > header:not(.cw-app-hdr) #cloud-sync-status:not(.hidden) {
+        grid-column: 1 / 2 !important;
+        order: 2 !important;
+        display: flex !important;
+        width: 46px;
+        padding: 0 !important;
+        justify-content: center;
+    }
+    #main > header:not(.cw-app-hdr) #cloud-sync-status #cloud-sync-label { display: none !important; }
+    #main > header:not(.cw-app-hdr) #auth-user-email {
+        grid-column: 2 / -1 !important;
+        order: 3 !important;
+        display: block !important;
+        min-width: 0;
+        height: 46px;
+        min-height: 46px !important;
+        line-height: 44px !important;
+        padding: 0 14px !important;
+        font-size: 13px !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: left;
+    }
+    /* No sync badge on this page (invest) or it's hidden: email takes the row. */
+    #main > header:not(.cw-app-hdr) #auth-user-chip > #auth-user-email:first-child,
+    #main > header:not(.cw-app-hdr) #cloud-sync-status.hidden + #auth-user-email {
+        grid-column: 1 / -1 !important;
+    }
+    #main > header:not(.cw-app-hdr) #auth-signout-btn { grid-column: span 2 !important; order: 4 !important; }
+
+    /* Trade page signed in has three buttons (Sign Out, Reset, Terminal): one row of three. */
+    #main > header:not(.cw-app-hdr) > div:last-child:has(> #reset-account-btn):has(> #auth-user-chip:not(.hidden)) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    #main > header:not(.cw-app-hdr) > div:last-child:has(> #reset-account-btn):has(> #auth-user-chip:not(.hidden)) #cloud-sync-status:not(.hidden) {
+        width: auto;
+    }
+
+    /* Every header action: same height, size and weight, text centred. */
+    #main > header:not(.cw-app-hdr) > div:last-child > a:not(.hidden),
+    #main > header:not(.cw-app-hdr) > div:last-child > button:not(.hidden),
+    #main > header:not(.cw-app-hdr) #auth-signout-btn,
+    #main > header:not(.cw-app-hdr) #cloud-sync-status:not(.hidden) {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 46px;
+        min-height: 46px !important;
+        padding: 0 10px !important;
+        font-size: 13px !important;
+        font-weight: 600;
+        line-height: 1.2 !important;
+        white-space: nowrap;
+        border-radius: 12px !important;
+    }
+    #main > header:not(.cw-app-hdr) #auth-user-email { border-radius: 12px !important; }
+
+    /* -- Small text inside cards: normal line spacing ---------------------
+       11px spans sitting in a 16px block were getting a 24px line each. */
+    .cw-card-interactive :is(div, p, label):has(> span[class*="text-[11px]"], > span[class*="text-[10px]"]) {
+        line-height: 1.55;
+    }
+
+    /* -- Two-column stat grids: left-aligned reads better on a phone ---- */
+    .grid.grid-cols-2.text-right { text-align: left !important; }
+
+    /* -- Card header buttons never wrap ("+ Buy More", "CSV", "Refresh") */
+    .cw-card-interactive > div:first-child :is(a, button) { white-space: nowrap; flex-shrink: 0; }
+
+    /* -- Empty table messages stay inside the visible card --------------
+       Tables scroll sideways on phones; their "No trades yet" row spans the
+       full table width, so the message used to run off the right edge. */
+    .overflow-x-auto:has(td[colspan].text-center) { position: relative; }
+    .overflow-x-auto tr:has(> td[colspan].text-center) { height: 104px; }
+    .overflow-x-auto td[colspan].text-center {
+        position: absolute;
+        left: 0;
+        width: calc(100vw - 24px);
+        box-sizing: border-box;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        white-space: normal !important;
+        line-height: 1.5;
+        border: 0;
+    }
+
+    /* -- Trade page: amount unit dropdown was clipped to "USI" ----------- */
+    #order-amount-unit { min-width: 84px; padding-right: 26px !important; }
+
+    /* -- Terminal calculator: inputs line up even when a label wraps ---- */
+    .grid.grid-cols-2 > label.flex.flex-col { justify-content: space-between; }
+
+    /* -- AI page: the /USDT box had a second border inside it ---------- */
+    .asset-input input {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: none;
+    }
+}
