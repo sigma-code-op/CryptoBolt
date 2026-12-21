@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="format-detection" content="telephone=no">
     <title>Privacy Policy — CryptoBolt</title>
-    <meta name="description" content="CryptoBolt's privacy policy — what data is stored locally in your browser, what's sent to third-party APIs, and how your Groq API key is handled.">
+    <meta name="description" content="CryptoBolt's privacy policy: what stays in your browser, what your account stores, which services we use, and how to delete your data.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://cryptobolt.io/privacy">
     <link rel="alternate" type="text/markdown" href="https://cryptobolt.io/md/privacy.md">
@@ -33,7 +33,7 @@
     <meta property="og:site_name" content="CryptoBolt">
     <meta property="og:url" content="https://cryptobolt.io/privacy">
     <meta property="og:title" content="Privacy Policy — CryptoBolt">
-    <meta property="og:description" content="What data CryptoBolt stores locally, what's sent to third-party APIs, and how your API key is handled.">
+    <meta property="og:description" content="What stays in your browser, what your CryptoBolt account stores, which services we use, and how to delete your data.">
     <meta property="og:image" content="https://cryptobolt.io/assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -42,7 +42,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@cryptobolt5fvj">
     <meta name="twitter:title" content="Privacy Policy — CryptoBolt">
-    <meta name="twitter:description" content="What data CryptoBolt stores locally, what's sent to third-party APIs, and how your API key is handled.">
+    <meta name="twitter:description" content="What stays in your browser, what your CryptoBolt account stores, which services we use, and how to delete your data.">
     <meta name="twitter:image" content="https://cryptobolt.io/assets/og-image.png">
     <meta name="twitter:image:alt" content="CryptoBolt Privacy Policy">
 
@@ -253,51 +253,95 @@
 <header class="mk-fhero">
     <span class="mk-eyebrow">Legal</span>
     <h1>Privacy Policy</h1>
-    <p class="mkx-updated">Last updated: August 23, 2026</p>
+    <p class="mkx-updated">Last updated: December 20, 2026</p>
 </header>
 
 <article class="mk-article">
     <div class="mkx-callout">
         <i data-lucide="shield-check" width="18" height="18" stroke-width="2"></i>
-        <p>CryptoBolt is a client-side market terminal. There's no user account, no server-side database, and no server-side tracking of individual visitors. Almost everything the app remembers — your watchlist, alerts, portfolio entries, notes, and settings — is written directly to your browser's own storage and never leaves your device. The one exception is optional analytics/ad cookies, covered in "Cookies &amp; analytics" below.</p>
+        <p>In short: you can use most of CryptoBolt without an account, and then your watchlist, alerts, notes and settings stay in your own browser. If you create an account, we store your email address, username and the data you choose to sync, so it follows you across devices. We don't sell your data, and only you can see your private account data. You can ask us to delete your account at any time.</p>
     </div>
 
-    <h2>What's stored in your browser (localStorage)</h2>
-    <p>CryptoBolt saves the following to your browser's <code class="cw-kbd">localStorage</code>, scoped to the site's origin. None of it is sent to any server owned by this project:</p>
+    <h2>Using CryptoBolt without an account</h2>
+    <p>Without an account, CryptoBolt saves the following to your browser's <code class="cw-kbd">localStorage</code>, on your device only:</p>
     <ul>
-        <li>Watchlist, price alerts, and alert-trigger history</li>
-        <li>Spot holdings and futures positions you enter into the portfolio trackers</li>
-        <li>Per-asset notes / trade journal entries</li>
-        <li>AI Insight read history (a rolling log of past technical reads per asset)</li>
+        <li>Watchlist, price alerts and alert history</li>
+        <li>Spot holdings, futures positions and your paper trading account</li>
+        <li>Notes and trade journal entries</li>
+        <li>AI read and research history</li>
+        <li>Free course progress and your certificate name</li>
         <li>Your Groq API key, if you choose to add one (see below)</li>
-        <li>Interface preferences: accent color, last-selected asset, chart interval, sound toggle</li>
+        <li>Interface preferences such as accent colour, chart interval, language and sound</li>
     </ul>
-    <p>Clearing your browser's site data for this domain permanently deletes all of it. There is no backup or recovery — nothing exists outside your browser.</p>
+    <p>Clearing your browser's site data for cryptobolt.io deletes all of it. We can't recover it, because we never had a copy.</p>
+
+    <h2>If you create an account</h2>
+    <p>Accounts are run on <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase</a>, which provides our sign-in and database. When you have an account, we store:</p>
+    <ul>
+        <li><strong>Sign-in details:</strong> your email address and password. Supabase stores your password in hashed form, and we never see it. If you use <strong>Continue with Google</strong>, Google shares your name, email address and profile picture with us.</li>
+        <li><strong>Your username</strong>, which you choose, or which we generate for you.</li>
+        <li><strong>Synced app data:</strong> your watchlist, alerts, holdings, notes and paper trading account, so they appear on every device you sign in on. Your Groq API key is never synced.</li>
+        <li><strong>Paper trading leaderboard:</strong> your username and virtual (paper) account value. These are shown publicly on the leaderboard.</li>
+        <li><strong>Invites:</strong> who invited you, or whom you invited, so both of you can receive the virtual cash bonus.</li>
+        <li><strong>Receipt log:</strong> any crypto purchases you choose to record on your account page.</li>
+        <li><strong>Trading Course Pro:</strong> whether you have access, your lesson progress, quiz scores, notes and course trade journal.</li>
+        <li><strong>Alert delivery:</strong> if you turn them on, your browser's push notification subscription and your Telegram chat ID.</li>
+        <li><strong>Email updates:</strong> whether you opted in, and when (see below).</li>
+    </ul>
+    <p>Database rules let only you read or change your private account data. The exceptions are your username and leaderboard figures, which are public. We keep your data for as long as you have an account. When your account is deleted, all of the data above is deleted with it.</p>
+
+    <h2>What our server handles</h2>
+    <p>Some features go through our own backend at <code class="cw-kbd">api.cryptobolt.io</code>, which runs on <a href="https://www.hostinger.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Hostinger</a>:</p>
+    <ul>
+        <li><strong>AI features:</strong> your question, the market data it relies on and, for AI paper-trading actions, your paper positions are sent to <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Groq</a> to generate the answer. If you turn on web research, Groq may also search the web for your question. We don't save your AI conversations on our server. We do keep a public, anonymous record of the AI's own trade calls so that their track record can be checked. That record isn't linked to you.</li>
+        <li><strong>Contact form:</strong> your name, email address and message are emailed to our inbox so that we can reply. This includes ebook and course orders.</li>
+        <li><strong>Price alerts:</strong> our server checks your alerts and delivers them through your browser's push service or Telegram.</li>
+        <li><strong>Error reports:</strong> if the site breaks in your browser, it sends us the error message, the page address and your browser type so that we can fix it.</li>
+    </ul>
+    <p>Like any web server, ours records basic request logs, such as IP address, time and page requested, for security and troubleshooting.</p>
 
     <h2>Your Groq API key</h2>
-    <p>If you add a Groq API key to unlock AI-generated reads, that key is stored only in your browser's <code class="cw-kbd">localStorage</code>. When you request an AI read, the key is sent once, over HTTPS, to this app's own lightweight backend proxy in a request header — the backend uses it to call Groq on your behalf and immediately discards it. The key is never written to a database, a log file, or any persistent storage on the backend. If you don't add a key, the AI panel never makes a network call at all and instead computes a locally-calculated, clearly-labeled technical read using plain math already running in your browser.</p>
+    <p>If you add a Groq API key to unlock AI-generated reads, that key is stored only in your browser's <code class="cw-kbd">localStorage</code>. When you request an AI read, the key is sent once, over HTTPS, to this app's own lightweight backend proxy in a request header — the backend uses it to call Groq on your behalf and immediately discards it. The key is never written to a database, a log file, or any persistent storage on the backend. If you don't add a key, AI features may use CryptoBolt's own key instead, as described in "What our server handles" above.</p>
+
+    <h2>Email updates</h2>
+    <p>If you have a CryptoBolt account, you can choose to receive occasional emails with trading tips, new guides and product updates. This is off unless you tick the box when you sign up or turn on <strong>Email updates</strong> on your <a href="/account.html">account page</a>. We store your choice and when you made it with your account.</p>
+    <p>If you opt in, your email address and username are shared with <a href="https://www.hostinger.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Hostinger Reach</a>, the service we use to send these emails. Every email includes an unsubscribe link, and you can also turn Email updates off on your account page at any time. We never sell your email address.</p>
+
+    <h2>Ebook and course orders</h2>
+    <p>When you order an ebook or Trading Course Pro, we use the name and email address you give us to arrange payment, send your purchase and unlock course access on your account. Any payment details you send us are used only to confirm your payment. We never ask for or store card numbers on this site.</p>
+
+    <h2>Your choices and rights</h2>
+    <ul>
+        <li><strong>Get a copy or correct your data:</strong> email <a href="mailto:info@cryptobolt.io">info@cryptobolt.io</a> from your account's email address.</li>
+        <li><strong>Delete your account:</strong> email <a href="mailto:info@cryptobolt.io">info@cryptobolt.io</a> from your account's email address, and we'll delete your account and everything linked to it.</li>
+        <li><strong>Stop emails:</strong> use the unsubscribe link in any email, or turn off Email updates on your <a href="/account.html">account page</a>.</li>
+        <li><strong>Stop alerts:</strong> turn off push or Telegram alerts on your account page.</li>
+        <li><strong>Data in your browser:</strong> clear your browser's site data for cryptobolt.io.</li>
+    </ul>
 
     <h2>Third-party services this app talks to</h2>
-    <p>To show live data, your browser makes direct requests to these services. Each is governed by its own privacy policy, which we don't control:</p>
+    <p>To show live market data, your browser connects directly to these services. Each one has its own privacy policy, which we don't control:</p>
     <ul>
-        <li><a href="https://www.binance.com/en/privacy" target="_blank" rel="noopener noreferrer">Binance</a> — spot &amp; futures price, order book, and trade data (REST + WebSocket)</li>
-        <li><a href="https://www.coingecko.com/en/privacy" target="_blank" rel="noopener noreferrer">CoinGecko</a> — global market cap, volume, and trending-coins data</li>
-        <li><a href="https://alternative.me/" target="_blank" rel="noopener noreferrer">Alternative.me</a> — the Fear &amp; Greed Index</li>
-        <li><a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Groq</a> — only if you've added your own API key, for AI-generated technical reads</li>
+        <li><a href="https://www.binance.com/en/privacy" target="_blank" rel="noopener noreferrer">Binance</a>: spot and futures prices, order book and trade data</li>
+        <li>Coinbase, Kraken, Bybit, OKX and Hyperliquid: price comparison across exchanges, and backup price data</li>
+        <li><a href="https://www.coingecko.com/en/privacy" target="_blank" rel="noopener noreferrer">CoinGecko</a>: global market cap, volume and trending coins</li>
+        <li><a href="https://alternative.me/" target="_blank" rel="noopener noreferrer">Alternative.me</a>: the Fear &amp; Greed Index</li>
+        <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a>: public project statistics on the home page</li>
     </ul>
-    <p>These requests carry standard network metadata (like your IP address) to the respective provider, the same as visiting any website that calls their API — this project has no visibility into what each provider does with that traffic beyond what their own policy describes.</p>
+    <p>The services that process data for us are Supabase (accounts), Hostinger (hosting and Hostinger Reach email), Groq (AI), Google (sign-in, if you choose it, plus analytics and ads below), Telegram (if you link it), and your browser's push notification service (if you turn on push alerts).</p>
+    <p>These connections carry standard network information, such as your IP address, to each provider, the same as visiting any website that uses their services.</p>
 
     <h2>Cookies &amp; analytics</h2>
     <p>CryptoBolt uses <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Analytics</a> (GA4) to understand traffic at a high level, and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google AdSense</a> to show ads. Both set cookies in your browser and are how this free tool is funded.</p>
     <p>A banner asks for your choice the first time you visit. If you accept, analytics and ad-personalization cookies are enabled; if you reject, they stay off and ads are shown without personalization instead. You can change your mind anytime: <button type="button" data-cookie-preferences class="mkx-linkbtn">open cookie preferences</button>.</p>
     <p><strong>Language selection.</strong> The language button on our public pages swaps the page text for translations stored in the site itself. No third party is contacted. Your choice is saved in your browser's local storage (cb-lang) so the next page opens in the same language; choosing English resets it. Text without a stored translation stays in English. Terminal screens are never translated.</p>
-    <p>This is separate from the <code class="cw-kbd">localStorage</code> data described above, which is not a cookie, is never sent to Google or any analytics provider, and has no consent toggle because it never leaves your device.</p>
+    <p>This is separate from the <code class="cw-kbd">localStorage</code> data described above. That data is not a cookie and is never sent to Google or any analytics provider. It only leaves your device if you sign in and it syncs to your account.</p>
 
     <h2>Children's privacy</h2>
-    <p>This app is a financial-market data tool intended for adults and is not directed at children. It does not knowingly collect information from children, in part because it does not collect personal information from anyone.</p>
+    <p>CryptoBolt is a financial-market tool for adults and is not directed at children. Accounts are for people aged 18 and over. If you believe a child has created an account, email <a href="mailto:info@cryptobolt.io">info@cryptobolt.io</a> and we'll delete it.</p>
 
     <h2>Changes to this policy</h2>
-    <p>If this policy changes, the "last updated" date at the top of this page will change with it. Since this is a static page shipped with the app itself, checking back here after an update is the way to see the current version.</p>
+    <p>If this policy changes, the "last updated" date at the top of this page changes with it. If we make a significant change that affects your account data, we'll also show a notice on the site. Questions about this policy can be sent to <a href="mailto:info@cryptobolt.io">info@cryptobolt.io</a>.</p>
 
     <hr class="mk-article-divider">
     <p style="text-align:center;color:var(--mk-text-dim);font-size:13.5px;">Questions about this policy or how the app handles your data? <a href="contact">Get in touch</a>.</p>

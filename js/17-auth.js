@@ -81,6 +81,8 @@
         const tabSignUp = document.getElementById('auth-tab-signup');
         const usernameWrap = document.getElementById('auth-username-wrap');
         const usernameInput = document.getElementById('auth-username-input');
+        const optinWrap = document.getElementById('auth-optin-wrap');
+        const optinInput = document.getElementById('auth-optin-input');
         const emailInput = document.getElementById('auth-email-input');
         const passwordInput = document.getElementById('auth-password-input');
         const submitBtn = document.getElementById('auth-submit-btn');
@@ -98,6 +100,7 @@
             tabSignIn.classList.toggle('auth-tab-active', mode === 'signin');
             tabSignUp.classList.toggle('auth-tab-active', mode === 'signup');
             usernameWrap?.classList.toggle('hidden', mode !== 'signup');
+            optinWrap?.classList.toggle('hidden', mode !== 'signup');
             submitBtn.innerText = mode === 'signin' ? 'Sign In' : 'Create Account';
             forgotLink.classList.toggle('hidden', mode !== 'signin');
             errorEl.classList.add('hidden');
@@ -118,6 +121,7 @@
             emailInput.value = '';
             passwordInput.value = '';
             if (usernameInput) usernameInput.value = '';
+            if (optinInput) optinInput.checked = false;
             modal.classList.add('cw-visible');
             setMode('signin');
             emailInput?.focus();
@@ -173,6 +177,12 @@
                     // handle_new_user() in supabase/schema.sql records the referral from it.
                     const ref = window.cwReferral ? window.cwReferral.getStoredRefCode() : '';
                     const signUpData = ref ? { username, ref } : { username };
+                    // Email-marketing consent: opt-in only, unticked by default. Stored in
+                    // raw_user_meta_data with a timestamp so the Hostinger Reach export
+                    // (supabase/email-optin-export.sql) only picks users who said yes.
+                    // Users can change it later on account.html ("Email updates" card).
+                    signUpData.marketing_opt_in = !!optinInput?.checked;
+                    if (signUpData.marketing_opt_in) signUpData.marketing_opt_in_at = new Date().toISOString();
                     const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: signUpData } });
                     if (error) {
                         // Some Supabase configs throw this outright for a duplicate email.

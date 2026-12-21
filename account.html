@@ -124,6 +124,22 @@
                 <div id="username-msg" class="hidden text-[11px] px-6 pb-3"></div>
             </div>
 
+            <!-- Email updates (marketing consent, opt-in). Stored in auth user metadata as
+                 marketing_opt_in — see js/18-account.js and supabase/email-optin-export.sql. -->
+            <div class="cw-card-interactive bg-[#181a20] border border-gray-800 rounded-lg shadow-2xl overflow-hidden mb-6">
+                <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] text-gray-500 block uppercase font-bold tracking-wider mb-1"><i data-lucide="mail" width="14" height="14" stroke-width="2.1" style="vertical-align:-2px;"></i> Email Updates</span>
+                        <span class="text-[11px] text-gray-500">Occasional trading tips, new guides and product updates. You can turn this off any time, and every email has an unsubscribe link.</span>
+                    </div>
+                    <label for="optin-toggle" class="flex items-center gap-2 cursor-pointer select-none text-[12px] font-bold text-gray-300 whitespace-nowrap">
+                        <input id="optin-toggle" type="checkbox" class="shrink-0 cursor-pointer" style="width:16px;height:16px;accent-color:#14d38a;">
+                        <span>Send me emails</span>
+                    </label>
+                </div>
+                <div id="optin-msg" class="hidden text-[11px] px-6 pb-3"></div>
+            </div>
+
             <!-- Telegram alert delivery (optional second channel alongside browser push — see
                  server/src/lib/telegram.js and supabase/schema.sql's notification_settings table) -->
             <div class="cw-card-interactive bg-[#181a20] border border-gray-800 rounded-lg shadow-2xl overflow-hidden mb-6">
@@ -341,6 +357,12 @@
                     <input aria-label="Password" id="auth-password-input" type="password" placeholder="At least 6 characters" autocomplete="current-password"
                         class="w-full bg-gray-900 border border-gray-800 rounded text-sm px-3 py-2 text-gray-200 placeholder-gray-500 focus:outline-none focus:border-[#14d38a]">
                 </div>
+                <div id="auth-optin-wrap" class="hidden">
+                    <label for="auth-optin-input" class="flex items-start gap-2 cursor-pointer select-none text-[11px] leading-relaxed text-gray-400">
+                        <input id="auth-optin-input" type="checkbox" class="shrink-0 cursor-pointer" style="width:15px;height:15px;margin-top:1px;accent-color:#14d38a;">
+                        <span>Email me CryptoBolt tips, guides and product updates. Optional &mdash; unsubscribe any time.</span>
+                    </label>
+                </div>
                 <div id="auth-error" role="alert" class="hidden text-[11px] text-[#ff4d6a] bg-[#ff4d6a]/10 border border-[#ff4d6a]/20 rounded p-2"></div>
                 <div id="auth-info" class="hidden text-[11px] text-[#14d38a] bg-[#14d38a]/10 border border-[#14d38a]/20 rounded p-2"></div>
                 <button id="auth-submit-btn" class="w-full text-sm font-bold uppercase py-2.5 rounded bg-[#14d38a] text-[#0b0e11] hover:opacity-90 transition-all cursor-pointer">Sign In</button>
@@ -395,7 +417,7 @@
             </div>
         </footer>
 
-    <script src="js/dist/bundle-account.js?v=20261018b"></script>
+    <script src="js/dist/bundle-account.js?v=20261220"></script>
     <script src="js/cookie-consent.js?v=20261215" defer></script>
     <script src="js/shadcn-ui.js?v=20260823" defer></script>
 <script defer src="js/webmcp.js?v=20261101"></script>

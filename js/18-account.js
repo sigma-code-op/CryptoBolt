@@ -426,6 +426,49 @@
         }
     });
 
+    // ---------- Email updates (marketing opt-in) ----------
+    // Consent lives in auth user metadata (raw_user_meta_data.marketing_opt_in), set at
+    // sign-up by js/17-auth.js or here. Google sign-ups and older accounts start without
+    // it, so they count as "not opted in" until they tick this box.
+    const optinToggle = document.getElementById('optin-toggle');
+    const optinMsg = document.getElementById('optin-msg');
+
+    function showOptinMsg(msg, tone) {
+        if (!optinMsg) return;
+        optinMsg.innerText = msg;
+        optinMsg.className = `text-[11px] px-6 pb-3 ${tone === 'error' ? 'text-[#ff4d6a]' : 'text-[#14d38a]'}`;
+        optinMsg.classList.remove('hidden');
+    }
+
+    function loadOptin(user) {
+        if (!optinToggle) return;
+        optinToggle.checked = user?.user_metadata?.marketing_opt_in === true;
+        optinMsg?.classList.add('hidden');
+    }
+
+    optinToggle?.addEventListener('change', async () => {
+        const client = window.cwAuth.getClient();
+        if (!client || !window.cwAuth.getUser()) return;
+        const next = optinToggle.checked;
+        optinToggle.disabled = true;
+        const now = new Date().toISOString();
+        const data = next
+            ? { marketing_opt_in: true, marketing_opt_in_at: now }
+            : { marketing_opt_in: false, marketing_opt_out_at: now };
+        try {
+            const { error } = await client.auth.updateUser({ data });
+            if (error) throw error;
+            showOptinMsg(next
+                ? 'Subscribed. You\'ll get occasional CryptoBolt emails.'
+                : 'Unsubscribed. You won\'t get marketing emails from us.');
+        } catch (err) {
+            optinToggle.checked = !next;
+            showOptinMsg(err.message || 'Could not save your email preference.', 'error');
+        } finally {
+            optinToggle.disabled = false;
+        }
+    });
+
     function handleAuthChange(user, configured) {
         if (!configured) {
             notConfiguredPanel.classList.remove('hidden');
@@ -442,6 +485,7 @@
             loadPurchases();
             loadUsername();
             loadTelegramLink();
+            loadOptin(user);
         } else {
             dashboard.classList.add('hidden');
             signedOutPanel.classList.remove('hidden');

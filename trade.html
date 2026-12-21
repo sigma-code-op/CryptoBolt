@@ -560,7 +560,13 @@
                         <input aria-label="Password" id="auth-password-input" type="password" placeholder="At least 6 characters" autocomplete="current-password"
                             class="w-full bg-gray-900 border border-gray-800 rounded text-sm px-3 py-2 text-gray-200 placeholder-gray-500 focus:outline-none focus:border-[#14d38a]">
                     </div>
-                    <div id="auth-error" role="alert" class="hidden text-[11px] text-[#ff4d6a] bg-[#ff4d6a]/10 border border-[#ff4d6a]/20 rounded p-2"></div>
+                    <div id="auth-optin-wrap" class="hidden">
+                    <label for="auth-optin-input" class="flex items-start gap-2 cursor-pointer select-none text-[11px] leading-relaxed text-gray-400">
+                        <input id="auth-optin-input" type="checkbox" class="shrink-0 cursor-pointer" style="width:15px;height:15px;margin-top:1px;accent-color:#14d38a;">
+                        <span>Email me CryptoBolt tips, guides and product updates. Optional &mdash; unsubscribe any time.</span>
+                    </label>
+                </div>
+                <div id="auth-error" role="alert" class="hidden text-[11px] text-[#ff4d6a] bg-[#ff4d6a]/10 border border-[#ff4d6a]/20 rounded p-2"></div>
                     <div id="auth-info" class="hidden text-[11px] text-[#14d38a] bg-[#14d38a]/10 border border-[#14d38a]/20 rounded p-2"></div>
                     <button id="auth-submit-btn" class="w-full text-sm font-bold uppercase py-2.5 rounded bg-[#14d38a] text-[#0b0e11] hover:opacity-90 transition-all cursor-pointer">Sign In</button>
                     <a href="#" id="auth-forgot-link" class="block text-center text-[11px] text-gray-500 hover:text-gray-300 cursor-pointer">Forgot password?</a>
@@ -665,7 +671,7 @@
 
     <!-- Bundled from js/*.js by `npm run build:js` (see scripts/build-js.js). Edit the source
          files, not this bundle — it's a generated build artifact. -->
-    <script src="js/dist/bundle-trade.js?v=20261206"></script>
+    <script src="js/dist/bundle-trade.js?v=20261220"></script>
     <script src="js/cookie-consent.js?v=20261215" defer></script>
     <script src="js/shadcn-ui.js?v=20260823" defer></script>
 <script defer src="js/webmcp.js?v=20261101"></script>
