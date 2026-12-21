@@ -1,6 +1,6 @@
 # Crypto Ebooks: Two 160-Page PDF Guides | CryptoBolt
 
-> New Year Offer: two 160-page PDF ebooks at $5 each (44% off) and Trading Course Pro free with any ebook until 3 Jan 2027. Free samples.
+> Two 160-page PDF ebooks, $5 each. New Year Offer: Trading Course Pro free with any ebook until 3 Jan 2027. Free samples.
 
 Source: https://cryptobolt.io/ebook
 
@@ -10,19 +10,15 @@ Source: https://cryptobolt.io/ebook
 
 ## Start the year smarter, not poorer.
 
-Both ebooks are now **$5** instead of $9, and every ebook order comes with **Trading Course Pro free**. One purchase, a full learning kit.
-
-$9
+Both ebooks are **$5** each, and until 3 January every ebook order comes with **Trading Course Pro free**. One purchase, a full learning kit.
 
 $5per ebook
-
-**44%***OFF*
 
 *📘* 2 ebooks · 160 pages each
 
 *🎓* Course Pro included
 
-*💰* Save $4 per book
+*📄* Free samples
 
 25 online lessons, a certificate of completion, a trade journal that finds your leaks, a risk simulator and a plan builder, unlocked in your CryptoBolt account when you buy any ebook.
 
@@ -78,8 +74,6 @@ No signals, no get-rich promises and no guaranteed returns. Just how things work
 
 PDF EBOOK
 
-44% OFF
-
 CryptoBolt · Edition 1
 
 ## Crypto Clarity
@@ -99,11 +93,7 @@ phone-friendly
 - Risk management, leverage and liquidation maths, scam patterns and a security checklist.
 - Key takeaways, "Try it" exercises and self-test questions in every chapter, plus a glossary of 100+ terms and a 90-day plan.
 
-$9
-
 $5
-
-44% OFF
 
 one-time · PDF
 
@@ -118,8 +108,6 @@ one-time · PDF
 Orders are handled personally: you will get a reply with payment details, and the PDF is sent once payment is confirmed. Education only, not financial advice.
 
 NEW · PDF EBOOK
-
-44% OFF
 
 CryptoBolt · Edition 1
 
@@ -141,11 +129,7 @@ phone-friendly
 - Six rule-based playbooks, position-sizing examples, backtesting pitfalls and trader-psychology habits.
 - A visual index of all 77 patterns, look-alike comparisons, a 20-question quiz, glossary, trade journal and pre-trade checklist.
 
-$9
-
 $5
-
-44% OFF
 
 one-time · PDF
 
@@ -359,10 +343,6 @@ How do I get Trading Course Pro free?
 
 Order any ebook before 3 January 2027 (Pakistan time) and include the email of your CryptoBolt account. Once your payment is confirmed we unlock Trading Course Pro on that account at no extra cost. If you do not have an account yet, it takes a minute to create one, and it is free.
 
-How much cheaper is it now?
-
-Each ebook was $9 and is now $5, which is 44% off. Buying both costs $10 instead of $18.
-
 Who is this ebook for?
 
 Complete beginners and early-stage traders who want to understand how crypto works and how to avoid the common, expensive mistakes. No prior knowledge is assumed.
@@ -385,7 +365,7 @@ No. Patterns describe what buyers and sellers just did; they do not predict the 
 
 Can I buy both?
 
-Yes. Send one request naming both books. Each costs $5 (was $9), and the free Trading Course Pro is added once per customer.
+Yes. Send one request naming both books. Each costs $5, and until 3 January the free Trading Course Pro is added once per customer.
 
 Can I get a refund?
 
@@ -397,7 +377,7 @@ A single PDF, designed at a book-like page size that reads well on phones and ta
 
 How do I pay?
 
-Each ebook costs $5 (was $9). Send an order request and we will reply with the payment methods available for your country. Please never send payment to anyone who contacts you first; only use details sent in reply to your own request to info@cryptobolt.io.
+Each ebook costs $5. Send an order request and we will reply with the payment methods available for your country. Please never send payment to anyone who contacts you first; only use details sent in reply to your own request to info@cryptobolt.io.
 
 Crypto Clarity and Candlestick Patterns are for education only. It is not financial, investment, legal or tax advice, and crypto assets can lose all of their value. See our [terms](https://cryptobolt.io/terms) and [privacy policy](https://cryptobolt.io/privacy).
 

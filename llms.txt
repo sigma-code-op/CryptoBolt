@@ -33,6 +33,7 @@
   - [Dollar-cost averaging in crypto: when it helps, when it does not](https://cryptobolt.io/dollar-cost-averaging-crypto)
   - [Impermanent loss explained: why pool tokens can lag simply holding](https://cryptobolt.io/impermanent-loss-explained)
   - [Crypto staking: APR vs APY, where rewards come from and what can go wrong](https://cryptobolt.io/staking-apr-vs-apy)
+  - [How much do you earn staking crypto? Tables for $500 to $10,000](https://cryptobolt.io/crypto-staking-earnings)
   - [How to calculate crypto profit and loss: spot, futures, fees and break-even](https://cryptobolt.io/how-to-calculate-crypto-profit-and-loss)
   - [Risk-reward ratio and win rate: why a 40% win rate can still work](https://cryptobolt.io/risk-reward-ratio-and-win-rate)
   - [Liquidation Price Calculator](https://cryptobolt.io/liquidation-price-calculator) — Free calculator estimating liquidation price for leveraged crypto futures positions, long or short, isolated or cross margin.
@@ -81,7 +82,7 @@
   - [How to read an order book (video)](https://cryptobolt.io/order-book-explained-video) — Bids, asks, the spread and slippage, animated.
   - [Position sizing and the 1% rule (video)](https://cryptobolt.io/position-sizing-1-percent-rule-video) — How to size a trade so one loss cannot do much damage.
   - [How paper trading works (video)](https://cryptobolt.io/paper-trading-how-it-works-video) — Practice with $10,000 of virtual money before risking real money.
-- [Ebooks](https://cryptobolt.io/ebook) — New Year Offer until 3 Jan 2027: two 160-page PDF guides, $5 each (was $9), Trading Course Pro free with any ebook: Crypto Clarity (beginner-to-confident crypto guide, 17 chapters, 31 diagrams) and The Complete Book of Candlestick Patterns (77 patterns, six playbooks, crypto notes); free samples; order by email or the contact form.
+- [Ebooks](https://cryptobolt.io/ebook) — New Year Offer until 3 Jan 2027: two 160-page PDF guides, $5 each, Trading Course Pro free with any ebook: Crypto Clarity (beginner-to-confident crypto guide, 17 chapters, 31 diagrams) and The Complete Book of Candlestick Patterns (77 patterns, six playbooks, crypto notes); free samples; order by email or the contact form.
 - [Trading Course Pro](https://cryptobolt.io/trading-course-pro) — $6 online course for beginners inside a CryptoBolt account (25 lessons in 6 modules, about 6 hours, quizzes, calculators, saved plan notes, a trade journal, risk simulator, plan builder and a certificate of completion): edge and drawdown maths, costs, perpetual futures and funding, liquidation, order books, market structure, a written trading plan, three testable playbooks, trade management, journaling, psychology, security, records, testing before trading and a 30-day program; 2 free preview lessons. Education only.
 - [Contact CryptoBolt](https://cryptobolt.io/contact) — Contact and partnership inquiries.
 - [Privacy Policy](https://cryptobolt.io/privacy) — Privacy and data-handling information.

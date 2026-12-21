@@ -115,7 +115,7 @@ Looking something up? The [glossary](https://cryptobolt.io/glossary) explains ev
 
 New Year offer
 
-## Both ebooks for $5 each $9, plus Trading Course Pro free
+## Both ebooks $5 each, plus Trading Course Pro free
 
 *Crypto Clarity* and *The Complete Book of Candlestick Patterns*. Order either one before 3 January and Trading Course Pro ($6) is added to your account.
 
