@@ -28,7 +28,7 @@
     "express-rate-limit": "^8.7.5",
     "groq-sdk": "^0.9.1",
     "helmet": "^8.0.0",
-    "nodemailer": "^10.6.7",
+    "nodemailer": "^10.6.10",
     "web-push": "^3.6.7"
   }
 }
