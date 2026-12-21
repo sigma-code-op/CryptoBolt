@@ -45,7 +45,7 @@
         if (futuresTickerSocket) { futuresTickerSocket.onclose = null; try { futuresTickerSocket.close(); } catch (e) {} }
         setStatus('futures', 'connecting', 'Connecting');
         try {
-            futuresTickerSocket = new WebSocket('wss://fstream.binance.com/ws/!ticker@arr');
+            futuresTickerSocket = new WebSocket('wss://fstream.binance.com/market/ws/!ticker@arr');
         } catch (e) {
             setStatus('futures', 'error', 'Failed');
             scheduleFuturesReconnect();

@@ -478,7 +478,7 @@
         function connect() {
             if (liq.ws || !('WebSocket' in window)) return;
             liq.state = 'connecting';
-            try { liq.ws = new WebSocket('wss://fstream.binance.com/ws/!forceOrder@arr'); } catch (e) { liq.state = 'error'; return; }
+            try { liq.ws = new WebSocket('wss://fstream.binance.com/market/ws/!forceOrder@arr'); } catch (e) { liq.state = 'error'; return; }
             liq.ws.onopen = () => { liq.state = 'live'; liq.retry = 0; paintState(); };
             liq.ws.onmessage = (m) => {
                 try {
@@ -638,7 +638,7 @@
             stopWs();
             if (a.symbol !== sym || a.isFutures !== isF) { buckets = []; whales = []; since = Date.now(); }
             sym = a.symbol; isF = a.isFutures;
-            const url = (isF ? 'wss://fstream.binance.com/ws/' : 'wss://stream.binance.com:9443/ws/') + sym.toLowerCase() + '@aggTrade';
+            const url = (isF ? 'wss://fstream.binance.com/market/ws/' : 'wss://stream.binance.com:9443/ws/') + sym.toLowerCase() + '@aggTrade';
             try { ws = new WebSocket(url); } catch (e) { return; }
             const mine = ws;
             ws.onmessage = (m) => {

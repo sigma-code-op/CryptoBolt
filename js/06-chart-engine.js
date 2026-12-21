@@ -522,8 +522,11 @@
         const feedDot = document.getElementById('chart-feed-dot');
         if (feedDot) feedDot.className = 'status-dot status-connecting';
 
+        // Binance USD-M futures routes streams by path since 23 Apr 2026: regular market data
+        // (kline, aggTrade, ticker, forceOrder) is on /market, high-frequency depth on /public.
+        // The old unrouted /ws path still connects but no longer delivers /market streams.
         const wsEndpoint = isFutures
-            ? `wss://fstream.binance.com/ws/${symbol.toLowerCase()}@kline_${currentInterval}`
+            ? `wss://fstream.binance.com/market/ws/${symbol.toLowerCase()}@kline_${currentInterval}`
             : `wss://stream.binance.com:9443/ws/${symbol.toLowerCase()}@kline_${currentInterval}`;
 
         try {
@@ -601,7 +604,7 @@
         statusDot.className = 'status-dot status-connecting';
 
         const endpoint = selectedAsset.isFutures
-            ? `wss://fstream.binance.com/ws/${selectedAsset.symbol.toLowerCase()}@depth20@500ms`
+            ? `wss://fstream.binance.com/public/ws/${selectedAsset.symbol.toLowerCase()}@depth20@500ms`
             : `wss://stream.binance.com:9443/ws/${selectedAsset.symbol.toLowerCase()}@depth20@100ms`;
 
         const myAssetId = selectedAsset.id;
@@ -662,7 +665,7 @@
         statusDot.className = 'status-dot status-connecting';
 
         const endpoint = selectedAsset.isFutures
-            ? `wss://fstream.binance.com/ws/${selectedAsset.symbol.toLowerCase()}@trade`
+            ? `wss://fstream.binance.com/market/ws/${selectedAsset.symbol.toLowerCase()}@aggTrade`
             : `wss://stream.binance.com:9443/ws/${selectedAsset.symbol.toLowerCase()}@trade`;
 
         const myAssetId = selectedAsset.id;
