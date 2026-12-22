@@ -32,6 +32,16 @@ Spot versus futures, funding rates, open interest and the order book.
 
 [Or learn it as a course](https://cryptobolt.io/trading-course)
 
+Fundamentals · 9 min read
+
+## How much do you earn staking crypto? Tables for $500 to $10,000
+
+$1,000 at 5% APY earns about $50 a year in tokens. Tables for $500 to $10,000, and the price move that wipes the yield out.
+
+Read the post
+
+Link: https://cryptobolt.io/crypto-staking-earnings
+
 Strategy · 9 min read
 
 ## The most useful crypto tools in 2027: 5 free tools every trader should use
