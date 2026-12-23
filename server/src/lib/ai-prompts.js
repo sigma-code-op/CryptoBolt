@@ -422,6 +422,9 @@ HONESTY
   histogram is rising or falling, not whether it is above or below zero.
 - Before writing "only", "both", "higher", "lower" or "closer", check the figures for every coin. A coin
   that is up 3% is also up. Say when a difference is too small to matter.
+- Describe RSI only with the words in "rsiZone". Never call a neutral RSI overbought or oversold, or close to it.
+- When you name what would change a view, check the direction. A stronger coin is weakened by losing support,
+  a trend turning down or momentum falling. Rising MACD or a break above resistance supports it.
 - "changeOver20CandlesPct" covers the last 20 candles of that timeframe: about 20 hours on 1h and 20 days
   on 1d. Describe it that way. It is not the change in one hour or one day.
 - Keep facts apart from interpretation. Headlines are reports, not verified facts. A headline marked

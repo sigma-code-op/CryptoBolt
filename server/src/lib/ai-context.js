@@ -79,6 +79,14 @@ export function sanitizeCoins(raw) {
   return out;
 }
 
+// The usual textbook zones, worked out here so the model never labels an RSI of 57 "overbought".
+export function rsiZone(v) {
+  if (!finite(v)) return null;
+  if (v >= 70) return 'overbought';
+  if (v <= 30) return 'oversold';
+  return v > 55 ? 'neutral, leaning strong' : v < 45 ? 'neutral, leaning weak' : 'neutral';
+}
+
 /** The same facts under names a language model cannot misread. */
 export function describeCoin(coin) {
   return {
@@ -87,6 +95,7 @@ export function describeCoin(coin) {
       ...t,
       changeOver20CandlesPct: changePct,
       macdHistogram: macd,
+      rsiZone: rsiZone(t.rsi14),
     })),
   };
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  sanitizeCoins, sanitizePageContext, createStreamCleaner, extractFollowups, checkNumbers, polishInsight, stripCitationMarks,
+  sanitizeCoins, sanitizePageContext, createStreamCleaner, extractFollowups, checkNumbers, polishInsight, stripCitationMarks, describeCoin, rsiZone,
 } from '../src/lib/ai-context.js';
 import { softenOverconfidentLanguage as soften } from '../src/lib/ai-prompts.js';
 
@@ -80,4 +80,12 @@ test('polishInsight repairs impossible levels and unearned confidence', () => {
   assert.deepEqual(p.reasoningSteps, ['ok']);
   assert.equal(p.bullCase.cancels, null);
   assert.equal(repairs.length, 2);
+});
+
+test('RSI zones are decided by code and handed to the model', () => {
+  assert.deepEqual([72, 70, 57, 50, 42.6, 30, null].map(rsiZone), [
+    'overbought', 'overbought', 'neutral, leaning strong', 'neutral', 'neutral, leaning weak', 'oversold', null,
+  ]);
+  const [c] = sanitizeCoins([coin()]);
+  assert.equal(describeCoin(c).timeframes[0].rsiZone, 'neutral, leaning strong');
 });
