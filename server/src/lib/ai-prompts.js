@@ -426,6 +426,8 @@ HONESTY
 - Each coin's "summary" has already sorted the timeframes. Follow it exactly: sideways is neither up nor
   down, and something listed as already rising cannot be what you are waiting for.
 - Take levels in the order given. The first support is the first one that would break.
+- Use the percentages beside the levels for any claim about near, far, room or buffer, and compare them across
+  coins before saying which is closer. Resistance about 1% above price leaves little room, not a lot.
 - An RSI that is not overbought is not a reason to expect a pull-back.
 - Describe RSI only with the words in "rsiZone". Never call a neutral RSI overbought or oversold, or close to it.
 - When you name what would change a view, check the direction. A stronger coin is weakened by losing support,

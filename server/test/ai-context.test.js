@@ -100,7 +100,7 @@ test('timeframes are grouped by code, with levels in the order price would meet 
   const g = groupFacts(c);
   assert.deepEqual([g.trendUp, g.trendSideways, g.trendDown], ['15m', '4h', '1d']);
   assert.deepEqual([g.macdHistogramRising, g.macdHistogramFalling], ['4h, 1d', '15m']);
-  assert.equal(g.supportsBelowPriceInOrder, '$2900, then $2800');
+  assert.equal(g.supportsBelowPriceInOrder, '$2900 (3.3% below price), then $2800 (6.7% below price)');
   assert.equal(g.resistancesAbovePriceInOrder, 'none measured');
   assert.deepEqual(describeCoin(c).summary, g);
 });

@@ -93,7 +93,9 @@ export function rsiZone(v) {
  */
 export function groupFacts(coin) {
   const pick = (key, value) => coin.timeframes.filter((t) => t[key] === value).map((t) => t.tf).join(', ') || 'none';
-  const inOrder = (levels) => levels.map((l) => `$${l.price}`).join(', then ') || 'none measured';
+  // Distances are worked out here too: the model called a level 4% away "nearer" than one 1% away.
+  const away = (l) => `${(Math.abs(l.price / coin.price - 1) * 100).toFixed(1)}% ${l.price < coin.price ? 'below' : 'above'} price`;
+  const inOrder = (levels) => levels.map((l) => `$${l.price} (${away(l)})`).join(', then ') || 'none measured';
   return {
     trendUp: pick('trend', 'up'),
     trendSideways: pick('trend', 'sideways'),
