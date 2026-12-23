@@ -79,6 +79,18 @@ export function sanitizeCoins(raw) {
   return out;
 }
 
+/** The same facts under names a language model cannot misread. */
+export function describeCoin(coin) {
+  return {
+    ...coin,
+    timeframes: coin.timeframes.map(({ changePct, macd, ...t }) => ({
+      ...t,
+      changeOver20CandlesPct: changePct,
+      macdHistogram: macd,
+    })),
+  };
+}
+
 /** The older single-coin page snapshot: keep plain numbers, short words and number lists only. */
 export function sanitizePageContext(raw) {
   const out = {};

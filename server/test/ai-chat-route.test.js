@@ -47,6 +47,8 @@ test('without stream:true the reply is still plain JSON (older copies of the pag
   assert.deepEqual(d.provenance.coins, ['ETH', 'SOL']);
   assert.equal('quota' in d, false);
   assert.match(seen[0].messages.at(-1).content, /"symbol":"SOL"/);
+  assert.match(seen[0].messages.at(-1).content, /changeOver20CandlesPct/);
+  assert.equal(seen[0].reasoning_effort, 'medium'); // comparisons get more thinking
 });
 
 test('stream:true sends progress, text, then one final event; hidden blocks never appear in the text', async () => {

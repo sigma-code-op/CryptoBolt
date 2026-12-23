@@ -34,6 +34,7 @@ import {
   answerStyle,
   sanitizeCoin,
   sanitizeCoins,
+  describeCoin,
   sanitizePageContext,
   cleanAnswerText,
   createStreamCleaner,
@@ -549,7 +550,7 @@ router.post(
       }
 
       const modelContext = {
-        ...(coins.length ? { coins } : {}),
+        ...(coins.length ? { coins: coins.map(describeCoin) } : {}),
         pageSnapshot: context,
         liveServerFearGreed: fearGreed,
         recentNews: newsItems.map(({ url, ...n }) => n),
@@ -573,9 +574,10 @@ router.post(
 
       const buildParams = (withWeb) => ({
         max_tokens:
-          Math.max(baseTokens, dayTrader ? 1900 : 0, trades ? 1600 : 0) + (withWeb ? 1500 : 0),
+          Math.max(baseTokens, dayTrader ? 1900 : 0, trades ? 1600 : 0) + (withWeb ? 1500 : 0) + (coins.length > 1 ? 1000 : 0),
 
-        reasoning_effort: style === 'detailed' ? 'medium' : 'low',
+        // Comparing coins on low effort produced false claims ("the only coin that is up").
+        reasoning_effort: style === 'detailed' || coins.length > 1 ? 'medium' : 'low',
 
         ...(withWeb ? { tools: [{ type: 'browser_search' }] } : {}),
         ...(streaming ? { stream: true } : {}),
