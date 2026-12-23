@@ -87,10 +87,29 @@ export function rsiZone(v) {
   return v > 55 ? 'neutral, leaning strong' : v < 45 ? 'neutral, leaning weak' : 'neutral';
 }
 
+/**
+ * Which timeframes agree, grouped by code. Left to group them itself, the model filed a sideways
+ * chart under "up-trends" and named a MACD that was already rising as something still to wait for.
+ */
+export function groupFacts(coin) {
+  const pick = (key, value) => coin.timeframes.filter((t) => t[key] === value).map((t) => t.tf).join(', ') || 'none';
+  const inOrder = (levels) => levels.map((l) => `$${l.price}`).join(', then ') || 'none measured';
+  return {
+    trendUp: pick('trend', 'up'),
+    trendSideways: pick('trend', 'sideways'),
+    trendDown: pick('trend', 'down'),
+    macdHistogramRising: pick('macd', 'rising'),
+    macdHistogramFalling: pick('macd', 'falling'),
+    supportsBelowPriceInOrder: inOrder(coin.support),
+    resistancesAbovePriceInOrder: inOrder(coin.resistance),
+  };
+}
+
 /** The same facts under names a language model cannot misread. */
 export function describeCoin(coin) {
   return {
     ...coin,
+    summary: groupFacts(coin),
     timeframes: coin.timeframes.map(({ changePct, macd, ...t }) => ({
       ...t,
       changeOver20CandlesPct: changePct,

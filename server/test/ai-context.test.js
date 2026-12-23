@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  sanitizeCoins, sanitizePageContext, createStreamCleaner, extractFollowups, checkNumbers, polishInsight, stripCitationMarks, describeCoin, rsiZone,
+  sanitizeCoins, sanitizePageContext, createStreamCleaner, extractFollowups, checkNumbers, polishInsight, stripCitationMarks, describeCoin, rsiZone, groupFacts,
 } from '../src/lib/ai-context.js';
 import { softenOverconfidentLanguage as soften } from '../src/lib/ai-prompts.js';
 
@@ -88,4 +88,19 @@ test('RSI zones are decided by code and handed to the model', () => {
   ]);
   const [c] = sanitizeCoins([coin()]);
   assert.equal(describeCoin(c).timeframes[0].rsiZone, 'neutral, leaning strong');
+});
+
+test('timeframes are grouped by code, with levels in the order price would meet them', () => {
+  const [c] = sanitizeCoins([coin({
+    timeframes: [
+      { tf: '15m', trend: 'up', macd: 'falling' }, { tf: '4h', trend: 'sideways', macd: 'rising' }, { tf: '1d', trend: 'down', macd: 'rising' },
+    ],
+    support: [{ price: 2900 }, { price: 2800 }], resistance: [],
+  })]);
+  const g = groupFacts(c);
+  assert.deepEqual([g.trendUp, g.trendSideways, g.trendDown], ['15m', '4h', '1d']);
+  assert.deepEqual([g.macdHistogramRising, g.macdHistogramFalling], ['4h, 1d', '15m']);
+  assert.equal(g.supportsBelowPriceInOrder, '$2900, then $2800');
+  assert.equal(g.resistancesAbovePriceInOrder, 'none measured');
+  assert.deepEqual(describeCoin(c).summary, g);
 });
