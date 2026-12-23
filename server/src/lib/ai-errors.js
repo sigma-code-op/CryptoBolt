@@ -98,7 +98,7 @@ export function classifyAiError(err, { model = '' } = {}) {
       code: AI_ERROR_CODES.RATE_LIMITED,
       retryable: true,
       ...(retryAfterSeconds ? { retryAfterSeconds } : {}),
-      error: 'Rate limited by Groq. Please wait a moment and try again.',
+      error: 'The AI service is busy right now. Please wait a moment and try again.',
     };
   }
 

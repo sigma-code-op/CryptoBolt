@@ -32,6 +32,14 @@ if (IS_PRODUCTION && ALLOWED_ORIGINS.length === 0) {
 export const GROQ_MODEL =
   process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 
+// Used only when the main model is rate limited or down. Groq counts limits per model, so a
+// second model can often still answer. Set GROQ_FALLBACK_MODEL=off to turn this off.
+const fallbackModel =
+  process.env.GROQ_FALLBACK_MODEL || 'openai/gpt-oss-20b';
+
+export const GROQ_FALLBACK_MODEL =
+  fallbackModel === 'off' || fallbackModel === GROQ_MODEL ? '' : fallbackModel;
+
 // CryptoBolt is BYOK by default.
 // The server does NOT permanently store a user's Groq key — the frontend sends it with
 // each AI request.

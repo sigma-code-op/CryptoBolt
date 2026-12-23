@@ -32,6 +32,28 @@ Behind-the-scenes tweaks are left out so the list stays useful.
 
 [Suggest a feature](https://cryptobolt.io/contact)
 
+v1.33.0
+
+December 22, 2026
+
+## The AI measures first, answers live, and can argue against you.
+
+What's new
+
+- [AI Research](https://cryptobolt.io/ai) answers now appear as they are written, with each step shown (prices, headlines, web search), and a Stop button.
+- Ask about any coin, or compare up to five. The AI gets the trend, RSI, MACD, volatility and volume on 15-minute, 1-hour, 4-hour and daily candles, plus support and resistance, and the page shows you the same numbers.
+- New starting points: a market brief, coin comparisons, and "Challenge my trade idea", which makes the case against your plan first.
+- Every answer is checked: dollar figures that are not in the supplied data are listed under "What this answer was based on".
+- Choose simple, standard or detailed answers. Copy an answer, ask for a simpler version, or save the whole chat as a file.
+- The full market read now sets out what would have to happen for price to go up or down, and what would cancel each case.
+
+Fixes
+
+- Asking about one coin while another was selected on the page no longer uses the wrong coin's prices.
+- Factual sentences are no longer reworded by the safety filter ("longs will pay shorts" used to become "may pay").
+- General crypto headlines are labelled as general instead of being shown as news about the coin.
+- On phones the chat is now at the top of the page instead of several screens down.
+
 v1.32.0
 
 December 15, 2026

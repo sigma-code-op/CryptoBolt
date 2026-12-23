@@ -79,7 +79,8 @@ const BUNDLES = {
     'ui-elevate.css',
     'home.css',
     'ai.css',
-    'app-skin.css', // v3 look for the app pages, always last
+    'app-skin.css', // v3 look for the app pages
+    'ai-desk.css', // AI desk layout (2026-12-22): must follow app-skin.css to win over its type scale
   ],
 };
 

@@ -115,8 +115,11 @@ async function fetchCryptoNewsUncached(symbol) {
       ? primary.Data
       : [];
 
-  // Fallback to general trading news.
+  // Fallback to general trading news. Marked as such, so neither the model nor the page can
+  // present a general crypto headline as news about this coin.
+  let general = false;
   if (items.length === 0) {
+    general = true;
 
     const fallback =
       await fetchWithTimeout(
@@ -152,6 +155,8 @@ async function fetchCryptoNewsUncached(symbol) {
         item.source ||
         'Unknown'
       ).slice(0, 40),
+
+      ...(general ? { general: true } : {}),
 
       hoursAgo: Math.max(
         0,

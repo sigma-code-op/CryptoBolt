@@ -148,7 +148,7 @@
     {"@context": "https://schema.org", "@type": "Organization", "@id": "https://cryptobolt.io/#organization", "name": "CryptoBolt", "alternateName": "Crypto Bolt", "founder": {"@type": "Person", "name": "Harman", "jobTitle": "Founder & Developer", "url": "https://cryptobolt.io/about"}, "url": "https://cryptobolt.io/", "logo": {"@type": "ImageObject", "url": "https://cryptobolt.io/assets/android-chrome-512.png", "width": 512, "height": 512}, "image": "https://cryptobolt.io/assets/og-image.png", "description": "CryptoBolt is a free crypto market research and analysis platform with live Binance spot and futures data, charts, paper trading, calculators and AI-assisted research. It is an education and analysis tool, not an exchange and not financial advice.", "email": "info@cryptobolt.io", "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "email": "info@cryptobolt.io", "url": "https://cryptobolt.io/contact", "availableLanguage": ["English"]}], "knowsAbout": ["Cryptocurrency market data", "Technical analysis", "Crypto paper trading", "Perpetual futures"], "sameAs": ["https://x.com/cryptobolt5fvj", "https://github.com/sigma-code-op/CryptoBolt", "https://youtube.com/@cryptobolt-1", "https://www.facebook.com/profile.php?id=61595142351905"]}
     </script>
 
-    <link rel="stylesheet" href="css/dist/bundle-ai.css?v=20261221">
+    <link rel="stylesheet" href="css/dist/bundle-ai.css?v=20261222">
 
     <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -197,10 +197,10 @@
             <div class="ai-title">
                 <h1 class="ai-title-main">
                     AI Research
-                    <span class="ai-live-badge">LIVE CRYPTO AI</span>
+                    <span class="ai-live-badge">Live data</span>
                 </h1>
                 <div class="ai-subtitle">
-                    Ask questions. Understand the market. Research before you trade.
+                    Live numbers first, then the explanation. Ask anything before you trade.
                 </div>
             </div>
         </div>
@@ -252,192 +252,85 @@
         </p>
     </section>
 
-    <section class="ai-seo-hero" aria-labelledby="seo-page-heading">
-        <div class="ai-seo-copy">
-            <p class="seo-kicker">Crypto AI research</p>
-            <h2 id="seo-page-heading">Research Bitcoin, Ethereum, Solana, and altcoin trends with AI-powered market context.</h2>
-            <p>
-                CryptoBolt's crypto AI analyzes market conditions using live price context,
-                multi-timeframe signals, funding-rate positioning, and sentiment checks so you can
-                understand the bigger picture before making a trade or deciding where to focus.
-            </p>
-        </div>
+    <main class="ai-main ai-desk" id="main" tabindex="-1">
 
-        <div class="ai-seo-card" aria-label="SEO value proposition card">
-            <p class="seo-card-label">Built for traders</p>
-            <ul>
-                <li>Trend and momentum analysis</li>
-                <li>Funding-rate and volatility context</li>
-                <li>Fear &amp; Greed-backed market reads</li>
-            </ul>
-        </div>
-    </section>
+        <section class="ai-content" aria-label="AI desk">
 
-    <section class="ai-seo-features" aria-label="AI research benefits">
-        <article>
-            <span>01</span>
-            <h3>Grounded crypto market read</h3>
-            <p>Turn complex market movement into a clear summary for BTC, ETH, SOL, and major altcoins, backed by a crypto sentiment analysis tool that reads news and social data instead of guessing at mood.</p>
-        </article>
-        <article>
-            <span>02</span>
-            <h3>Trading signal context</h3>
-            <p>Review trend strength, RSI setup, and momentum in the same workflow as live chart context.</p>
-        </article>
-        <article>
-            <span>03</span>
-            <h3>Smarter research workflow</h3>
-            <p>Ask direct market questions and get structured insight for faster decisions without guesswork.</p>
-        </article>
-    </section>
+            <div class="ai-tabs" role="tablist" aria-label="AI tools">
+                <button type="button" role="tab" id="ai-tab-chat" data-ai-tab="chat" aria-controls="ai-pane-chat" aria-selected="true"><i data-lucide="sparkles" width="16" height="16" stroke-width="2"></i> Chat</button>
+                <button type="button" role="tab" id="ai-tab-read" data-ai-tab="read" aria-controls="ai-pane-read" aria-selected="false" tabindex="-1"><i data-lucide="activity" width="16" height="16" stroke-width="2"></i> Market read</button>
+                <button type="button" role="tab" id="ai-tab-saved" data-ai-tab="saved" aria-controls="ai-pane-saved" aria-selected="false" tabindex="-1"><i data-lucide="history" width="16" height="16" stroke-width="2"></i> Saved</button>
+            </div>
 
-    <!-- Main -->
-    <main class="ai-main" id="main" tabindex="-1">
+            <!-- Chat -->
+            <div id="ai-pane-chat" data-ai-pane="chat" role="tabpanel" aria-labelledby="ai-tab-chat">
+            <div class="chat-card">
 
-        <!-- Left research controls -->
-        <aside class="ai-sidebar">
-
-            <div class="ai-card growth-card">
-                <div class="growth-badge">Built to grow your edge</div>
-                <h3 class="growth-title">Turn market noise into action.</h3>
-                <p class="growth-copy">
-                    Explore live crypto trends, compare setups, and find the next breakout before the crowd does.
-                </p>
-
-                <div class="growth-cta-row">
-                    <button type="button" class="growth-primary">Start free research</button>
-                    <button type="button" class="growth-secondary">View alerts</button>
-                </div>
-
-                <div class="growth-stats" aria-label="product stats">
-                    <div>
-                        <strong>10k+</strong>
-                        <span>Reads</span>
-                    </div>
-                    <div>
-                        <strong>24/7</strong>
-                        <span>Market data</span>
-                    </div>
-                    <div>
-                        <strong>0</strong>
-                        <span>Paywall</span>
+                <div class="chat-header">
+                    <h2>Ask about any coin</h2>
+                    <div class="chat-header-actions">
+                        <button id="save-chat" type="button" class="clear-chat hidden" data-needs-chat>Save chat</button>
+                        <button id="clear-chat" type="button" class="clear-chat hidden" data-needs-chat>Clear</button>
                     </div>
                 </div>
-            </div>
 
-            <div class="ai-card">
-                <div class="ai-card-title">
-                    <span><i data-lucide="search" width="14" height="14" stroke-width="2.1" style="vertical-align:-2px;"></i></span>
-                    Market Research
+                <div id="ai-starters" class="ai-starters">
+                    <p class="ai-starters-lead">Every answer starts from live prices on four timeframes, and shows you the numbers it used.</p>
+                    <div class="ai-starter-grid">
+                        <button type="button" data-ask="Give me today's market brief."><i data-lucide="newspaper" width="20" height="20" stroke-width="1.9"></i><strong>Market brief</strong><span>Five major coins: mood, strongest, weakest, main risk.</span></button>
+                        <button type="button" data-ask="What is happening with {coin} right now?"><i data-lucide="activity" width="20" height="20" stroke-width="1.9"></i><strong>What's happening with <b data-ai-coin>BTC</b>?</strong><span>Trend, levels and what would change the picture.</span></button>
+                        <button type="button" data-ask="Compare ETH and SOL. Which one looks stronger right now, and why?"><i data-lucide="scale" width="20" height="20" stroke-width="1.9"></i><strong>Compare ETH and SOL</strong><span>Name any coins, up to five side by side.</span></button>
+                        <button type="button" data-fill="Challenge my trade idea: I want to go long {coin} because "><i data-lucide="shield-check" width="20" height="20" stroke-width="1.9"></i><strong>Challenge my trade idea</strong><span>Tell it your plan. It argues the other side first.</span></button>
+                        <button type="button" data-ask="Review my open paper trades."><i data-lucide="briefcase" width="20" height="20" stroke-width="1.9"></i><strong>Review my paper trades</strong><span>Finds missing stops and too much risk.</span></button>
+                        <button type="button" data-ask="Scan for day-trade setups."><i data-lucide="target" width="20" height="20" stroke-width="1.9"></i><strong>Scan for setups</strong><span>Practice money only. You confirm every trade.</span></button>
+                    </div>
                 </div>
 
-                <label for="asset-input">Asset</label>
+                <div id="chat-messages" class="chat-messages is-empty" role="log" aria-label="Conversation"></div>
 
-                <div class="asset-input">
-                    <input id="asset-input" value="BTC" maxlength="15">
-                    <span>/USDT</span>
+                <div id="chat-followups" class="chat-followups"></div>
+
+                <form id="chat-form" class="chat-input-area">
+                    <textarea
+                        id="chat-input"
+                        rows="1"
+                        maxlength="1800"
+                        aria-label="Ask CryptoBolt about the market"
+                        placeholder="Ask about a coin or an idea"
+                    ></textarea>
+                    <button type="submit" id="send-chat" aria-label="Send message" title="Send message">
+                        <span class="ic-send"><i data-lucide="send" width="18" height="18" stroke-width="2.2"></i></span>
+                        <span class="ic-stop" aria-hidden="true"></span>
+                    </button>
+                </form>
+
+                <div class="ai-options">
+                    <div class="ai-style" role="group" aria-label="Answer length">
+                        <button type="button" data-ai-style="simple" aria-pressed="false">Simple</button>
+                        <button type="button" data-ai-style="standard" aria-pressed="true">Standard</button>
+                        <button type="button" data-ai-style="detailed" aria-pressed="false">Detailed</button>
+                    </div>
+                    <label id="ai-web-row" class="ai-switch" for="ai-web-toggle"><input type="checkbox" id="ai-web-toggle" checked><span>Web research</span></label>
+                    <label id="ai-trades-row" class="ai-switch" for="ai-trades-toggle"><input type="checkbox" id="ai-trades-toggle" checked><span>See my paper trades</span></label>
+                    <label id="ai-daytrader-row" class="ai-switch" for="ai-daytrader-toggle"><input type="checkbox" id="ai-daytrader-toggle" checked><span>Day Trader (paper)</span></label>
                 </div>
 
-                <div class="asset-chip-row" role="group" aria-label="Popular assets">
-                    <button type="button" class="asset-chip" data-asset="BTC">BTC</button>
-                    <button type="button" class="asset-chip" data-asset="ETH">ETH</button>
-                    <button type="button" class="asset-chip" data-asset="SOL">SOL</button>
-                    <button type="button" class="asset-chip" data-asset="XRP">XRP</button>
-                    <button type="button" class="asset-chip" data-asset="DOGE">DOGE</button>
-                    <button type="button" class="asset-chip" data-asset="BNB">BNB</button>
-                </div>
+                <details class="ai-options-help">
+                    <summary>What do these switches do?</summary>
+                    <ul>
+                        <li><strong>Web research</strong> lets the AI search the web for news and updates before it answers. Slower, but better informed.</li>
+                        <li><strong>See my paper trades</strong> lets it review your practice account and suggest changes. Nothing happens until you confirm. <span id="ai-trades-note"></span></li>
+                        <li><strong>Day Trader</strong> scans coins, plans the stop and target, tests the idea on past days and sizes the position. Practice money only, and you confirm every trade.</li>
+                    </ul>
+                </details>
 
-                <label for="market-type">Market</label>
-
-                <select id="market-type">
-                    <option value="spot">Spot</option>
-                    <option value="futures">Perpetual Futures</option>
-                </select>
-
-                <label for="timeframe">Chart timeframe</label>
-
-                <select id="timeframe">
-                    <option value="15m">15 minutes</option>
-                    <option value="1h" selected>1 hour</option>
-                    <option value="4h">4 hours</option>
-                    <option value="1d">1 day</option>
-                </select>
-
-                <button id="analyze-button" class="ai-analyze-button">
-                    <i data-lucide="sparkles" width="14" height="14" stroke-width="2.1" style="vertical-align:-2px;"></i> Analyze Market
-                </button>
-            </div>
-
-            <div class="ai-card">
-                <div class="ai-card-title">
-                    <span><i data-lucide="lightbulb" width="16" height="16" stroke-width="2"></i></span>
-                    Ask CryptoBolt
-                </div>
-
-                <button class="question-chip">
-                    What's happening with this coin?
-                </button>
-
-                <button class="question-chip">
-                    Explain the current trend
-                </button>
-
-                <button class="question-chip">
-                    What is the biggest market risk?
-                </button>
-
-                <button class="question-chip">
-                    Explain RSI in this situation
-                </button>
-
-                <button class="question-chip">
-                    Is the market bullish or bearish?
-                </button>
-            </div>
-
-            <div class="ai-disclaimer">
-                <strong><i data-lucide="triangle-alert" width="14" height="14" stroke-width="2.1" style="vertical-align:-2px;"></i> Research tool</strong>
-                <p>
-                    CryptoBolt AI provides educational market analysis.
-                    It can be wrong and is not financial advice.
-                </p>
-            </div>
-
-        </aside>
-
-        <!-- Center -->
-        <section class="ai-content">
-
-            <!-- Market status -->
-            <div class="market-overview">
-
-                <div class="market-symbol">
-                    <span id="market-asset">BTC</span>
-                    <small>/USDT</small>
-                </div>
-
-                <div class="market-price">
-                    <span id="market-price">$—</span>
-                    <small id="market-change">—</small>
-                </div>
-
-                <div class="market-stat">
-                    <span>24H HIGH</span>
-                    <strong id="market-high">—</strong>
-                </div>
-
-                <div class="market-stat">
-                    <span>24H LOW</span>
-                    <strong id="market-low">—</strong>
-                </div>
-
-                <div class="market-stat">
-                    <span>24H VOLUME</span>
-                    <strong id="market-volume">—</strong>
-                </div>
+                <div class="chat-footer"><span id="ai-quota"></span> AI can be wrong. This is research, not financial advice.</div>
 
             </div>
+            </div>
 
+            <!-- Market read -->
+            <div id="ai-pane-read" data-ai-pane="read" role="tabpanel" aria-labelledby="ai-tab-read" class="hidden">
             <!-- AI analysis -->
             <div class="ai-analysis-card">
 
@@ -467,9 +360,9 @@
 
                 <div id="analysis-empty" class="analysis-empty">
                     <div class="empty-icon"><i data-lucide="brain" width="28" height="28" stroke-width="1.7"></i></div>
-                    <h2>Ask CryptoBolt about the market</h2>
+                    <h2>Get a full market read</h2>
                     <p>
-                        Select an asset and analyze it, or start a conversation below.
+                        Pick a coin, then press Analyze. You get the trend on four timeframes, both the bull and the bear case, the main risk, and every source it used.
                     </p>
                 </div>
 
@@ -501,6 +394,8 @@
 
                     </div>
 
+                    <div id="result-timeframes"></div>
+
                     <div class="analysis-section">
                         <h3>AI Summary</h3>
                         <p id="result-summary"></p>
@@ -510,6 +405,8 @@
                         <h3><i data-lucide="telescope" width="14" height="14" stroke-width="2.1" style="vertical-align:-2px;"></i> Next-move outlook</h3>
                         <p id="result-outlook"></p>
                     </div>
+
+                    <div id="result-cases" class="ai-cases"></div>
 
                     <div class="analysis-section">
                         <h3>Why?</h3>
@@ -547,89 +444,10 @@
                 </div>
 
             </div>
-
-            <!-- Chat -->
-            <div class="chat-card">
-
-                <div class="chat-header">
-                    <div>
-                        <span class="eyebrow">CRYPTOBOLT AI</span>
-                        <h2>Market Research Chat</h2>
-                    </div>
-
-                    <button id="clear-chat" class="clear-chat">
-                        Clear
-                    </button>
-                </div>
-
-                <div id="chat-messages" class="chat-messages">
-
-                    <div class="chat-message ai">
-                        <div class="message-avatar"><i data-lucide="zap" width="15" height="15" stroke-width="2.3"></i></div>
-
-                        <div class="message-body">
-                            <strong>CryptoBolt AI</strong>
-                            <div class="message-text"><p>Hey! Ask me about the crypto market. I can explain price action, indicators, sentiment, market structure and current conditions.</p></div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div id="chat-followups" class="chat-followups"></div>
-
-                <div class="chat-suggestions">
-                    <button>Why is BTC moving?</button>
-                    <button>Explain RSI</button>
-                    <button>What's the current market risk?</button>
-                    <button>Explain this market simply</button>
-                    <button>Review my open paper trades</button>
-                    <button>Scan for day-trade setups</button>
-                    <button>Plan a paper day trade</button>
-                </div>
-
-                <label id="ai-web-row" class="ai-trades-row ai-web-row" for="ai-web-toggle">
-                    <input type="checkbox" id="ai-web-toggle" checked>
-                    <span>
-                        <strong>Web research</strong> — lets the AI search the web for the coin (news, announcements, updates) before it answers. Slower, but better researched.
-                    </span>
-                </label>
-
-                <label id="ai-daytrader-row" class="ai-trades-row" for="ai-daytrader-toggle">
-                    <input type="checkbox" id="ai-daytrader-toggle" checked>
-                    <span>
-                        <strong>Day Trader (paper only)</strong> — for day-trade questions the AI scans coins, checks the entry, plans the stop and target, runs a Time Machine simulation, sizes the position and applies risk limits. It can propose a practice trade that only happens after you confirm.
-                    </span>
-                </label>
-
-                <label id="ai-trades-row" class="ai-trades-row" for="ai-trades-toggle">
-                    <input type="checkbox" id="ai-trades-toggle" checked>
-                    <span>
-                        <strong>Let AI see my paper trades</strong> — it can review them and suggest changes you confirm before anything happens.
-                        <br><span id="ai-trades-note"></span>
-                    </span>
-                </label>
-
-                <form id="chat-form" class="chat-input-area">
-
-                    <textarea
-                        id="chat-input"
-                        rows="1"
-                        aria-label="Ask CryptoBolt about the market"
-                        placeholder="Ask CryptoBolt about the market..."
-                    ></textarea>
-
-                    <button type="submit" id="send-chat" aria-label="Send message" title="Send message">
-                        <i data-lucide="send" width="15" height="15" stroke-width="2.2"></i>
-                    </button>
-
-                </form>
-
-                <div class="chat-footer">
-                    AI responses are informational only. Always do your own research.
-                </div>
-
             </div>
 
+            <!-- Saved -->
+            <div id="ai-pane-saved" data-ai-pane="saved" role="tabpanel" aria-labelledby="ai-tab-saved" class="hidden">
             <!-- Saved research + comparison -->
             <div class="rs-card" id="research-history-card">
                 <div class="rs-card-head">
@@ -643,7 +461,71 @@
                 <div id="research-history"></div>
                 <div id="research-compare" class="rc-panel hidden"></div>
             </div>
+            </div>
 
+        </section>
+
+        <!-- Coin, live numbers and the full read -->
+        <aside class="ai-sidebar" aria-label="Coin and live numbers">
+
+            <div class="ai-card">
+                <div class="ai-quote">
+                    <div><strong id="market-asset">BTC</strong><small>/USDT</small></div>
+                    <div class="ai-quote-price"><span id="market-price">$—</span><small id="market-change">—</small></div>
+                </div>
+
+                <label for="asset-input">Coin</label>
+                <div class="asset-input">
+                    <input id="asset-input" value="BTC" maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                    <span>/USDT</span>
+                </div>
+
+                <div class="asset-chip-row" role="group" aria-label="Popular coins">
+                    <button type="button" class="asset-chip" data-asset="BTC">BTC</button>
+                    <button type="button" class="asset-chip" data-asset="ETH">ETH</button>
+                    <button type="button" class="asset-chip" data-asset="SOL">SOL</button>
+                    <button type="button" class="asset-chip" data-asset="XRP">XRP</button>
+                    <button type="button" class="asset-chip" data-asset="DOGE">DOGE</button>
+                    <button type="button" class="asset-chip" data-asset="BNB">BNB</button>
+                </div>
+
+                <div class="ai-select-row">
+                    <div>
+                        <label for="market-type">Market</label>
+                        <select id="market-type">
+                            <option value="spot">Spot</option>
+                            <option value="futures">Futures</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="timeframe">Timeframe</label>
+                        <select id="timeframe">
+                            <option value="15m">15 minutes</option>
+                            <option value="1h" selected>1 hour</option>
+                            <option value="4h">4 hours</option>
+                            <option value="1d">1 day</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="analyze-button" type="button" class="ai-analyze-button">
+                    <i data-lucide="sparkles" width="16" height="16" stroke-width="2.1" style="vertical-align:-2px;"></i> Analyze <span data-ai-coin>BTC</span>
+                </button>
+            </div>
+
+            <div class="ai-card">
+                <h2 class="ai-card-title">Four timeframes, live</h2>
+                <div id="ai-tf-panel" aria-live="off"><p class="ai-tf-empty">Loading live data…</p></div>
+                <dl class="ai-daystats">
+                    <div><dt>24h high</dt><dd id="market-high">—</dd></div>
+                    <div><dt>24h low</dt><dd id="market-low">—</dd></div>
+                    <div><dt>24h volume</dt><dd id="market-volume">—</dd></div>
+                </dl>
+            </div>
+
+        </aside>
+
+        <div class="ai-below">
             <!-- Education -->
             <div class="rs-card" id="ai-glossary">
                 <div class="rs-card-head">
@@ -692,8 +574,48 @@
                 </details>
                 <p class="rs-muted">See also: <a href="why-we-dont-predict-crypto-prices">why CryptoBolt doesn't predict prices</a>.</p>
             </div>
+        </div>
 
-        </section>
+        <div class="ai-below ai-intro">
+    <section class="ai-seo-hero" aria-labelledby="seo-page-heading">
+        <div class="ai-seo-copy">
+            <p class="seo-kicker">Crypto AI research</p>
+            <h2 id="seo-page-heading">Research Bitcoin, Ethereum, Solana, and altcoin trends with AI-powered market context.</h2>
+            <p>
+                CryptoBolt's crypto AI analyzes market conditions using live price context,
+                multi-timeframe signals, funding-rate positioning, and sentiment checks so you can
+                understand the bigger picture before making a trade or deciding where to focus.
+            </p>
+        </div>
+
+        <div class="ai-seo-card" aria-label="SEO value proposition card">
+            <p class="seo-card-label">Built for traders</p>
+            <ul>
+                <li>Trend and momentum analysis</li>
+                <li>Funding-rate and volatility context</li>
+                <li>Fear &amp; Greed-backed market reads</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="ai-seo-features" aria-label="AI research benefits">
+        <article>
+            <span>01</span>
+            <h3>Grounded crypto market read</h3>
+            <p>Turn complex market movement into a clear summary for BTC, ETH, SOL, and major altcoins, backed by a crypto sentiment analysis tool that reads news and social data instead of guessing at mood.</p>
+        </article>
+        <article>
+            <span>02</span>
+            <h3>Trading signal context</h3>
+            <p>Review trend strength, RSI setup, and momentum in the same workflow as live chart context.</p>
+        </article>
+        <article>
+            <span>03</span>
+            <h3>Smarter research workflow</h3>
+            <p>Ask direct market questions and get structured insight for faster decisions without guesswork.</p>
+        </article>
+    </section>
+        </div>
 
         <section class="ai-seo-features" aria-labelledby="ai-faq-heading">
             <h2 id="ai-faq-heading" style="grid-column:1/-1;margin:0 0 8px;">Crypto AI research FAQ</h2>
@@ -809,10 +731,11 @@
 </div>
 
 <script src="js/market-conditions-gauge.js?v=20260906"></script>
+<script src="js/ai-market.js?v=20261222"></script>
 <script src="js/ai-trades.js?v=20261207"></script>
 <script src="js/ai-daytrader.js?v=20261207"></script>
-<script src="js/ai-chat.js?v=20261207"></script>
-<script src="js/ai-research.js?v=20261027"></script>
+<script src="js/ai-chat.js?v=20261222"></script>
+<script src="js/ai-research.js?v=20261222"></script>
 
     <script src="js/shadcn-ui.js?v=20260823" defer></script>
     <script src="js/cookie-consent.js?v=20261215" defer></script>

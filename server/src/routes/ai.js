@@ -5,16 +5,15 @@
 import { Router } from 'express';
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import Groq from 'groq-sdk';
-import { GROQ_MODEL, GROQ_HOUSE_API_KEY, HOUSE_KEY_ENABLED } from '../config.js';
+import { GROQ_MODEL, GROQ_FALLBACK_MODEL, GROQ_HOUSE_API_KEY, HOUSE_KEY_ENABLED } from '../config.js';
 import { validateContext, validateAlertExplainPayload } from '../validators.js';
 import { fetchCryptoNews, fetchFearGreedIndex } from '../lib/market-data.js';
 import { getSupabaseAdmin, SUPABASE_ADMIN_CONFIGURED } from '../lib/supabase-admin.js';
 import {
   synthesisSystemPrompt,
   buildUserPrompt,
-  softenOverconfidentLanguage,
-  softenList,
   CHAT_SYSTEM_PROMPT,
+  CHAT_STYLE_PROMPTS,
   RESEARCH_SYSTEM_PROMPT,
   ALERT_EXPLAIN_SYSTEM_PROMPT,
   buildAlertExplainPrompt,
@@ -31,6 +30,17 @@ import {
   classifyAiError,
   aiErrorBody,
 } from '../lib/ai-errors.js';
+import {
+  answerStyle,
+  sanitizeCoin,
+  sanitizeCoins,
+  sanitizePageContext,
+  cleanAnswerText,
+  createStreamCleaner,
+  extractFollowups,
+  checkNumbers,
+  polishInsight,
+} from '../lib/ai-context.js';
 import { logError } from '../lib/logger.js';
 
 const router = Router();
@@ -218,11 +228,56 @@ function resolveApiKey(req) {
 // model-generated.
 // ---------------------------------------------------------------------------
 
+// The Groq client for one request. SDK retries are off because createCompletion() below moves to
+// a second model instead, which helps with per-model rate limits where a plain retry cannot.
+function groqClient(apiKey) {
+  return new Groq({ apiKey, maxRetries: 0, timeout: 60000 });
+}
+
+/**
+ * One completion, with one fallback. If the main model is rate limited, down or timing out, the
+ * same request is tried once on GROQ_FALLBACK_MODEL. If that fails too, the visitor sees the
+ * ORIGINAL error, because that is the one that explains what is wrong.
+ * Resolves to { completion, model } so every answer can name the model that really wrote it.
+ */
+export async function createCompletion(groq, params, options) {
+  try {
+    return { completion: await groq.chat.completions.create({ ...params, model: GROQ_MODEL }, options), model: GROQ_MODEL };
+  } catch (err) {
+    const status = Number(err?.status) || 0;
+    const worthAnotherModel = status === 429 || status >= 500 || status === 0;
+    if (!worthAnotherModel || !GROQ_FALLBACK_MODEL || options?.signal?.aborted) throw err;
+    try {
+      return {
+        completion: await groq.chat.completions.create({ ...params, model: GROQ_FALLBACK_MODEL }, options),
+        model: GROQ_FALLBACK_MODEL,
+      };
+    } catch {
+      throw err;
+    }
+  }
+}
+
+// How much of the shared key's allowance this visitor has left, so the page can say it before
+// they run into the limit. Only meaningful on the shared key.
+function houseQuota(req) {
+  if (req.get('x-use-house-key') !== '1' || !req.rateLimit) return null;
+  const resetAt = req.rateLimit.resetTime;
+  const ms = resetAt instanceof Date ? resetAt.getTime() - Date.now() : 0;
+  return {
+    remaining: Math.max(0, Number(req.rateLimit.remaining) || 0),
+    limit: Number(req.rateLimit.limit) || null,
+    resetSeconds: ms > 0 ? Math.ceil(ms / 1000) : null,
+  };
+}
+
 function mapSources(newsItems) {
   return (Array.isArray(newsItems) ? newsItems : []).map((news) => ({
     title: news.title,
     source: news.source,
     hoursAgo: news.hoursAgo,
+    ...(news.general ? { general: true } : {}),
+    ...(news.about ? { about: news.about } : {}),
     ...(news.publishedAt ? { publishedAt: news.publishedAt } : {}),
     ...(news.url ? { url: news.url } : {}),
   }));
@@ -244,6 +299,8 @@ const INTERPRETATION_FIELDS = [
   'confidence',
   'summary',
   'outlook',
+  'bullCase',
+  'bearCase',
   'reasoningSteps',
   'keyRisk',
   'fundingContext',
@@ -253,11 +310,13 @@ const INTERPRETATION_FIELDS = [
   'setupType',
 ];
 
-export function buildProvenance({ kind, inputs, newsItems, fearGreed, passes, researchNotes, parsed, usedPaperTrades, webResearch }) {
+export function buildProvenance({ kind, inputs, newsItems, fearGreed, passes, researchNotes, parsed, usedPaperTrades, webResearch, model, coins, repairs }) {
   return {
     kind,
     generatedAt: new Date().toISOString(),
-    model: GROQ_MODEL,
+    model: model || GROQ_MODEL,
+    ...(Array.isArray(coins) && coins.length ? { coins: coins.map((c) => c.symbol) } : {}),
+    ...(Array.isArray(repairs) && repairs.length ? { repairs } : {}),
     ...(passes ? { passes } : {}),
     // Names of the measured fields that were available to the model.
     inputs: presentFieldNames(inputs),
@@ -331,15 +390,17 @@ export function extractWebResearch(message) {
 
 // Sends a classified Groq/network failure to the browser and logs it WITHOUT any secret.
 // Only the error class/status/code are logged — never request headers, never the key.
-function sendAiFailure(res, req, err, routeLabel) {
-  const classified = classifyAiError(err, { model: GROQ_MODEL });
-
+function logAiFailure(req, err, routeLabel, classified) {
   logError(`AI ${routeLabel} failed`, err, {
     requestId: req.requestId,
     code: classified.code,
     upstreamStatus: err?.status ?? null,
   });
+}
 
+function sendAiFailure(res, req, err, routeLabel) {
+  const classified = classifyAiError(err, { model: GROQ_MODEL });
+  logAiFailure(req, err, routeLabel, classified);
   return res.status(classified.status).json(aiErrorBody(classified));
 }
 
@@ -401,53 +462,25 @@ router.post(
       });
     }
 
-    const rawContext =
-      (req.body?.context &&
-        typeof req.body.context === 'object' &&
-        req.body.context) ||
-      (req.body?.market &&
-        typeof req.body.market === 'object' &&
-        req.body.market) ||
-      {};
+    const context =
+      sanitizePageContext(req.body?.context || req.body?.market);
 
-    const context = rawContext;
+    // Measured facts for every coin the question is about (js/ai-market.js), first one = main coin.
+    const coins = sanitizeCoins(req.body?.coins);
 
     const selectedAsset =
       String(
-        context?.selectedAsset ||
-        context?.asset ||
+        coins[0]?.symbol ||
+        context.selectedAsset ||
+        context.asset ||
         'BTC'
       )
         .toUpperCase()
-        .replace(
-          /[^A-Z0-9]/g,
-          ''
-        )
+        .replace(/[^A-Z0-9]/g, '')
         .slice(0, 15) || 'BTC';
 
-    // Create a new Groq client for this request.
-    // The user's API key is not saved.
-    const groq =
-      new Groq({
-        apiKey,
-      });
-
-    // Fetch current news and sentiment.
-    const [
-      newsItems,
-      fearGreed,
-    ] = await Promise.all([
-
-      fetchCryptoNews(
-        selectedAsset
-      ).catch(() => []),
-
-      fetchFearGreedIndex()
-        .catch(() => null),
-    ]);
-
+    const style = answerStyle(req.body?.style);
     const webSearch = wantsWebResearch(req.body);
-
     const history = sanitizeHistory(req.body?.history);
 
     // Optional snapshot of the visitor's practice (paper) account, sent only when they've left
@@ -458,55 +491,99 @@ router.post(
     // live public data; here it is sanitised and used to check any trade the model proposes.
     const dayTrader = sanitizeDayTraderContext(req.body?.dayTrader);
 
-    const contextText =
-      JSON.stringify({
+    // The user's API key is used for this request only and never saved.
+    const groq = groqClient(apiKey);
 
-        pageSnapshot:
-          context,
+    // ---- transport: one JSON reply, or a live stream when the page asks for it -------------
+    // Older copies of the page never send stream:true, so they keep getting plain JSON.
+    const streaming = req.body?.stream === true;
+    const abort = new AbortController();
+    res.on('close', () => {
+      // Visitor pressed Stop or left: stop paying for tokens nobody will read.
+      if (!res.writableEnded) abort.abort();
+    });
 
-        liveServerFearGreed:
-          fearGreed,
+    let heartbeat = null;
+    const send = (event) => {
+      if (!streaming || res.writableEnded || res.destroyed) return;
+      res.write(`data: ${JSON.stringify(event)}\n\n`);
+      res.flush?.();
+    };
+    if (streaming) {
+      res.status(200).set({
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache, no-transform',
+        'X-Accel-Buffering': 'no',
+      });
+      res.flushHeaders?.();
+      heartbeat = setInterval(() => {
+        if (!res.writableEnded && !res.destroyed) { res.write(': keep-alive\n\n'); res.flush?.(); }
+      }, 10000);
+    }
+    const finish = () => clearInterval(heartbeat);
+    const fail = (status, body) => {
+      finish();
+      if (!streaming) return res.status(status).json(body);
+      send({ type: 'error', status, ...body });
+      return res.end();
+    };
 
-        recentNews:
-          newsItems,
+    try {
 
+      send({ type: 'status', step: 'news' });
+
+      // Headlines for up to three of the coins, so a comparison isn't one-sided.
+      const newsCoins = coins.length ? coins.slice(0, 3).map((x) => x.symbol) : [selectedAsset];
+      const perCoin = newsCoins.length > 1 ? 3 : 6;
+      const [newsLists, fearGreed] = await Promise.all([
+        Promise.all(newsCoins.map((x) =>
+          fetchCryptoNews(x)
+            .then((items) => items.slice(0, perCoin).map((n) => ({ ...n, about: n.general ? null : x })))
+            .catch(() => [])
+        )),
+        fetchFearGreedIndex().catch(() => null),
+      ]);
+      const newsItems = [];
+      for (const n of newsLists.flat()) {
+        if (!newsItems.some((x) => x.title === n.title)) newsItems.push(n);
+      }
+
+      const modelContext = {
+        ...(coins.length ? { coins } : {}),
+        pageSnapshot: context,
+        liveServerFearGreed: fearGreed,
+        recentNews: newsItems.map(({ url, ...n }) => n),
         ...(trades ? { paperTrades: trades } : {}),
-
         ...(dayTrader ? { dayTrader } : {}),
-
         note:
           trades
             ? 'paperTrades is the visitor\'s simulated practice account (virtual money). The rest is market research context.'
             : 'This is market research context, not personalized portfolio or account state.',
-      });
+      };
+      const contextText = JSON.stringify(modelContext);
 
-    try {
-
-      const baseSystem =
-        (trades
-          ? `${CHAT_SYSTEM_PROMPT}\n${CHAT_TRADES_PROMPT}`
-          : CHAT_SYSTEM_PROMPT) +
+      const system =
+        CHAT_SYSTEM_PROMPT +
+        CHAT_STYLE_PROMPTS[style] +
+        (trades ? `\n${CHAT_TRADES_PROMPT}` : '') +
         (dayTrader ? `\n${CHAT_DAYTRADER_PROMPT}` : '');
 
+      // Reasoning tokens share this budget, so it is well above the visible answer length.
+      const baseTokens = { simple: 1000, standard: 1400, detailed: 2600 }[style];
+
       const buildParams = (withWeb) => ({
-        model: GROQ_MODEL,
+        max_tokens:
+          Math.max(baseTokens, dayTrader ? 1900 : 0, trades ? 1600 : 0) + (withWeb ? 1500 : 0),
 
-        // Reasoning tokens share this budget, and a web-researched answer needs more room.
-        max_tokens: withWeb ? 2600 : (dayTrader ? 1800 : (trades ? 1300 : 900)),
-
-        reasoning_effort: 'low',
+        reasoning_effort: style === 'detailed' ? 'medium' : 'low',
 
         ...(withWeb ? { tools: [{ type: 'browser_search' }] } : {}),
+        ...(streaming ? { stream: true } : {}),
 
         messages: [
-          {
-            role: 'system',
-            content: withWeb ? `${baseSystem}\n${WEB_RESEARCH_PROMPT}` : baseSystem,
-          },
+          { role: 'system', content: withWeb ? `${system}\n${WEB_RESEARCH_PROMPT}` : system },
 
-          // Prior turns of this conversation, if the client sent any — lets the
-          // model handle follow-ups ("what about on the 4h chart?") instead of
-          // treating every message as a cold start. See sanitizeHistory() above.
+          // Prior turns of this conversation, if the client sent any, so follow-ups work.
           ...history,
 
           {
@@ -516,94 +593,120 @@ router.post(
         ],
       });
 
-      let completion;
+      // Runs one completion and returns { message, model }. While streaming, text is sent on as it
+      // is written, after passing through the cleaner.
+      const run = async (withWeb) => {
+        const { completion, model } = await createCompletion(groq, buildParams(withWeb), { signal: abort.signal });
+        if (!streaming) return { message: completion.choices?.[0]?.message || {}, model };
+
+        const cleaner = createStreamCleaner();
+        const out = { content: '', executed_tools: [] };
+        let step = '';
+        const setStep = (s) => { if (s !== step) { step = s; send({ type: 'status', step: s }); } };
+        for await (const chunk of completion) {
+          const delta = chunk?.choices?.[0]?.delta;
+          if (!delta) continue;
+          if (Array.isArray(delta.executed_tools) && delta.executed_tools.length) {
+            out.executed_tools.push(...delta.executed_tools);
+            setStep('web');
+          }
+          if (delta.content) {
+            out.content += delta.content;
+            setStep('writing');
+            const text = cleaner.push(delta.content);
+            if (text) send({ type: 'delta', text });
+          }
+        }
+        const rest = cleaner.flush();
+        if (rest) send({ type: 'delta', text: rest });
+        return { message: out, model };
+      };
+
+      let reply;
       let webFallback = false;
+
+      send({ type: 'status', step: 'thinking' });
 
       if (webSearch) {
         try {
-          completion = await groq.chat.completions.create(buildParams(true));
+          reply = await run(true);
         } catch (webErr) {
           // Bad key / rate limit would fail the plain call too, so only fall back for
           // errors that look like the search tool itself (not auth or quota).
           const status = webErr?.status;
-          if (status === 401 || status === 403 || status === 429) throw webErr;
+          if (abort.signal.aborted || status === 401 || status === 403 || status === 429) throw webErr;
           logError('AI chat web research failed, retrying without it', webErr, {
             requestId: req.requestId,
             upstreamStatus: status ?? null,
           });
           webFallback = true;
-          completion = await groq.chat.completions.create(buildParams(false));
+          send({ type: 'reset' });
+          reply = await run(false);
         }
       } else {
-        completion = await groq.chat.completions.create(buildParams(false));
+        reply = await run(false);
       }
 
       const webResearch =
         webSearch
-          ? { ...extractWebResearch(completion.choices?.[0]?.message), fallback: webFallback }
+          ? { ...extractWebResearch(reply.message), fallback: webFallback }
           : null;
 
-      let answer =
-        (
-          completion
-            .choices?.[0]
-            ?.message
-            ?.content || ''
-        ).trim();
+      const { text: withoutNext, followups } = extractFollowups(reply.message.content || '');
 
-      if (!answer) {
+      // Pull the model's proposed practice-account actions (if any) out of the text and
+      // validate them against the snapshot this request carried. Only proposals — the browser
+      // makes the visitor confirm each one before anything changes.
+      const { text: visibleAnswer, actions } = extractActions(withoutNext, trades, dayTrader);
 
-        return res.status(502).json({
-          error:
-            'AI model returned an empty response. Please try again.',
+      const answer = cleanAnswerText(visibleAnswer).trim();
+
+      if (!answer && !actions.length) {
+        return fail(502, {
+          error: 'AI model returned an empty response. Please try again.',
           code: AI_ERROR_CODES.EMPTY_RESPONSE,
           retryable: true,
         });
       }
 
-      // Pull the model's proposed practice-account actions (if any) out of the text and
-      // validate them against the snapshot this request carried. Only proposals — the browser
-      // makes the visitor confirm each one before anything changes.
-      const { text: visibleAnswer, actions } =
-        extractActions(
-          answer,
-          trades,
-          dayTrader
-        );
+      const quota = houseQuota(req);
 
-      answer =
-        softenOverconfidentLanguage(
-          visibleAnswer
-        );
-
-      return res.json({
-
-        answer,
-
+      const body = {
+        answer: answer || 'Here is a proposed change to your practice account. Nothing happens until you confirm it.',
         actions,
-
-        sources:
-          mapSources(newsItems),
-
-        fearGreed:
-          fearGreed || null,
-
+        followups,
+        numberCheck: checkNumbers(answer, modelContext, message, history.map((h) => h.content)),
+        sources: mapSources(newsItems),
+        fearGreed: fearGreed || null,
+        ...(quota ? { quota } : {}),
         ...(webResearch ? { webResearch } : {}),
+        provenance: buildProvenance({
+          kind: 'chat',
+          inputs: context,
+          newsItems,
+          fearGreed,
+          usedPaperTrades: Boolean(trades),
+          webResearch,
+          model: reply.model,
+          coins,
+        }),
+      };
 
-        provenance:
-          buildProvenance({
-            kind: 'chat',
-            inputs: context,
-            newsItems,
-            fearGreed,
-            usedPaperTrades: Boolean(trades),
-            webResearch,
-          }),
-      });
+      finish();
+      if (!streaming) return res.json(body);
+      send({ type: 'done', ...body });
+      return res.end();
 
     } catch (err) {
 
-      return sendAiFailure(res, req, err, 'chat');
+      if (abort.signal.aborted) {
+        finish();
+        return res.end();
+      }
+      if (!streaming) return sendAiFailure(res, req, err, 'chat');
+      const classified = classifyAiError(err, { model: GROQ_MODEL });
+      logAiFailure(req, err, 'chat', classified);
+      return fail(classified.status, aiErrorBody(classified));
     }
   }
 );
@@ -655,10 +758,10 @@ router.post(
       });
     }
 
-    const groq =
-      new Groq({
-        apiKey,
-      });
+    const groq = groqClient(apiKey);
+
+    // Multi-timeframe facts and measured levels (js/ai-market.js). Older pages don't send them.
+    const facts = sanitizeCoin(ctx.facts);
 
     // Live news + sentiment.
     const [
@@ -676,6 +779,7 @@ router.post(
 
     const enrichedCtx = {
       ...ctx,
+      facts,
       newsItems,
       fearGreed,
     };
@@ -691,11 +795,8 @@ router.post(
       // PASS 1 — RESEARCH
       // =====================================================
 
-      const researchCompletion =
-        await groq.chat.completions.create({
-
-          model:
-            GROQ_MODEL,
+      const { completion: researchCompletion } =
+        await createCompletion(groq, {
 
           max_tokens:
             700,
@@ -771,6 +872,9 @@ ${researchNotes || '(No research notes were returned. Reason from the supplied d
       let lastErr =
         null;
 
+      let usedModel =
+        GROQ_MODEL;
+
       for (
         let attempt = 0;
         attempt < 2 &&
@@ -783,14 +887,12 @@ ${researchNotes || '(No research notes were returned. Reason from the supplied d
 
         try {
 
-          const synthesisCompletion =
-            await groq.chat.completions.create({
+          const { completion: synthesisCompletion, model } =
+            await createCompletion(groq, {
 
-              model:
-                GROQ_MODEL,
-
+              // Reasoning shares this budget; too little cuts the JSON off half-way.
               max_tokens:
-                1200,
+                2000,
 
               reasoning_effort:
                 'low',
@@ -804,6 +906,9 @@ ${researchNotes || '(No research notes were returned. Reason from the supplied d
               messages:
                 synthesisMessages,
             });
+
+          usedModel =
+            model;
 
           rawText =
             (
@@ -875,84 +980,14 @@ ${researchNotes || '(No research notes were returned. Reason from the supplied d
       }
 
       // =====================================================
-      // SAFETY LANGUAGE CLEANUP
+      // WORDING + CONSISTENCY WITH THE MEASURED DATA
       // =====================================================
 
-      if (parsed.summary) {
+      const repairs =
+        polishInsight(parsed, ctx, facts);
 
-        parsed.summary =
-          softenOverconfidentLanguage(
-            parsed.summary
-          );
-      }
-
-      if (parsed.outlook) {
-
-        parsed.outlook =
-          softenOverconfidentLanguage(
-            parsed.outlook
-          );
-      }
-
-      parsed.reasoningSteps =
-        softenList(
-          parsed.reasoningSteps
-        );
-
-      if (parsed.keyRisk) {
-
-        parsed.keyRisk =
-          softenOverconfidentLanguage(
-            parsed.keyRisk
-          );
-      }
-
-      if (parsed.fundingContext) {
-
-        parsed.fundingContext =
-          softenOverconfidentLanguage(
-            parsed.fundingContext
-          );
-      }
-
-      if (parsed.newsContext) {
-
-        parsed.newsContext =
-          softenOverconfidentLanguage(
-            parsed.newsContext
-          );
-      }
-
-      if (parsed.catalystWatch) {
-
-        parsed.catalystWatch =
-          softenOverconfidentLanguage(
-            parsed.catalystWatch
-          );
-      }
-
-      if (parsed.positionNote) {
-
-        parsed.positionNote =
-          softenOverconfidentLanguage(
-            parsed.positionNote
-          );
-      }
-
-      if (
-        typeof parsed.stopATRMultiple ===
-        'number'
-      ) {
-
-        parsed.stopATRMultiple =
-          Math.min(
-            3,
-            Math.max(
-              1,
-              parsed.stopATRMultiple
-            )
-          );
-      }
+      const quota =
+        houseQuota(req);
 
       return res.json({
 
@@ -968,6 +1003,8 @@ ${researchNotes || '(No research notes were returned. Reason from the supplied d
         fearGreed:
           fearGreed || null,
 
+        ...(quota ? { quota } : {}),
+
         provenance:
           buildProvenance({
             kind: 'insight',
@@ -977,6 +1014,9 @@ ${researchNotes || '(No research notes were returned. Reason from the supplied d
             passes: 2,
             researchNotes,
             parsed,
+            model: usedModel,
+            coins: facts ? [facts] : [],
+            repairs,
           }),
       });
 
@@ -1022,7 +1062,7 @@ router.post(
 
     const asset = String(payload.asset).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 15) || 'BTC';
 
-    const groq = new Groq({ apiKey });
+    const groq = groqClient(apiKey);
 
     // Best-effort context, same as /api/ai-chat — a failed news/sentiment fetch should
     // never block the note, it just gets written with less grounding.
@@ -1044,9 +1084,10 @@ router.post(
 
     try {
 
-      const completion = await groq.chat.completions.create({
-        model: GROQ_MODEL,
-        max_tokens: 90,
+      const { completion } = await createCompletion(groq, {
+        // The model's hidden reasoning counts too: at 90 it could use the whole budget and
+        // return nothing. The prompt keeps the visible note to one sentence.
+        max_tokens: 500,
         reasoning_effort: 'low',
         messages: [
           { role: 'system', content: ALERT_EXPLAIN_SYSTEM_PROMPT },
@@ -1064,7 +1105,7 @@ router.post(
         });
       }
 
-      explanation = softenOverconfidentLanguage(explanation);
+      explanation = cleanAnswerText(explanation);
 
       return res.json({ explanation });
 

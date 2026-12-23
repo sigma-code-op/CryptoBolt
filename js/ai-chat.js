@@ -50,12 +50,61 @@
         return new AiRequestError(redactKey(err?.message) || "The AI request failed. Please try again.", { code: "ai_failed" });
     }
 
-    async function aiFetch(url, { headers, body, timeoutMs }) {
+    // Reads a live answer (server-sent events). The time limit is on silence, not on total length:
+    // a long, web-researched answer is fine as long as the server keeps sending something.
+    async function readEvents(res, onEvent, resetTimer) {
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            resetTimer();
+            buffer += decoder.decode(value, { stream: true });
+            let end;
+            while ((end = buffer.indexOf("\n\n")) !== -1) {
+                const line = buffer.slice(0, end);
+                buffer = buffer.slice(end + 2);
+                if (!line.startsWith("data: ")) continue;
+                let event;
+                try { event = JSON.parse(line.slice(6)); } catch { continue; }
+                if (event.type === "done") return event;
+                if (event.type === "error") {
+                    throw new AiRequestError(redactKey(event.error) || "The AI request failed. Please try again.", {
+                        code: event.code || "ai_failed",
+                        retryable: event.retryable !== false,
+                        retryAfterSeconds: Number(event.retryAfterSeconds) > 0 ? Number(event.retryAfterSeconds) : null,
+                        status: event.status || 0,
+                    });
+                }
+                onEvent(event);
+            }
+        }
+        throw new AiRequestError("The connection dropped before the answer was finished. Please try again.", { code: "network" });
+    }
+
+    async function aiFetch(url, { headers, body, timeoutMs, onEvent, signal }) {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        let timer = setTimeout(() => controller.abort(), timeoutMs);
+        const resetTimer = () => { clearTimeout(timer); timer = setTimeout(() => controller.abort(), timeoutMs); };
+        const onStop = () => controller.abort();
+        signal?.addEventListener("abort", onStop);
+        if (signal?.aborted) controller.abort();
+        try {
+            return await aiFetchInner(url, { headers, body, onEvent, resetTimer, abortSignal: controller.signal });
+        } catch (err) {
+            if (signal?.aborted) throw new AiRequestError("Stopped.", { code: "stopped", retryable: true });
+            throw err;
+        } finally {
+            clearTimeout(timer);
+            signal?.removeEventListener("abort", onStop);
+        }
+    }
+
+    async function aiFetchInner(url, { headers, body, onEvent, resetTimer, abortSignal }) {
         let res;
         try {
-            res = await fetch(url, { method: "POST", headers, body, signal: controller.signal });
+            res = await fetch(url, { method: "POST", headers, body, signal: abortSignal });
         } catch (err) {
             // fetch() rejects with a TypeError when the server can't be reached at all (offline,
             // DNS, CORS-blocked). Only treated as "network" here, where we know fetch threw it.
@@ -63,8 +112,14 @@
                 throw new AiRequestError("Couldn't reach the CryptoBolt AI server. Check your connection and try again.", { code: "network" });
             }
             throw toAiError(err);
-        } finally {
-            clearTimeout(timer);
+        }
+
+        // An older server ignores the request to stream and answers with plain JSON; both work.
+        if (res.ok && onEvent && /event-stream/.test(res.headers.get("content-type") || "") && res.body) {
+            return readEvents(res, onEvent, resetTimer).catch((err) => {
+                if (err instanceof TypeError) throw new AiRequestError("The connection dropped before the answer was finished. Please try again.", { code: "network" });
+                throw toAiError(err);
+            });
         }
 
         const data = await res.json().catch(() => null);
@@ -186,6 +241,21 @@
 
     let chatHistory = loadChatHistory();
 
+    // What the visitor sees after a reload: whole answers, not the shortened copies sent to the AI.
+    const CHAT_LOG_KEY = "cw_ai_chat_log_v2";
+    const CHAT_LOG_LIMIT = 40;
+    let chatLog = (() => {
+        try {
+            const raw = JSON.parse(localStorage.getItem(CHAT_LOG_KEY) || "null");
+            if (Array.isArray(raw)) return raw.filter((m) => m && typeof m.content === "string" && (m.role === "user" || m.role === "assistant"));
+        } catch { /* fall through to the older, shorter copy */ }
+        return chatHistory.slice();
+    })();
+
+    function saveChatLog() {
+        try { localStorage.setItem(CHAT_LOG_KEY, JSON.stringify(chatLog.slice(-CHAT_LOG_LIMIT))); } catch { /* storage full */ }
+    }
+
     function saveChatHistory() {
         try {
             localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(chatHistory.slice(-CHAT_HISTORY_LIMIT)));
@@ -195,6 +265,9 @@
     }
 
     function pushChatHistory(role, content) {
+        chatLog.push({ role, content: String(content).slice(0, 8000), at: Date.now() });
+        chatLog = chatLog.slice(-CHAT_LOG_LIMIT);
+        saveChatLog();
         chatHistory.push({ role, content: String(content).slice(0, 1200) });
         chatHistory = chatHistory.slice(-CHAT_HISTORY_LIMIT);
         saveChatHistory();
@@ -334,13 +407,13 @@
     function klinesCandidates(sym, interval) {
         if (isFutures()) {
             return [
-                `https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${interval}&limit=100`,
-                `https://fstream.binance.com/fapi/v1/klines?symbol=${sym}&interval=${interval}&limit=100`,
+                `https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${interval}&limit=200`,
+                `https://fstream.binance.com/fapi/v1/klines?symbol=${sym}&interval=${interval}&limit=200`,
             ];
         }
         return [
-            `https://api.binance.com/api/v3/klines?symbol=${sym}&interval=${interval}&limit=100`,
-            `https://data-api.binance.vision/api/v3/klines?symbol=${sym}&interval=${interval}&limit=100`,
+            `https://api.binance.com/api/v3/klines?symbol=${sym}&interval=${interval}&limit=200`,
+            `https://data-api.binance.vision/api/v3/klines?symbol=${sym}&interval=${interval}&limit=200`,
         ];
     }
 
@@ -483,18 +556,11 @@
         return slice.reduce((a, b) => a + b, 0) / length;
     }
 
-    function rsi(values, length = 14) {
-        if (values.length <= length) return null;
-        let gains = 0;
-        let losses = 0;
-        for (let i = values.length - length; i < values.length; i++) {
-            const change = values[i] - values[i - 1];
-            if (change >= 0) gains += change;
-            else losses += Math.abs(change);
-        }
-        if (losses === 0) return 100;
-        const rs = gains / losses;
-        return 100 - 100 / (1 + rs);
+    const marketApi = () => window.cwAiMarket || null;
+
+    // Same (Wilder) RSI as the multi-timeframe facts, so the page never shows two different values.
+    function rsi(values) {
+        return marketApi()?._math.rsi(values, 14) ?? null;
     }
 
     function technicalContext() {
@@ -514,7 +580,7 @@
 
     // Returns { answer, actions, sources, fearGreed, provenance, meta } on success, or
     // { failure, actions: [] } on any failure (see AiRequestError above).
-    async function askAI(question) {
+    async function askAI(question, { onEvent, signal } = {}) {
         const useHouseKey = getKeyMode() === "house";
         const key = getKey();
         if (!useHouseKey && !key) {
@@ -528,37 +594,49 @@
         }
 
         try {
-            // Refresh the market snapshot if it's missing or older than a minute, so the answer
-            // isn't grounded in stale prices (the snapshot time is shown under every answer).
-            const age = marketData ? Date.now() - Date.parse(marketData.fetchedAt) : Infinity;
-            if (!marketData || !(age < 60000)) {
-                try {
-                    await fetchMarket();
-                } catch {
-                    /* still allow chat without live ticks */
-                }
-            }
+            // Which coins is this about? Measure them on every timeframe while the page's own
+            // snapshot is refreshed (it is reused if it is under a minute old).
+            const selected = symbol().replace(/USDT$/, "");
+            const api = marketApi();
+            const wanted = api ? api.coinsFor(question, selected) : [selected];
+            onEvent?.({ type: "status", step: "prices", coins: wanted });
 
-            const technical = technicalContext();
+            const age = marketData && marketData.symbol === symbol() && marketData.isFutures === isFutures()
+                ? Date.now() - Date.parse(marketData.fetchedAt)
+                : Infinity;
+            const [facts] = await Promise.all([
+                api ? api.collect(wanted, isFutures()) : { coins: [], missing: [] },
+                age < 60000 ? null : fetchMarket().catch(() => null), // chat still works without live ticks
+            ]);
+            const factsAt = new Date().toISOString();
+            onEvent?.({ type: "facts", ...facts });
+
+            const main = facts.coins[0] || null;
+            const useSnapshot = marketData && marketData.symbol === `${main?.symbol || selected}USDT`;
+            const technical = useSnapshot ? technicalContext() : null;
+            const mainTf = main?.timeframes.find((t) => t.tf === timeframe());
 
             const payload = {
                 message: question,
+                stream: true,
+                style: answerStyle(),
+                coins: facts.coins,
                 history: chatHistory.slice(-CHAT_HISTORY_LIMIT),
                 context: {
-                    selectedAsset: marketData?.asset || symbol().replace("USDT", ""),
-                    asset: marketData?.asset || symbol().replace("USDT", ""),
-                    symbol: marketData?.symbol || symbol(),
-                    price: marketData?.price ?? null,
-                    change24h: marketData?.change24h ?? null,
-                    high24h: marketData?.high24h ?? null,
-                    low24h: marketData?.low24h ?? null,
-                    volume24h: marketData?.volume ?? null,
+                    selectedAsset: main?.symbol || selected,
+                    asset: main?.symbol || selected,
+                    symbol: `${main?.symbol || selected}USDT`,
+                    price: useSnapshot ? marketData.price : main?.price ?? null,
+                    change24h: useSnapshot ? marketData.change24h : main?.change24hPct ?? null,
+                    high24h: useSnapshot ? marketData.high24h : main?.high24h ?? null,
+                    low24h: useSnapshot ? marketData.low24h : main?.low24h ?? null,
+                    volume24h: useSnapshot ? marketData.volume : main?.volume24hUSDT ?? null,
                     market: isFutures() ? "futures" : "spot",
                     timeframe: timeframe(),
-                    ma7: technical.ma7,
-                    ma25: technical.ma25,
-                    rsi14: technical.rsi14,
-                    recentCloses: technical.recentCloses,
+                    ma7: technical?.ma7 ?? null,
+                    ma25: technical?.ma25 ?? null,
+                    rsi14: technical?.rsi14 ?? mainTf?.rsi14 ?? null,
+                    recentCloses: technical?.recentCloses ?? [],
                 },
             };
 
@@ -584,7 +662,7 @@
                 headers["x-groq-key"] = key;
             }
 
-            const data = await aiFetch(AI_ENDPOINT, { headers, body: JSON.stringify(payload), timeoutMs: webSearch ? 90000 : 45000 });
+            const data = await aiFetch(AI_ENDPOINT, { headers, body: JSON.stringify(payload), timeoutMs: webSearch ? 90000 : 45000, onEvent, signal });
 
             const answer = typeof data.answer === "string" ? data.answer.trim() : "";
             if (!answer) {
@@ -598,13 +676,18 @@
                 fearGreed: data.fearGreed || null,
                 webResearch: data.webResearch && typeof data.webResearch === "object" ? data.webResearch : null,
                 provenance: data.provenance && typeof data.provenance === "object" ? data.provenance : null,
-                meta: marketData
-                    ? { asset: marketData.asset, isFutures: marketData.isFutures, fetchedAt: marketData.fetchedAt }
-                    : null,
+                followups: Array.isArray(data.followups) ? data.followups.filter((q) => typeof q === "string") : [],
+                numberCheck: data.numberCheck && typeof data.numberCheck === "object" ? data.numberCheck : null,
+                quota: data.quota && typeof data.quota === "object" ? data.quota : null,
+                meta: main
+                    ? { asset: facts.coins.map((x) => x.symbol).join(", "), isFutures: isFutures(), fetchedAt: factsAt, multi: true }
+                    : useSnapshot
+                      ? { asset: marketData.asset, isFutures: marketData.isFutures, fetchedAt: marketData.fetchedAt }
+                      : null,
             };
         } catch (error) {
             const failure = toAiError(error);
-            console.error("[CryptoBolt AI]", failure.code, redactKey(failure.message));
+            if (failure.code !== "stopped") console.error("[CryptoBolt AI]", failure.code, redactKey(failure.message));
             return { failure, actions: [] };
         }
     }
@@ -643,21 +726,12 @@
     const dayTraderApi = () => window.cwDayTrader || null;
     const dayTraderOn = () => localStorage.getItem(DAYTRADER_KEY) !== "0";
     const DAYTRADE_INTENT = /(day[\s-]?trad|\bscan\b|set-?ups?\b|breakout|opening range|time machine|plan (?:a |the |my )?(?:paper )?(?:trade|entry)|(?:place|open|take) (?:a |the )?(?:paper )?(?:day )?trade|risk check|stop and target|position size)/i;
-    const COIN_WORDS = {
-        bitcoin: "BTC", btc: "BTC", ethereum: "ETH", eth: "ETH", solana: "SOL", sol: "SOL", bnb: "BNB", xrp: "XRP",
-        doge: "DOGE", dogecoin: "DOGE", ada: "ADA", cardano: "ADA", avax: "AVAX", link: "LINK", chainlink: "LINK",
-        ton: "TON", dot: "DOT", ltc: "LTC", litecoin: "LTC", near: "NEAR", sui: "SUI", pepe: "PEPE", fet: "FET",
-        ankr: "ANKR", arb: "ARB", op: "OP", atom: "ATOM", trx: "TRX", shib: "SHIB", apt: "APT", inj: "INJ",
-    };
-
     async function collectDayTraderContext(question) {
         const dt = dayTraderApi();
         const ai = tradesApi();
         if (!dt || !ai || !dayTraderOn() || !DAYTRADE_INTENT.test(question || "")) return null;
         try {
-            const words = (question.toLowerCase().match(/[a-z]{2,10}/g) || []);
-            const hit = words.find((w) => COIN_WORDS[w]);
-            const coin = hit ? COIN_WORDS[hit] : (marketData?.asset || symbol().replace("USDT", "")).toUpperCase();
+            const coin = marketApi()?.detectCoins(question)[0] || symbol().replace(/USDT$/, "");
             return await dt.buildContext(coin, ai);
         } catch (err) {
             console.warn("[CryptoBolt AI] day-trader scan failed:", err);
@@ -673,6 +747,24 @@
         box.addEventListener("change", (e) => localStorage.setItem(DAYTRADER_KEY, e.target.checked ? "1" : "0"));
     })();
 
+    // How the answer is written: simple | standard | detailed.
+    const STYLE_KEY = "cw_ai_answer_style";
+    const STYLES = ["simple", "standard", "detailed"];
+    function answerStyle() {
+        const v = localStorage.getItem(STYLE_KEY);
+        return STYLES.includes(v) ? v : "standard";
+    }
+    function syncStyleButtons() {
+        document.querySelectorAll("[data-ai-style]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.aiStyle === answerStyle())));
+    }
+    document.querySelectorAll("[data-ai-style]").forEach((b) =>
+        b.addEventListener("click", () => {
+            localStorage.setItem(STYLE_KEY, b.dataset.aiStyle);
+            syncStyleButtons();
+        })
+    );
+    syncStyleButtons();
+
     function syncTradesToggle() {
         const box = $("ai-trades-toggle");
         const api = tradesApi();
@@ -684,8 +776,8 @@
         const note = $("ai-trades-note");
         if (note) {
             note.textContent = api.hasActivity(state)
-                ? "Sends your practice-account positions and results to the AI so it can review them."
-                : "No practice trades yet — place some on the Trading Account page and the AI can review them.";
+                ? "Your practice positions and results are included with each question."
+                : "You have no practice trades yet. Place some on the Trade page and the AI can review them.";
         }
     }
     (() => {
@@ -827,7 +919,9 @@
             s
                 .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
                 .replace(/(?<!\*)\*(?!\*)([^*]+)\*(?!\*)/g, "<em>$1</em>")
-                .replace(/`([^`]+)`/g, "<code>$1</code>");
+                .replace(/`([^`]+)`/g, "<code>$1</code>")
+                // https links only; the character class keeps quotes and tags out of the attribute.
+                .replace(/\[([^\]\n]{1,120})\]\((https:\/\/[^\s()"'<>`*]{3,400})\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer nofollow">$1</a>');
         const flushTable = () => {
             if (!tableRows || !tableRows.length) { tableRows = null; return; }
             const [headerRow, ...bodyRows] = tableRows;
@@ -904,21 +998,31 @@
             <div class="message-avatar">${type === "ai" ? '<i data-lucide="zap" width="14" height="14" stroke-width="2.3"></i>' : '<i data-lucide="user" width="14" height="14" stroke-width="2.1"></i>'}</div>
             <div class="message-body">
                 <strong>${type === "ai" ? "CryptoBolt AI" : "You"}</strong>
-                <div class="message-text"></div>
+                <div class="message-text" dir="auto"></div>
             </div>
         `;
         wrapper.querySelector(".message-text").innerHTML =
             type === "ai" ? renderMarkdownLite(text) : `<p>${escapeHtmlChat(text)}</p>`;
         container.appendChild(wrapper);
         container.scrollTop = container.scrollHeight;
+        window.lucide?.createIcons?.();
+        syncChatEmpty();
         return wrapper;
+    }
+
+    // The starter cards show until the first question is asked.
+    function syncChatEmpty() {
+        const has = Boolean($("chat-messages")?.querySelector(".chat-message"));
+        $("ai-starters")?.classList.toggle("hidden", has);
+        $("chat-messages")?.classList.toggle("is-empty", !has);
+        document.querySelectorAll("[data-needs-chat]").forEach((b) => b.classList.toggle("hidden", !has));
     }
 
     // Replay any persisted conversation so a page reload doesn't lose it. The static
     // welcome bubble already in the HTML stays as the first message either way.
     (function restoreChatHistory() {
-        if (!chatHistory.length) return;
-        chatHistory.forEach((m) => addMessage(m.role === "assistant" ? "ai" : "user", m.content));
+        chatLog.forEach((m) => addMessage(m.role === "assistant" ? "ai" : "user", m.content));
+        syncChatEmpty();
     })();
 
     function setMessageText(wrapper, type, text) {
@@ -927,125 +1031,331 @@
         el.innerHTML = type === "ai" ? renderMarkdownLite(text) : `<p>${escapeHtmlChat(text)}</p>`;
     }
 
-    // One chat turn. On failure the bubble shows the specific reason plus recovery buttons, and
-    // the turn is NOT added to chat memory (so an error message never becomes "context" for the
-    // next question). Retry re-runs the same question in the same bubble.
-    async function runChatTurn(question, bubble) {
-        if (!bubble) return;
-        bubble.classList.remove("chat-error");
-        bubble.querySelectorAll(".ai-recovery, .rs-chat-sources").forEach((n) => n.remove());
-        setMessageText(bubble, "ai", "Researching the current market...");
+    /* -----------------------------
+       LIVE NUMBERS CARD
+       The measured facts themselves, drawn by code, so a reader can check the AI against them.
+    ----------------------------- */
+    const TREND_VIEW = { up: ["▲", "Up"], down: ["▼", "Down"], sideways: ["■", "Flat"] };
 
-        const result = await askAI(question);
+    function factsCardHtml(coins, { levels = false } = {}) {
+        const pct = (v) => (Number.isFinite(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(2)}%` : "—");
+        return coins
+            .map((coin) => {
+                const a = marketApi().agreement(coin);
+                const cells = coin.timeframes
+                    .map((t) => {
+                        const [icon, word] = TREND_VIEW[t.trend] || ["", "—"];
+                        return `<li class="is-${esc(t.trend)}"><b>${esc(t.tf)}</b><span>${icon} ${word}</span><small>RSI ${t.rsi14 ?? "—"}</small></li>`;
+                    })
+                    .join("");
+                const level = (list) =>
+                    list.length
+                        ? `$${formatPrice(list[0].price)} <small>${list[0].touches} touch${list[0].touches === 1 ? "" : "es"}</small>`
+                        : `<small>none nearby</small>`;
+                return `<div class="ai-facts">
+                    <div class="ai-facts-head"><strong>${esc(coin.symbol)}</strong><span>$${formatPrice(coin.price)}</span><em class="${coin.change24hPct >= 0 ? "is-up" : "is-down"}">${pct(coin.change24hPct)}</em><i class="ai-agree is-${a.tone}">${esc(a.label)}</i></div>
+                    <ul class="ai-tf-cells">${cells}</ul>
+                    ${levels ? `<dl class="ai-levels"><div><dt>Support</dt><dd>${level(coin.support)}</dd></div><div><dt>Resistance</dt><dd>${level(coin.resistance)}</dd></div></dl>` : ""}
+                </div>`;
+            })
+            .join("");
+    }
+
+    function showQuota(q) {
+        const el = $("ai-quota");
+        if (!el || !q || !Number.isFinite(q.remaining)) return;
+        const mins = q.resetSeconds > 0 ? Math.max(1, Math.round(q.resetSeconds / 60)) : null;
+        el.textContent =
+            q.remaining > 0
+                ? `${q.remaining} free AI request${q.remaining === 1 ? "" : "s"} left${mins ? `, resets in ${mins} min` : ""}`
+                : `Free requests used up${mins ? `, back in ${mins} min` : ""}. Add your own free key to keep going.`;
+    }
+
+    /* -----------------------------
+       ONE CHAT TURN
+       Shows what is happening while it happens, types the answer out live, and can be stopped.
+       A failed or stopped turn is not added to chat memory, so an error message never becomes
+       "context" for the next question. Retry re-runs the same question in the same bubble.
+    ----------------------------- */
+    const STEP_TEXT = {
+        prices: "Measuring live prices",
+        news: "Reading headlines and sentiment",
+        thinking: "Weighing the evidence",
+        web: "Searching the web",
+        writing: "Writing",
+    };
+    let activeTurn = null; // { stop() } while an answer is being written
+
+    function setBusy(turn) {
+        activeTurn = turn;
+        const btn = $("send-chat");
+        if (!btn) return;
+        btn.classList.toggle("is-stop", Boolean(turn));
+        btn.setAttribute("aria-label", turn ? "Stop answering" : "Send message");
+        btn.title = turn ? "Stop answering" : "Send message";
+        $("chat-messages")?.setAttribute("aria-busy", String(Boolean(turn)));
+    }
+
+    // Follows the answer as it grows, but only until the question reaches the top, so you can start
+    // reading from the first line. Stops the moment the reader scrolls by hand.
+    let following = null; // the question's bubble while an answer is being followed
+    ["wheel", "touchmove"].forEach((type) => window.addEventListener(type, () => { following = null; }, { passive: true }));
+
+    function keepInView() {
+        const box = $("chat-messages");
+        if (!box || !following?.isConnected) return;
+        const q = following.getBoundingClientRect();
+        if (box.scrollHeight > box.clientHeight + 4 && getComputedStyle(box).overflowY !== "visible") {
+            box.scrollTop = Math.min(box.scrollHeight, box.scrollTop + q.top - box.getBoundingClientRect().top - 12);
+        } else if (getComputedStyle(box).overflowY === "visible") {
+            // Phones: the page itself scrolls. Leave room for the bottom navigation.
+            const below = box.getBoundingClientRect().bottom - (window.innerHeight - 90);
+            const move = Math.min(below, q.top - 14);
+            if (move > 0) window.scrollBy(0, move);
+        }
+    }
+
+    function messageTools(bubble, question, answer) {
+        const bar = document.createElement("div");
+        bar.className = "ai-msg-tools";
+        const add = (label, fn) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = label;
+            b.addEventListener("click", () => fn(b));
+            bar.appendChild(b);
+        };
+        add("Copy", async (b) => {
+            try { await navigator.clipboard.writeText(answer); b.textContent = "Copied"; } catch { b.textContent = "Couldn't copy"; }
+            setTimeout(() => { b.textContent = "Copy"; }, 2000);
+        });
+        add("Simpler", () => sendQuestion("Explain your last answer in simpler words, for a beginner."));
+        add("Argue against it", () => sendQuestion("Argue against your last answer. What is the strongest case that it is wrong?"));
+        add("Try again", () => {
+            if (activeTurn) return;
+            // Take the old pair out of memory first, so the new answer isn't influenced by it.
+            for (const list of [chatHistory, chatLog]) {
+                const n = list.length;
+                if (n >= 2 && list[n - 1].role === "assistant" && list[n - 2].role === "user" && list[n - 2].content === question.slice(0, list === chatHistory ? 1200 : 8000)) list.splice(n - 2, 2);
+            }
+            saveChatHistory();
+            saveChatLog();
+            runChatTurn(question, bubble);
+        });
+        return bar;
+    }
+
+    async function runChatTurn(question, bubble) {
+        if (!bubble || activeTurn) return;
         const body = bubble.querySelector(".message-body");
+        const textEl = bubble.querySelector(".message-text");
+        bubble.classList.remove("chat-error");
+        bubble.querySelectorAll(".ai-recovery, .rs-chat-sources, .ai-actions, .ai-msg-tools, .ai-turn-facts, .ai-steps").forEach((n) => n.remove());
+        textEl.innerHTML = "";
+
+        const controller = new AbortController();
+        setBusy({ stop: () => controller.abort() });
+        if ($("chat-followups")) $("chat-followups").innerHTML = "";
+
+        const steps = document.createElement("ol");
+        steps.className = "ai-steps";
+        steps.setAttribute("aria-live", "polite");
+        body.insertBefore(steps, textEl);
+        const step = (key, extra) => {
+            const label = STEP_TEXT[key];
+            if (!label || steps.lastElementChild?.dataset.step === key) return;
+            steps.lastElementChild?.classList.add("is-done");
+            const li = document.createElement("li");
+            li.dataset.step = key;
+            li.textContent = extra ? `${label}: ${extra}` : label;
+            steps.appendChild(li);
+            keepInView();
+        };
+
+        let live = "";
+        let painting = false;
+        const paint = () => {
+            painting = false;
+            if (activeTurn) { textEl.innerHTML = renderMarkdownLite(live); keepInView(); }
+        };
+
+        let factCoins = [];
+        const onEvent = (e) => {
+            if (e.type === "status") step(e.step, e.coins?.join(", "));
+            else if (e.type === "facts") factCoins = e.coins || [];
+            else if (e.type === "reset") { live = ""; textEl.innerHTML = ""; }
+            else if (e.type === "delta" && typeof e.text === "string") {
+                live += e.text;
+                bubble.classList.add("is-typing");
+                if (!painting) { painting = true; requestAnimationFrame(paint); }
+            }
+        };
+
+        let result;
+        try {
+            result = await askAI(question, { onEvent, signal: controller.signal });
+        } finally {
+            setBusy(null);
+            bubble.classList.remove("is-typing");
+            steps.remove();
+        }
 
         if (result.failure) {
-            bubble.classList.add("chat-error");
-            setMessageText(bubble, "ai", result.failure.message);
-            body?.appendChild(buildRecovery(result.failure, () => runChatTurn(question, bubble)));
-            const box = $("chat-messages");
-            if (box) box.scrollTop = box.scrollHeight;
+            const stopped = result.failure.code === "stopped";
+            if (stopped && live.trim()) setMessageText(bubble, "ai", `${live.trim()}\n\n*Stopped here.*`);
+            else {
+                if (!stopped) bubble.classList.add("chat-error");
+                setMessageText(bubble, "ai", stopped ? "Stopped." : result.failure.message);
+            }
+            body.appendChild(buildRecovery(result.failure, () => runChatTurn(question, bubble)));
+            keepInView();
             return;
         }
 
         setMessageText(bubble, "ai", result.answer);
+        if (factCoins.length) {
+            const facts = document.createElement("details");
+            facts.className = "ai-turn-facts";
+            facts.open = factCoins.length > 1;
+            facts.innerHTML = `<summary>Live numbers behind this answer</summary><div class="ai-facts-grid">${factsCardHtml(factCoins)}</div>`;
+            body.appendChild(facts);
+        }
         renderActionCards(bubble, result.actions);
         const sourcesHtml = window.cwAiResearch?.chatSourcesHtml(result, result.meta);
-        if (body && sourcesHtml) {
+        if (sourcesHtml) {
             const wrap = document.createElement("div");
             wrap.className = "rs-chat-sources";
             wrap.innerHTML = sourcesHtml;
             body.appendChild(wrap);
         }
+        body.appendChild(messageTools(bubble, question, result.answer));
         pushChatHistory("user", question);
         pushChatHistory("assistant", result.answer);
-        renderFollowups(question, result.answer);
-        const box = $("chat-messages");
-        if (box) box.scrollTop = box.scrollHeight;
+        renderFollowups(result.followups);
+        showQuota(result.quota);
+        keepInView();
     }
 
-    $("chat-form")?.addEventListener("submit", async (event) => {
-        event.preventDefault();
+    function growInput() {
+        const input = $("chat-input");
+        if (!input) return;
+        input.style.height = "auto";
+        input.style.height = `${Math.min(input.scrollHeight + 2, 180)}px`;
+    }
 
+    async function sendQuestion(raw) {
+        const question = String(raw || "").trim().slice(0, 1800);
+        if (!question || activeTurn) return;
+        openTab("chat");
+        following = addMessage("user", question);
+        const bubble = addMessage("ai", "");
+        keepInView();
+        await runChatTurn(question, bubble);
+    }
+
+    $("chat-form")?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (activeTurn) { activeTurn.stop(); return; }
         const input = $("chat-input");
         const question = (input?.value || "").trim();
         if (!question) return;
+        input.value = "";
+        growInput();
+        sendQuestion(question);
+    });
 
-        if (input) input.value = "";
-        addMessage("user", question);
-
-        const bubble = addMessage("ai", "Researching the current market...");
-        await runChatTurn(question, bubble);
+    $("chat-input")?.addEventListener("input", growInput);
+    $("chat-input")?.addEventListener("keydown", (e) => {
+        // Enter sends, Shift+Enter makes a new line. isComposing: don't send half-typed words
+        // from an on-screen or Asian-language keyboard.
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+            e.preventDefault();
+            if (!activeTurn) $("chat-form").requestSubmit();
+        }
     });
 
     /* -----------------------------
-       FOLLOW-UP SUGGESTIONS
-       A small, rotating pool of natural next questions shown under the AI's
-       latest reply — makes the chat feel like a conversation instead of a
-       one-shot Q&A box. Purely client-side (no extra AI call to generate
-       them), so there's no added latency or cost.
+       FOLLOW-UPS: written by the AI for this answer; the fixed list is only a backup.
     ----------------------------- */
-    const FOLLOWUP_POOL = [
-        "What would change this view?",
-        "How does this compare to yesterday?",
-        "Explain that more simply",
-        "What's the main risk here?",
-        "How does this look on a longer timeframe?",
-        "What should I watch next?",
-    ];
+    const FOLLOWUP_POOL = ["What would change this view?", "What is the main risk here?", "How does this look on the daily chart?"];
 
-    function renderFollowups() {
+    function renderFollowups(list) {
         const container = $("chat-followups");
         if (!container) return;
-        const picks = FOLLOWUP_POOL.slice().sort(() => Math.random() - 0.5).slice(0, 3);
         container.innerHTML = "";
-        picks.forEach((text) => {
+        (list?.length ? list : FOLLOWUP_POOL).slice(0, 3).forEach((text) => {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.textContent = text;
-            btn.addEventListener("click", () => {
-                if ($("chat-input")) {
-                    $("chat-input").value = text;
-                    $("chat-input").focus();
-                }
-            });
+            btn.addEventListener("click", () => sendQuestion(text));
             container.appendChild(btn);
         });
     }
 
     /* -----------------------------
-       QUICK QUESTIONS
+       STARTER CARDS: data-ask sends straight away; data-fill waits for the visitor to finish it.
     ----------------------------- */
-
-    document
-        .querySelectorAll(".question-chip, .chat-suggestions button")
-        .forEach((button) => {
-            button.addEventListener("click", () => {
-                if ($("chat-input")) {
-                    $("chat-input").value = button.textContent.trim();
-                    $("chat-input").focus();
-                }
-            });
+    document.querySelectorAll("[data-ask], [data-fill]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const coin = symbol().replace(/USDT$/, "");
+            const text = (button.dataset.ask || button.dataset.fill).replace(/\{coin\}/g, coin);
+            if (button.dataset.ask) { sendQuestion(text); return; }
+            const input = $("chat-input");
+            if (!input) return;
+            input.value = text;
+            growInput();
+            input.focus();
+            input.setSelectionRange(text.length, text.length);
         });
+    });
 
     /* -----------------------------
-       CLEAR CHAT
+       TABS: Chat | Market read | Saved
     ----------------------------- */
+    function openTab(name) {
+        document.querySelectorAll("[data-ai-tab]").forEach((t) => {
+            const on = t.dataset.aiTab === name;
+            t.setAttribute("aria-selected", String(on));
+            t.tabIndex = on ? 0 : -1;
+        });
+        document.querySelectorAll("[data-ai-pane]").forEach((p) => p.classList.toggle("hidden", p.dataset.aiPane !== name));
+    }
+    const tabs = [...document.querySelectorAll("[data-ai-tab]")];
+    tabs.forEach((t, i) => {
+        t.addEventListener("click", () => openTab(t.dataset.aiTab));
+        t.addEventListener("keydown", (e) => {
+            const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (!move) return;
+            const next = tabs[(i + move + tabs.length) % tabs.length];
+            openTab(next.dataset.aiTab);
+            next.focus();
+        });
+    });
+
+    /* -----------------------------
+       SAVE / CLEAR CHAT
+    ----------------------------- */
+    $("save-chat")?.addEventListener("click", () => {
+        if (!chatLog.length) return;
+        const text = chatLog.map((m) => `## ${m.role === "user" ? "You" : "CryptoBolt AI"}\n\n${m.content}`).join("\n\n");
+        const url = URL.createObjectURL(new Blob([`# CryptoBolt AI chat\n\nSaved ${new Date().toLocaleString()}. Research only, not financial advice.\n\n${text}\n`], { type: "text/markdown" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `cryptobolt-ai-chat-${new Date().toISOString().slice(0, 10)}.md`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
 
     $("clear-chat")?.addEventListener("click", () => {
         if (!$("chat-messages")) return;
+        activeTurn?.stop();
         chatHistory = [];
+        chatLog = [];
         saveChatHistory();
+        saveChatLog();
         if ($("chat-followups")) $("chat-followups").innerHTML = "";
-        $("chat-messages").innerHTML = `
-            <div class="chat-message ai">
-                <div class="message-avatar"><i data-lucide="zap" width="14" height="14" stroke-width="2.3"></i></div>
-                <div class="message-body">
-                    <strong>CryptoBolt AI</strong>
-                    <div class="message-text"><p>Chat cleared. Ask me another market research question.</p></div>
-                </div>
-            </div>
-        `;
+        $("chat-messages").querySelectorAll(".chat-message").forEach((n) => n.remove());
+        syncChatEmpty();
     });
 
     /* -----------------------------
@@ -1156,7 +1466,8 @@
         const headers = { "Content-Type": "application/json" };
         if (useHouseKey) headers["x-use-house-key"] = "1"; else headers["x-groq-key"] = key;
 
-        const data = await aiFetch(AI_INSIGHT_ENDPOINT, { headers, body: JSON.stringify({ context: ctx }), timeoutMs: 30000 });
+        const data = await aiFetch(AI_INSIGHT_ENDPOINT, { headers, body: JSON.stringify({ context: ctx }), timeoutMs: 45000 });
+        showQuota(data.quota);
 
         // Defensive shape check: the server already validates, but an old/cached server build or a
         // proxy in between could hand back something else, and an empty card is worse than an error.
@@ -1212,8 +1523,18 @@
                     banner.querySelector(".ai-recovery-slot")?.appendChild(buildRecovery(f, () => $("analyze-button")?.click()));
                 }
             } else {
-                banner.innerHTML = `<div class="analysis-section" style="border-top:none;padding-top:0;"><p style="color:#c084fc;"><i data-lucide="bot" width="13" height="13" stroke-width="2.1" style="vertical-align:-2px;"></i> AI-generated read from Llama (via Groq) — grounded in live indicators, news headlines, and market sentiment researched for this request. See "Where this read came from" below for exactly what went in.</p></div>`;
+                banner.innerHTML = `<div class="analysis-section" style="border-top:none;padding-top:0;"><p style="color:#c084fc;"><i data-lucide="bot" width="13" height="13" stroke-width="2.1" style="vertical-align:-2px;"></i> AI-generated read${parsed.provenance?.model ? ` by ${esc(parsed.provenance.model)}` : ""}, written from live prices on four timeframes, recent headlines and market sentiment. "Where this read came from" below lists exactly what went in.${Array.isArray(parsed.provenance?.repairs) && parsed.provenance.repairs.length ? ` CryptoBolt corrected it against the measured data: ${esc(parsed.provenance.repairs.join("; "))}.` : ""}</p></div>`;
             }
+        }
+
+        const tfHost = $("result-timeframes");
+        if (tfHost) tfHost.innerHTML = ctx.facts ? factsCardHtml([ctx.facts], { levels: true }) : "";
+        const casesHost = $("result-cases");
+        if (casesHost) {
+            const caseHtml = (cls, title, k) => k && k.trigger
+                ? `<article class="ai-case ${cls}"><h3>${title}</h3><dl><dt>Needs</dt><dd>${esc(k.trigger)}</dd>${k.meaning ? `<dt>Would suggest</dt><dd>${esc(k.meaning)}</dd>` : ""}${k.cancels ? `<dt>Cancelled by</dt><dd>${esc(k.cancels)}</dd>` : ""}</dl></article>`
+                : "";
+            casesHost.innerHTML = caseHtml("is-up", "If it goes up", parsed.bullCase) + caseHtml("is-down", "If it goes down", parsed.bearCase);
         }
 
         if ($("result-summary")) $("result-summary").textContent = parsed.summary || "";
@@ -1257,7 +1578,12 @@
         return escapeHtmlChat(s);
     }
 
+    let analyzing = false;
     $("analyze-button")?.addEventListener("click", async () => {
+        if (analyzing) return;
+        analyzing = true;
+        $("analyze-button").disabled = true;
+        openTab("read");
         $("analysis-empty")?.classList.add("hidden");
         $("analysis-empty")?.querySelectorAll(".ai-recovery").forEach((n) => n.remove());
         $("analysis-result")?.classList.add("hidden");
@@ -1267,6 +1593,13 @@
         try {
             await fetchMarket();
             const ctx = buildInsightContext();
+            const facts = ctx ? await marketApi()?.coinFacts(ctx.asset, isFutures()).catch(() => null) : null;
+            if (facts) {
+                ctx.facts = facts;
+                ctx.mtf = facts.timeframes
+                    .filter((t) => Number.isFinite(t.changePct))
+                    .map((t) => ({ tf: t.tf, trend: t.trend, pct: t.changePct }));
+            }
             if (!ctx) throw new Error("Not enough chart data loaded yet — try again in a moment.");
 
             const useHouseKey = getKeyMode() === "house";
@@ -1307,6 +1640,9 @@
             if ($("analysis-status")) $("analysis-status").textContent = "ERROR";
         } finally {
             setLoading(false);
+            analyzing = false;
+            $("analyze-button").disabled = false;
+            window.lucide?.createIcons?.();
         }
     });
 
@@ -1325,12 +1661,15 @@
     document.querySelectorAll(".asset-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
             if ($("asset-input")) $("asset-input").value = chip.dataset.asset;
-            syncActiveAssetChip();
-            $("analyze-button")?.click();
+            onSelectionChange();
         });
     });
 
     $("asset-input")?.addEventListener("input", syncActiveAssetChip);
+    $("asset-input")?.addEventListener("change", () => onSelectionChange());
+    $("asset-input")?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+    $("market-type")?.addEventListener("change", () => onSelectionChange());
+    $("timeframe")?.addEventListener("change", () => onSelectionChange());
     syncActiveAssetChip();
 
     /* -----------------------------
@@ -1352,7 +1691,7 @@
         /* corrupt/unavailable storage — just start from the page's defaults */
     }
 
-    $("analyze-button")?.addEventListener("click", () => {
+    function rememberSelection() {
         try {
             localStorage.setItem(LAST_RESEARCH_KEY, JSON.stringify({
                 asset: $("asset-input")?.value || "BTC",
@@ -1362,7 +1701,7 @@
         } catch {
             /* non-essential — analysis still runs fine without persistence */
         }
-    });
+    }
 
     /* -----------------------------
        SHARE / COPY THE ANALYSIS
@@ -1410,9 +1749,45 @@
     $("analysis-result")?.classList.add("hidden");
 
     /* -----------------------------
-       Initial market load
+       LIVE PANEL: price strip + how the timeframes line up. Refreshes on a new selection and
+       every minute while the page is visible. Plain market data; uses no AI requests.
     ----------------------------- */
-    fetchMarket().catch((err) => {
-        console.warn("[CryptoBolt AI] initial market load failed:", err);
-    });
+    let panelRun = 0;
+    async function refreshPanel() {
+        const run = ++panelRun;
+        const box = $("ai-tf-panel");
+        const [, facts] = await Promise.all([
+            fetchMarket().catch((err) => { console.warn("[CryptoBolt AI] market load failed:", err); return null; }),
+            marketApi()?.coinFacts(symbol().replace(/USDT$/, ""), isFutures()).catch(() => null) ?? null,
+        ]);
+        if (run !== panelRun || !box) return; // a newer selection has taken over
+        if (marketData?.symbol !== symbol()) {
+            // Never leave the previous coin's price on screen under a new coin's name.
+            if ($("market-asset")) $("market-asset").textContent = symbol().replace(/USDT$/, "");
+            ["market-price", "market-change", "market-high", "market-low", "market-volume"].forEach((id) => { if ($(id)) $(id).textContent = "—"; });
+        }
+        box.innerHTML = facts
+            ? factsCardHtml([facts], { levels: true })
+            : `<p class="ai-tf-empty">No live data for ${esc(symbol().replace(/USDT$/, ""))} on Binance ${isFutures() ? "futures" : "spot"}. Check the ticker or switch market.</p>`;
+    }
+
+    function onSelectionChange() {
+        syncActiveAssetChip();
+        rememberSelection();
+        document.querySelectorAll("[data-ai-coin]").forEach((n) => { n.textContent = symbol().replace(/USDT$/, ""); });
+        refreshPanel();
+    }
+
+    /* Links such as /ai?coin=ETH&q=Explain+the+trend fill the page in. The question is never sent
+       automatically: a link must not be able to spend someone's AI requests. */
+    (() => {
+        const params = new URLSearchParams(location.search);
+        const coin = (params.get("coin") || "").toUpperCase();
+        if (/^[A-Z0-9]{1,15}$/.test(coin) && $("asset-input")) $("asset-input").value = coin;
+        const q = (params.get("q") || "").slice(0, 500);
+        if (q && $("chat-input")) { $("chat-input").value = q; growInput(); }
+    })();
+
+    onSelectionChange();
+    setInterval(() => { if (!document.hidden) refreshPanel(); }, 60000);
 })();

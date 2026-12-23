@@ -137,7 +137,7 @@
                     typeof s.url === "string" && /^https:\/\//i.test(s.url)
                         ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer nofollow">${title}</a>`
                         : title;
-                return `<li>${link}<span class="rs-meta"> — ${esc(s.source)} · ${esc(when)}${s.publishedAt ? ` (${esc(String(s.hoursAgo))}h before this read)` : ""}</span></li>`;
+                return `<li>${link}<span class="rs-meta"> — ${s.general ? "general crypto news · " : ""}${esc(s.source)} · ${esc(when)}${s.publishedAt ? ` (${esc(String(s.hoursAgo))}h before this read)` : ""}</span></li>`;
             })
             .join("")}</ul>`;
     }
@@ -389,6 +389,7 @@
                 headlines: (Array.isArray(parsed.sources) ? parsed.sources : []).slice(0, 8).map((s) => ({
                     title: String(s.title || "").slice(0, 180),
                     source: String(s.source || "").slice(0, 40),
+                    ...(s.general ? { general: true } : {}),
                     hoursAgo: isNum(s.hoursAgo) ? s.hoursAgo : null,
                     publishedAt: typeof s.publishedAt === "string" ? s.publishedAt : null,
                     url: typeof s.url === "string" && /^https:\/\//i.test(s.url) ? s.url.slice(0, 400) : null,
@@ -708,7 +709,11 @@
         const sources = Array.isArray(data?.sources) ? data.sources : [];
         const parts = [];
 
-        if (meta?.fetchedAt) {
+        if (meta?.fetchedAt && meta.multi) {
+            parts.push(
+                `<p><span class="src-tag src-measured">Measured</span> ${esc(meta.asset)} on Binance ${esc(meta.isFutures ? "perpetual futures" : "spot")}, taken ${esc(fmtTime(meta.fetchedAt))}: price, 24h figures, and trend, RSI, MACD, volatility and volume on 15m, 1h, 4h and 1d candles, plus support and resistance from 4h candles.</p>`
+            );
+        } else if (meta?.fetchedAt) {
             parts.push(
                 `<p><span class="src-tag src-measured">Measured</span> ${esc(meta.asset)} ${esc(meta.isFutures ? "perpetual futures" : "spot")} snapshot from Binance, taken ${esc(fmtTime(meta.fetchedAt))}: price, 24h change/high/low/volume, MA(7), MA(25), RSI(14) and recent closes.</p>`
             );
@@ -720,6 +725,13 @@
         parts.push(`<div><span class="src-tag src-measured">Measured</span> ${fearGreedLine(data?.fearGreed)}</div>`);
         if (prov?.paperTradesProvided) {
             parts.push(`<p><span class="src-tag src-measured">Measured</span> A snapshot of your practice (paper) account was included.</p>`);
+        }
+        const nc = data?.numberCheck;
+        if (nc && nc.checked > 0) {
+            const un = (nc.unmatched || []).map((x) => esc(x)).join(", ");
+            parts.push(
+                `<p><span class="src-tag src-measured">Checked</span> ${nc.matched} of ${nc.checked} dollar figures in this answer match the data supplied to the AI.${un ? ` Not found in that data: <strong>${un}</strong>. These may be round levels, figures from a web page, a worked example, or a mistake, so check them yourself.` : ""}</p>`
+            );
         }
         const web = data?.webResearch;
         if (web) {

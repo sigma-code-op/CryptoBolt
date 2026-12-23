@@ -18,9 +18,9 @@ test('AI BYOK secrets are session-scoped, not persistent', () => {
 
 test('AI page controls have accessible names', () => {
   const html = read('ai.html');
-  assert.match(html, /<label for="asset-input">Asset<\/label>/);
+  assert.match(html, /<label for="asset-input">Coin<\/label>/);
   assert.match(html, /<label for="market-type">Market<\/label>/);
-  assert.match(html, /<label for="timeframe">Chart timeframe<\/label>/);
+  assert.match(html, /<label for="timeframe">Timeframe<\/label>/);
   assert.match(html, /id="chat-input"[\s\S]*aria-label="Ask CryptoBolt about the market"/);
 });
 

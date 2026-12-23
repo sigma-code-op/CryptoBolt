@@ -4,39 +4,21 @@
 
 Source: https://cryptobolt.io/ai
 
-### Turn market noise into action.
+## Ask about any coin
 
-Explore live crypto trends, compare setups, and find the next breakout before the crowd does.
+Every answer starts from live prices on four timeframes, and shows you the numbers it used.
 
-Reads
+Web research
 
-Market data
+See my paper trades
 
-Paywall
+Day Trader (paper)
 
-Asset
+What do these switches do?
 
-/USDT
-
-Market
-
-Chart timeframe
-
-CryptoBolt AI provides educational market analysis. It can be wrong and is not financial advice.
-
-BTC
-
-/USDT
-
-$—
-
-—
-
-24H HIGH
-
-24H LOW
-
-24H VOLUME
+- **Web research** lets the AI search the web for news and updates before it answers. Slower, but better informed.
+- **See my paper trades** lets it review your practice account and suggest changes. Nothing happens until you confirm.
+- **Day Trader** scans coins, plans the stop and target, tests the idea on past days and sizes the position. Practice money only, and you confirm every trade.
 
 AI MARKET READ
 
@@ -44,9 +26,9 @@ AI MARKET READ
 
 Researching market data...
 
-## Ask CryptoBolt about the market
+## Get a full market read
 
-Select an asset and analyze it, or start a conversation below.
+Pick a coin, then press Analyze. You get the trend on four timeframes, both the bull and the bear case, the main risk, and every source it used.
 
 Trend
 
@@ -70,23 +52,41 @@ Market sentiment
 
 ### Headlines checked (last 72h)
 
-CRYPTOBOLT AI
-
-## Market Research Chat
-
-Hey! Ask me about the crypto market. I can explain price action, indicators, sentiment, market structure and current conditions.
-
-**Web research** — lets the AI search the web for the coin (news, announcements, updates) before it answers. Slower, but better researched.
-
-**Day Trader (paper only)** — for day-trade questions the AI scans coins, checks the entry, plans the stop and target, runs a Time Machine simulation, sizes the position and applies risk limits. It can propose a practice trade that only happens after you confirm.
-
-**Let AI see my paper trades** — it can review them and suggest changes you confirm before anything happens.
-
 RESEARCH HISTORY
 
 ## Saved reads & comparison
 
 Each analysis is saved with the data that existed when it was made. Stored only in this browser — never uploaded, and your API key is never saved. Keeps the latest 20.
+
+/USDT
+
+$—
+
+—
+
+Coin
+
+/USDT
+
+Market
+
+Timeframe
+
+## Four timeframes, live
+
+Loading live data…
+
+24h high
+
+—
+
+24h low
+
+—
+
+24h volume
+
+—
 
 LEARN
 
@@ -131,6 +131,36 @@ What “confidence” and “setup shape” mean in an AI read
 These are the AI model's own labels, not measurements. Confidence (low/medium/high) is the model's rating of how well the signals agree — it is not a probability of being right. Setup shape (breakout continuation, pullback entry, range fade, or no clean setup) is the model's description of how price is behaving. Check them against the measured numbers.
 
 See also: [why CryptoBolt doesn't predict prices](https://cryptobolt.io/why-we-dont-predict-crypto-prices).
+
+Crypto AI research
+
+## Research Bitcoin, Ethereum, Solana, and altcoin trends with AI-powered market context.
+
+CryptoBolt's crypto AI analyzes market conditions using live price context, multi-timeframe signals, funding-rate positioning, and sentiment checks so you can understand the bigger picture before making a trade or deciding where to focus.
+
+Built for traders
+
+- Trend and momentum analysis
+- Funding-rate and volatility context
+- Fear & Greed-backed market reads
+
+01
+
+### Grounded crypto market read
+
+Turn complex market movement into a clear summary for BTC, ETH, SOL, and major altcoins, backed by a crypto sentiment analysis tool that reads news and social data instead of guessing at mood.
+
+02
+
+### Trading signal context
+
+Review trend strength, RSI setup, and momentum in the same workflow as live chart context.
+
+03
+
+### Smarter research workflow
+
+Ask direct market questions and get structured insight for faster decisions without guesswork.
 
 ## Crypto AI research FAQ
 
