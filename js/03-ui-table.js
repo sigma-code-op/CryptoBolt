@@ -138,7 +138,8 @@
 
         const header = ['Asset', 'Market', 'Symbol', 'Price', 'Volume(USDT)', '24hChange%', '24hHigh', '24hLow'];
         const lines = [header.join(',')];
-        filtered.slice(0, 100).forEach(item => {
+        // Export every match. Only the on-screen table is capped at 100 rows.
+        filtered.forEach(item => {
             lines.push([
                 item.baseAsset, item.isFutures ? 'Futures' : 'Spot', item.symbol,
                 item.price, item.volume.toFixed(2), item.changePct.toFixed(2), item.high, item.low
@@ -154,7 +155,7 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast(`Exported ${filtered.slice(0, 100).length} rows to CSV.`, 'success');
+        showToast(`Exported ${filtered.length} markets to CSV.`, 'success');
     }
     document.getElementById('export-csv-btn').addEventListener('click', exportVisibleRowsToCSV);
 
