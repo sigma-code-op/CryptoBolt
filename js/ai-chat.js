@@ -253,7 +253,13 @@
     })();
 
     function saveChatLog() {
-        try { localStorage.setItem(CHAT_LOG_KEY, JSON.stringify(chatLog.slice(-CHAT_LOG_LIMIT))); } catch { /* storage full */ }
+        const keep = chatLog.slice(-CHAT_LOG_LIMIT);
+        try {
+            localStorage.setItem(CHAT_LOG_KEY, JSON.stringify(keep));
+        } catch {
+            // Storage full: the conversation itself matters more than the numbers under it.
+            try { localStorage.setItem(CHAT_LOG_KEY, JSON.stringify(keep.map(({ extras, ...m }) => m))); } catch { /* still full */ }
+        }
     }
 
     function saveChatHistory() {
@@ -264,8 +270,8 @@
         }
     }
 
-    function pushChatHistory(role, content) {
-        chatLog.push({ role, content: String(content).slice(0, 8000), at: Date.now() });
+    function pushChatHistory(role, content, extras) {
+        chatLog.push({ role, content: String(content).slice(0, 8000), at: Date.now(), ...(extras ? { extras } : {}) });
         chatLog = chatLog.slice(-CHAT_LOG_LIMIT);
         saveChatLog();
         chatHistory.push({ role, content: String(content).slice(0, 1200) });
@@ -1061,9 +1067,13 @@
             .join("");
     }
 
+    const QUOTA_KEY = "cw_ai_quota";
     function showQuota(q) {
         const el = $("ai-quota");
         if (!el || !q || !Number.isFinite(q.remaining)) return;
+        if (q.resetSeconds > 0) {
+            try { localStorage.setItem(QUOTA_KEY, JSON.stringify({ remaining: q.remaining, resetAt: Date.now() + q.resetSeconds * 1000 })); } catch { /* not essential */ }
+        }
         const mins = q.resetSeconds > 0 ? Math.max(1, Math.round(q.resetSeconds / 60)) : null;
         el.textContent =
             q.remaining > 0
@@ -1113,6 +1123,26 @@
             const move = Math.min(below, q.top - 14);
             if (move > 0) window.scrollBy(0, move);
         }
+    }
+
+    // `takenAt` is set when an old answer is shown again: its numbers are from then, not now.
+    function addFacts(body, coins, takenAt) {
+        if (!coins?.length) return;
+        const facts = document.createElement("details");
+        facts.className = "ai-turn-facts";
+        facts.open = coins.length > 1;
+        const when = takenAt ? new Date(takenAt).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+        facts.innerHTML = `<summary>${when ? `Numbers behind this answer, taken ${esc(when)}` : "Live numbers behind this answer"}</summary><div class="ai-facts-grid">${factsCardHtml(coins)}</div>`;
+        body.appendChild(facts);
+    }
+
+    function addSources(body, data) {
+        const html = window.cwAiResearch?.chatSourcesHtml(data, data.meta);
+        if (!html) return;
+        const wrap = document.createElement("div");
+        wrap.className = "rs-chat-sources";
+        wrap.innerHTML = html;
+        body.appendChild(wrap);
     }
 
     function messageTools(bubble, question, answer) {
@@ -1213,24 +1243,23 @@
         }
 
         setMessageText(bubble, "ai", result.answer);
-        if (factCoins.length) {
-            const facts = document.createElement("details");
-            facts.className = "ai-turn-facts";
-            facts.open = factCoins.length > 1;
-            facts.innerHTML = `<summary>Live numbers behind this answer</summary><div class="ai-facts-grid">${factsCardHtml(factCoins)}</div>`;
-            body.appendChild(facts);
-        }
+        // Kept with the message, so the numbers and sources are still there after a reload.
+        const extras = {
+            coins: factCoins,
+            followups: result.followups,
+            meta: result.meta,
+            numberCheck: result.numberCheck,
+            sources: result.sources,
+            fearGreed: result.fearGreed,
+            webResearch: result.webResearch,
+            provenance: result.provenance,
+        };
+        addFacts(body, factCoins);
         renderActionCards(bubble, result.actions);
-        const sourcesHtml = window.cwAiResearch?.chatSourcesHtml(result, result.meta);
-        if (sourcesHtml) {
-            const wrap = document.createElement("div");
-            wrap.className = "rs-chat-sources";
-            wrap.innerHTML = sourcesHtml;
-            body.appendChild(wrap);
-        }
+        addSources(body, result);
         body.appendChild(messageTools(bubble, question, result.answer));
         pushChatHistory("user", question);
-        pushChatHistory("assistant", result.answer);
+        pushChatHistory("assistant", result.answer, extras);
         renderFollowups(result.followups);
         showQuota(result.quota);
         keepInView();
@@ -1787,6 +1816,33 @@
         const q = (params.get("q") || "").slice(0, 500);
         if (q && $("chat-input")) { $("chat-input").value = q; growInput(); }
     })();
+
+    /* Coming back to the page: put the numbers, sources and buttons back under saved answers.
+       Practice-trade cards are left out on purpose, because the account may have changed since.
+       Waits for ai-research.js, which loads after this file and draws the sources. */
+    const restoreExtras = () => {
+        const bubbles = [...document.querySelectorAll("#chat-messages .chat-message")];
+        chatLog.forEach((m, i) => {
+            const body = bubbles[i]?.querySelector(".message-body");
+            if (m.role !== "assistant" || !body) return;
+            try {
+                if (m.extras) {
+                    addFacts(body, m.extras.coins, m.at);
+                    addSources(body, m.extras);
+                }
+            } catch (err) { console.warn("[CryptoBolt AI] couldn't restore saved numbers:", err); }
+            if (i === chatLog.length - 1 && chatLog[i - 1]?.role === "user") {
+                body.appendChild(messageTools(bubbles[i], chatLog[i - 1].content, m.content));
+                renderFollowups(m.extras?.followups);
+            }
+        });
+        try {
+            const q = JSON.parse(localStorage.getItem(QUOTA_KEY) || "null");
+            if (q?.resetAt > Date.now()) showQuota({ remaining: q.remaining, resetSeconds: (q.resetAt - Date.now()) / 1000 });
+        } catch { /* nothing saved */ }
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", restoreExtras, { once: true });
+    else restoreExtras();
 
     onSelectionChange();
     setInterval(() => { if (!document.hidden) refreshPanel(); }, 60000);
