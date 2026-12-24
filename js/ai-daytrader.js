@@ -647,9 +647,9 @@
 
     async function getJson(url, ms) {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), ms || 9000);
+        const t = setTimeout(() => ctrl.abort(), (ms || 9000) + 5000); // room for the backup address
         try {
-            const res = await fetch(url, { signal: ctrl.signal });
+            const res = await (window.cwBinanceFetch ? window.cwBinanceFetch(url, ms, ctrl.signal) : fetch(url, { signal: ctrl.signal }));
             return res.ok ? await res.json() : null;
         } catch (e) {
             return null;

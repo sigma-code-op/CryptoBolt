@@ -100,7 +100,7 @@
     function loadLivePrice(sym) {
         if (!sym || sym === 'your coin' || typeof fetch !== 'function') return;
         var id = ++priceReq;
-        fetch('https://api.binance.com/api/v3/ticker/price?symbol=' + encodeURIComponent(sym) + 'USDT')
+        (window.cwBinanceFetch || fetch)('https://api.binance.com/api/v3/ticker/price?symbol=' + encodeURIComponent(sym) + 'USDT')
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (d) {
                 var p = d ? parseFloat(d.price) : NaN;

@@ -169,7 +169,7 @@
     if (!(usd > 0)) { out.innerHTML = '<div class="lc-warning show">Enter an order size above 0.</div>'; return; }
     if (!/USDT$/.test(sym)) sym += 'USDT';
     out.innerHTML = '<div class="lc-sub">Loading live order book…</div>';
-    fetch('https://api.binance.com/api/v3/depth?symbol=' + sym + '&limit=1000').then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); }).then(function (b) {
+    (window.cwBinanceFetch || fetch)('https://api.binance.com/api/v3/depth?symbol=' + sym + '&limit=1000').then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); }).then(function (b) {
       var bid = +b.bids[0][0], ask = +b.asks[0][0], mid = (bid + ask) / 2, buy = walkBook(b.asks, usd), sell = walkBook(b.bids, usd);
       var sB = (buy.avg / ask - 1) * 1e4, sS = (1 - sell.avg / bid) * 1e4, spread = (ask - bid) / mid * 1e4;
       out.innerHTML = '<div class="lc-result"><div class="lc-price">Buy ' + (buy.complete ? sB.toFixed(1) + ' bps' : 'book too thin') + ' · Sell ' + (sell.complete ? sS.toFixed(1) + ' bps' : 'book too thin') + '</div><div class="lc-sub">Market order of ' + money(usd, 0) + ' on ' + sym + ' (1 bp = 0.01%). Extra cost on top of the spread and fees.' + (buy.complete && sell.complete ? ' Round trip costs about ' + money(usd * (sB + sS + spread) / 1e4) + ' before fees.' : '') + '</div></div>' +

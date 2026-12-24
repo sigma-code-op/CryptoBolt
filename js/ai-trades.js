@@ -420,9 +420,10 @@
         const param = encodeURIComponent(JSON.stringify(symbols.map((s) => `${s}USDT`)));
         const get = async (path) => {
             const ctrl = new AbortController();
-            const t = setTimeout(() => ctrl.abort(), 9000);
+            const t = setTimeout(() => ctrl.abort(), 14000); // room for the backup address
             try {
-                const res = await fetch(`https://api.binance.com/api/v3/ticker/${path}?symbols=${param}`, { signal: ctrl.signal });
+                const url = `https://api.binance.com/api/v3/ticker/${path}?symbols=${param}`;
+                const res = await (window.cwBinanceFetch ? window.cwBinanceFetch(url, 9000, ctrl.signal) : fetch(url, { signal: ctrl.signal }));
                 return res.ok ? await res.json() : [];
             } catch (e) {
                 return [];
