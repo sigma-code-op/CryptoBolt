@@ -619,3 +619,17 @@
     .mk .cp-cmp td:nth-of-type(1)::before { content: "Free course"; }
     .mk .cp-cmp td:nth-of-type(2)::before { content: "Trading Course Pro"; color: var(--bid); }
 }
+
+/* Glossary on phones: the sticky search box was covering most of the screen. Keep it short:
+   the search field and one swipeable row of letters. */
+@media (max-width: 700px) {
+    .mk .mk-gloss-tools { gap: 8px; padding: 10px; border-radius: 16px; }
+    .mk .mk-gloss-filter { gap: 4px; }
+    .mk .mk-gloss-filter input { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+    .mk .mk-gloss-count:empty { display: none; }
+    .mk .mk-gloss-az { flex-wrap: nowrap; overflow-x: auto; }
+    .mk .mk-gloss-az a { min-width: 38px; height: 38px; }
+    .mk .mk-gloss-letter > h2, .mk .mk-gloss-item { scroll-margin-top: calc(var(--nav-h) + 140px); }
+}
+/* A phone held sideways has too little height for a box that follows the scroll. */
+@media (max-height: 500px) { .mk .mk-gloss-tools { position: static; } }
