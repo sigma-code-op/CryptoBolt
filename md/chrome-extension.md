@@ -12,6 +12,15 @@ Source: https://cryptobolt.io/chrome-extension
 4. **Save your account size once.** On the Risk tools tab, enter your balance and the percentage you are willing to lose per trade (1% is a common starting point). The popup remembers them, so later you only type entry and stop.
 5. **Set one test alert.** Add an alert a little above the current price of a fast-moving coin and wait for the notification. If nothing appears when the price crosses, see the troubleshooting section below; it is almost always an operating-system notification setting.
 
+## New in version 1.1.0
+
+- **Price charts.** See how a coin has moved over 1 day, 7 days or 30 days without leaving the popup.
+- **Quick spike alerts.** Price alerts now also catch fast moves that happen between checks.
+- **Coin search.** Suggestions appear as you type, so adding a coin is faster.
+- **Live funding rate.** The funding calculator now shows the current rate.
+- **Small-coin fix.** Liquidation prices for very low-priced coins are now correct.
+- **New look.** The popup has a redesigned interface.
+
 ## What the extension does
 
 ### Live watchlist
@@ -47,7 +56,7 @@ Here is the kind of check the Risk tools tab is built for. Say your futures bala
 | Stop distance | $100,000 − $98,500 | $1,500 (1.5%) |
 | Position size | $20 ÷ $1,500 | 0.01333 BTC (about $1,333) |
 | Margin at 5x | $1,333 ÷ 5 | about $267 |
-| Targets | 1R / 2R / 3R above entry | $101,500 / $103,000 / $104,500 |
+| Target (optional) | ($103,000 − $100,000) ÷ $1,500 | 2R, about $40 before fees |
 
 Notice what leverage does and does not change. The position size comes from your risk and your stop, not from leverage: whether you use 2x or 20x, a stop hit at $98,500 still costs about $20 plus fees. Leverage only changes how much margin is locked up and how close the liquidation price sits to your entry.
 
@@ -69,7 +78,7 @@ The extension is for quick checks while you are already doing something else. Th
 
 ## Price alerts that keep working
 
-Create an alert from the Alerts tab by picking a coin, choosing "goes above" or "drops below", and typing a price. Chrome runs a background check once a minute and shows a notification when the level is reached. Each alert fires once, then stays in the list as triggered so you can see what happened.
+Create an alert from the Alerts tab by picking a coin, and typing a price or tapping a shortcut such as +2% or −5%. The popup shows whether it will tell you about a rise or a fall. Chrome runs a background check once a minute and shows a notification when the level is reached. Each alert fires once, then stays in the list as triggered so you can see what happened.
 
 ## Where the data comes from
 

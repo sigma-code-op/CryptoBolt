@@ -328,3 +328,14 @@ html, body { max-width: 100%; overflow-x: clip; }
   #main > header:not(.cw-app-hdr) a:not(.text-2xl) { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .35rem; white-space: nowrap; }
   #main > header:not(.cw-app-hdr) i[data-lucide], #main > header:not(.cw-app-hdr) svg.lucide { width: 15px !important; height: 15px !important; flex: none; }
 }
+
+/* Order book: two price/size columns need about 330px. In a narrower card (most laptops) the
+   two sides stack, each full width, so the numbers never run into each other. */
+[data-cw-panel="orderbook"] { container-type: inline-size; }
+@container (max-width: 329px) {
+  [data-cw-panel="orderbook"] .grid { grid-template-columns: minmax(0, 1fr); }
+  [data-cw-panel="orderbook"] .grid > span.text-right { display: none; }
+  #book-asks { margin-top: .5rem; }
+  #book-asks::before { content: "Asks"; display: block; padding: 0 .25rem; font-weight: 700; text-transform: uppercase; color: #6b7280; }
+  #book-asks > div { flex-direction: row-reverse; }
+}

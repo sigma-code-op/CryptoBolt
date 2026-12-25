@@ -31,10 +31,10 @@ for ln in ["Live watchlist, price alerts and position", "size / liquidation tool
     d.text((80 * S, (y + 14) * S), ln, font=f(R, 24), fill=DIM); y += 34
 d.text((80 * S, 520 * S), "cryptobolt.io/chrome-extension", font=f(B, 26), fill=CYAN)
 
-shot = Image.open(os.path.join(ROOT, "assets", "chrome-extension-prices.webp")).convert("RGB")
-pw = 470; ph = int(pw * shot.height / shot.width)
+shot = Image.open(os.path.join(ROOT, "assets", "chrome-extension-prices.webp")).convert("RGB").crop((720, 45, 1181, 755))  # just the popup
+pw = 357; ph = int(pw * shot.height / shot.width)
 shot = shot.resize((pw * S, ph * S), Image.LANCZOS)
-px, py = 670, (H - ph) // 2
+px, py = 740, (H - ph) // 2
 shadow = Image.new("L", img.size, 0)
 ImageDraw.Draw(shadow).rounded_rectangle(((px + 6) * S, (py + 14) * S, (px + pw + 6) * S, (py + ph + 14) * S), radius=18 * S, fill=150)
 img.paste((0, 0, 0), mask=shadow.filter(ImageFilter.GaussianBlur(18 * S)))

@@ -404,8 +404,10 @@
             const my = ++token;
             if (!a) { pane.innerHTML = skeleton('Select a coin to see its futures data.'); return; }
             const perp = perpFor(a);
-            if (!perp) { pane.innerHTML = skeleton(a.baseAsset + ' has no USDT perpetual on Binance, so there is no funding, open interest or long/short data.'); return; }
-            const s = perp.symbol;
+            // An empty futures list means fapi.binance.com was unreachable, not that the coin has no perpetual.
+            const futuresListed = typeof marketMap !== 'undefined' && Object.keys(marketMap).some(k => marketMap[k].isFutures);
+            if (!perp && futuresListed) { pane.innerHTML = skeleton(a.baseAsset + ' has no USDT perpetual on Binance, so there is no funding, open interest or long/short data.'); return; }
+            const s = perp ? perp.symbol : a.symbol;
             const q = '?symbol=' + s;
             const res = await Promise.allSettled([
                 jget(FAPI + '/fapi/v1/premiumIndex' + q),
