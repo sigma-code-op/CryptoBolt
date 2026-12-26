@@ -92,6 +92,7 @@
                 <div class="text-4xl mb-3"><i data-lucide="user" width="14" height="14" stroke-width="2.1" style="vertical-align:-2px;"></i></div>
                 <h2 class="text-lg font-bold text-white mb-2">Sign in to manage your receipt log</h2>
                 <p class="text-xs text-gray-500 leading-relaxed mb-5">CryptoBolt's Buy/Sell buttons open Binance in a new tab. Add completed trades here manually; CryptoBolt cannot verify or import Binance orders automatically.</p>
+                <p id="notify-signin-hint" class="hidden text-[12px] text-[#14d38a] mb-3">Sign in to turn on update notifications.</p>
                 <button id="signed-out-signin-btn" class="text-sm font-bold px-5 py-2.5 rounded bg-[#14d38a] text-[#0b0e11] hover:opacity-90 transition-all cursor-pointer">Sign In / Sign Up</button>
             </div>
         </div>
@@ -172,7 +173,7 @@
                     </label>
                 </div>
                 <div id="updates-allow-row" class="hidden px-6 pb-3 text-[11px] text-gray-400">
-                    One more step: your browser needs your OK.
+                    <span id="updates-allow-text">One more step: your browser needs your OK.</span>
                     <button id="updates-allow" type="button" class="ml-2 font-bold text-[#14d38a] underline cursor-pointer">Allow notifications</button>
                 </div>
                 <div id="updates-msg" class="hidden text-[11px] px-6 pb-3"></div>
@@ -449,7 +450,7 @@
             </div>
         </footer>
 
-    <script src="js/dist/bundle-account.js?v=20261226b"></script>
+    <script src="js/dist/bundle-account.js?v=20261226c"></script>
     <script src="js/cookie-consent.js?v=20261215" defer></script>
     <script src="js/shadcn-ui.js?v=20260823" defer></script>
 <script defer src="js/webmcp.js?v=20261101"></script>

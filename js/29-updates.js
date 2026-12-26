@@ -9,6 +9,39 @@
     const allowButton = document.getElementById('updates-allow');
     if (!card || !toggle || !allowRow || !allowButton || !window.cwAuth || !window.cwPushAlerts || !window.cwPushAlerts.isSupported()) return;
 
+    // account.html?notify=1 is the link in our email. Kept for this tab, because signing in
+    // with Google comes back without the "?notify=1".
+    function cameToTurnOn() {
+        try {
+            if (new URLSearchParams(location.search).get('notify') === '1') sessionStorage.setItem('cw_notify_link', '1');
+            return sessionStorage.getItem('cw_notify_link') === '1';
+        } catch { return false; }
+    }
+    function forgetLink() {
+        try { sessionStorage.removeItem('cw_notify_link'); } catch { /* storage unavailable */ }
+    }
+    if (cameToTurnOn()) {
+        const hint = document.getElementById('notify-signin-hint');
+        hint?.classList.remove('hidden');
+    }
+
+    // One big button for people who came from the email. The browser only asks for permission
+    // after a click, so the link cannot turn notifications on by itself.
+    function offerTurnOn(enabled) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (enabled) {
+            forgetLink();
+            return say('updates-msg', 'Notifications are already on for this device.');
+        }
+        if (Notification.permission === 'denied') {
+            return say('updates-msg', 'Notifications are blocked for this site. Allow them in your browser settings, then reload this page.', true);
+        }
+        document.getElementById('updates-allow-text').textContent = 'Get a notification when CryptoBolt gets better.';
+        allowButton.textContent = 'Turn on notifications';
+        allowButton.className = 'mt-2 block w-full text-sm font-bold uppercase py-3 rounded bg-[#14d38a] text-[#0b0e11] hover:opacity-90 cursor-pointer';
+        allowRow.classList.remove('hidden');
+    }
+
     const base = (typeof CW_CONFIG !== 'undefined' && CW_CONFIG.apiBaseUrl ? CW_CONFIG.apiBaseUrl : '').replace(/\/$/, '');
 
     function say(id, text, isError) {
@@ -53,6 +86,7 @@
             toggle.checked = state.enabled || notAsked;
             allowRow.classList.toggle('hidden', !notAsked);
             card.classList.remove('hidden');
+            if (cameToTurnOn()) offerTurnOn(state.enabled);
             await showDeviceCount();
         } catch (err) {
             console.info('[CryptoBolt] Update notifications unavailable:', err.message);
@@ -86,6 +120,7 @@
             const endpoint = await currentEndpoint();
             if (endpoint) await api('/api/push/updates', { endpoint, enabled: wanted });
             allowRow.classList.add('hidden');
+            forgetLink();
             say('updates-msg', wanted ? 'Done. You will get updates on this device.' : 'Updates are off on this device.');
             await showDeviceCount();
         } catch (err) {
