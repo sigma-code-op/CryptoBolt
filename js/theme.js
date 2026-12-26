@@ -116,6 +116,7 @@
         setVisible();
     }
 
+    var firstBlock = heads[0].parentElement;
     var active = -1, ticking = false;
     function update() {
         ticking = false;
@@ -132,6 +133,10 @@
         for (var k = 0; k < wide.length; k++) {
             if (wide[k][0] < rb && wide[k][1] > rt) { hit = true; break; }
         }
+        // Never show before the reader reaches the text it indexes. This reads the
+        // live position, so late layout changes (search, filters, slow widgets)
+        // cannot leave the rail sitting on the cards or tools above that text.
+        if (firstBlock.getBoundingClientRect().top > 104) hit = true;
         if (hit !== blocked) { blocked = hit; setVisible(); }
         var cur = 0;
         for (var i = 0; i < heads.length; i++) {
@@ -155,6 +160,8 @@
     window.addEventListener('resize', remeasure, { passive: true });
     window.addEventListener('load', remeasure);
     setTimeout(remeasure, 1500); // widgets and covers that render late
+    // any later change in the page's height moves blocks, so measure them again
+    if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(body);
     measure();
     update();
 })();
