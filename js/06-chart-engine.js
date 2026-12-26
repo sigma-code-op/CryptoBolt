@@ -527,10 +527,10 @@
         // The old unrouted /ws path still connects but no longer delivers /market streams.
         const wsEndpoint = isFutures
             ? `wss://fstream.binance.com/market/ws/${symbol.toLowerCase()}@kline_${currentInterval}`
-            : `wss://stream.binance.com:9443/ws/${symbol.toLowerCase()}@kline_${currentInterval}`;
+            : `${symbol.toLowerCase()}@kline_${currentInterval}`;
 
         try {
-            chartSocket = new WebSocket(wsEndpoint);
+            chartSocket = isFutures ? new WebSocket(wsEndpoint) : cwSpotSocket(wsEndpoint);
         } catch (e) {
             if (feedDot) feedDot.className = 'status-dot status-error';
             chartReconnectTimeout = setTimeout(() => { if (myToken === chartRequestToken) connectLiveChartWebSocket(symbol, isFutures); }, Math.min(chartBackoff *= 1.5, 20000));
@@ -605,11 +605,11 @@
 
         const endpoint = selectedAsset.isFutures
             ? `wss://fstream.binance.com/public/ws/${selectedAsset.symbol.toLowerCase()}@depth20@500ms`
-            : `wss://stream.binance.com:9443/ws/${selectedAsset.symbol.toLowerCase()}@depth20@100ms`;
+            : `${selectedAsset.symbol.toLowerCase()}@depth20@100ms`;
 
         const myAssetId = selectedAsset.id;
         try {
-            depthSocket = new WebSocket(endpoint);
+            depthSocket = selectedAsset.isFutures ? new WebSocket(endpoint) : cwSpotSocket(endpoint);
         } catch (e) {
             statusDot.className = 'status-dot status-error';
             return;
@@ -666,11 +666,11 @@
 
         const endpoint = selectedAsset.isFutures
             ? `wss://fstream.binance.com/market/ws/${selectedAsset.symbol.toLowerCase()}@aggTrade`
-            : `wss://stream.binance.com:9443/ws/${selectedAsset.symbol.toLowerCase()}@trade`;
+            : `${selectedAsset.symbol.toLowerCase()}@trade`;
 
         const myAssetId = selectedAsset.id;
         try {
-            tradesSocket = new WebSocket(endpoint);
+            tradesSocket = selectedAsset.isFutures ? new WebSocket(endpoint) : cwSpotSocket(endpoint);
         } catch (e) {
             statusDot.className = 'status-dot status-error';
             return;

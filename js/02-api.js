@@ -45,7 +45,7 @@
                 showToast('Spot market data unavailable right now. Showing futures only.', 'error');
             }
             if (futuresRaw === null) {
-                showToast('Futures market data unavailable right now. Spot data still live.', 'error');
+                showFuturesNoteOnce();
             }
 
             marketMap = {};
@@ -132,17 +132,19 @@
         }
     }
 
-    async function fetchWithTimeout(url, ms = 10000) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), ms);
-    try {
-        // Binance's public REST endpoints allow direct browser calls (CORS-enabled) —
-        // no proxy needed here. Only the AI insight endpoint goes through our own backend.
-        return await fetch(url, { signal: controller.signal });
-    } finally {
-        clearTimeout(timer);
+    function showFuturesNoteOnce() {
+        try {
+            if (sessionStorage.getItem('cw_futures_note')) return;
+            sessionStorage.setItem('cw_futures_note', '1');
+        } catch (e) { /* storage unavailable */ }
+        showToast('Futures prices are not available on your connection. Spot prices are live.', 'info');
     }
-}
+
+    async function fetchWithTimeout(url, ms = 10000) {
+        // Binance's public REST endpoints allow direct browser calls. cwBinanceFetch (js/binance-fetch.js)
+        // switches to Binance's backup address when the main one cannot be reached.
+        return cwBinanceFetch(url, ms);
+    }
 
     async function parseBinanceJSON(res, label) {
         if (!res.ok) throw new Error(`${label} API responded with status ${res.status}`);

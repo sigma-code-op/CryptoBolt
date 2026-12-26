@@ -309,9 +309,7 @@ function estimateFillPrice(side, referencePrice, bid, ask, notionalUsd) {
     function findHolding(symbol) { return holdings.find(h => h.symbol === symbol); }
 
     async function fetchWithTimeout(url, ms = 9000) {
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), ms);
-        try { return await fetch(url, { signal: ctrl.signal }); } finally { clearTimeout(t); }
+        return cwBinanceFetch(url, ms);
     }
 
     // One-time full snapshot: seeds priceMap + the set of valid tradable symbols.

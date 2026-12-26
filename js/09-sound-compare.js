@@ -57,7 +57,7 @@
             showToast(`Comparing ${selectedAsset.baseAsset} vs ${compareSymbol} (% change)`, 'info');
 
             if (compareSocket) { compareSocket.onclose = null; try { compareSocket.close(); } catch (e) {} }
-            compareSocket = new WebSocket(`wss://stream.binance.com:9443/ws/${targetSymbol.toLowerCase()}@kline_${currentInterval}`);
+            compareSocket = cwSpotSocket(`${targetSymbol.toLowerCase()}@kline_${currentInterval}`);
             compareSocket.onmessage = (event) => {
                 let msg;
                 try { msg = JSON.parse(event.data); } catch (e) { return; }

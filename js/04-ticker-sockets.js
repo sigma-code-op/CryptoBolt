@@ -8,7 +8,7 @@
         if (spotTickerSocket) { spotTickerSocket.onclose = null; try { spotTickerSocket.close(); } catch (e) {} }
         setStatus('spot', 'connecting', 'Connecting');
         try {
-            spotTickerSocket = new WebSocket('wss://stream.binance.com:9443/ws/!ticker@arr');
+            spotTickerSocket = cwSpotSocket('!ticker@arr');
         } catch (e) {
             setStatus('spot', 'error', 'Failed');
             scheduleSpotReconnect();

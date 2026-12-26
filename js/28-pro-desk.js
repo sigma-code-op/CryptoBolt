@@ -30,13 +30,9 @@
     const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
 
     async function jget(url, ms) {
-        const ctl = new AbortController();
-        const t = setTimeout(() => ctl.abort(), ms || 9000);
-        try {
-            const res = await fetch(url, { signal: ctl.signal });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return await res.json();
-        } finally { clearTimeout(t); }
+        const res = await cwBinanceFetch(url, ms);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
     }
 
     function usd(n, d) {
@@ -640,8 +636,8 @@
             stopWs();
             if (a.symbol !== sym || a.isFutures !== isF) { buckets = []; whales = []; since = Date.now(); }
             sym = a.symbol; isF = a.isFutures;
-            const url = (isF ? 'wss://fstream.binance.com/market/ws/' : 'wss://stream.binance.com:9443/ws/') + sym.toLowerCase() + '@aggTrade';
-            try { ws = new WebSocket(url); } catch (e) { return; }
+            const stream = sym.toLowerCase() + '@aggTrade';
+            try { ws = isF ? new WebSocket('wss://fstream.binance.com/market/ws/' + stream) : cwSpotSocket(stream); } catch (e) { return; }
             const mine = ws;
             ws.onmessage = (m) => {
                 try {

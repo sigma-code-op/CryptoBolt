@@ -44,6 +44,7 @@ const BUNDLES = {
   // see bundle-home-lazy.js below for the modules split out of this list and why.
   'bundle-home.js': [
     '00-config.js',
+    'binance-fetch.js',
     '01-state.js',
     '02-api.js',
     '03-ui-table.js',
@@ -99,6 +100,7 @@ const BUNDLES = {
   ],
   'bundle-trade.js': [
     '00-config.js',
+    'binance-fetch.js',
     '16-paper-trading.js',
     '17-auth.js',
     '19-cloud-sync.js',
@@ -109,6 +111,7 @@ const BUNDLES = {
   // account.html
   'bundle-account.js': [
     '00-config.js',
+    'binance-fetch.js',
     '17-auth.js',
     '19-cloud-sync.js',
     '18-account.js',
@@ -120,6 +123,7 @@ const BUNDLES = {
   // invest.html (dedicated real-money buy/sell page — separate from paper trading)
   'bundle-invest.js': [
     '00-config.js',
+    'binance-fetch.js',
     '17-auth.js',
     '21-invest.js',
     '14-buy-sell-redirect.js',
