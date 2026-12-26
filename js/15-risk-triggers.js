@@ -19,7 +19,7 @@
         const msg = `${label} ${kind} hit at $${price.toLocaleString(undefined, { maximumFractionDigits: 6 })}`;
         showToast(msg, isGood ? 'success' : 'error');
         if (typeof playAlertBeep === 'function') playAlertBeep();
-        if ('Notification' in window && Notification.permission === 'granted') {
+        if (document.visibilityState !== 'visible' && 'Notification' in window && Notification.permission === 'granted') {
             new Notification('CryptoBolt', { body: msg });
         }
     }

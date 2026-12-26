@@ -112,6 +112,8 @@ const BUNDLES = {
     '17-auth.js',
     '19-cloud-sync.js',
     '18-account.js',
+    '23-push-alerts.js',
+    '29-updates.js',
     '24-referrals.js',
     '20-scroll-reveal.js',
   ],

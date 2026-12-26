@@ -153,6 +153,43 @@
         if (willShow) renderAlertHistory();
     });
 
+    // In-page popup for a triggered alert. It stays until closed. The open tab and the
+    // server's push can both report the same alert, so repeats are ignored for a while.
+    const recentAlertPopups = new Map();
+    function showAlertPopup(msg, isPositive) {
+        const key = String(msg).split(' (now')[0];
+        if (Date.now() - (recentAlertPopups.get(key) || 0) < 120000) return;
+        recentAlertPopups.set(key, Date.now());
+
+        const el = document.createElement('div');
+        el.className = 'toast-enter cw-toast rounded-lg pr-4 py-2.5 text-xs shadow-2xl max-w-xs border border-gray-800';
+        el.setAttribute('role', 'alert');
+        el.style.setProperty('--cw-tone', isPositive ? 'var(--cw-green)' : 'var(--cw-red)');
+        const text = document.createElement('span');
+        text.className = 'font-mono leading-snug pt-px';
+        text.style.color = isPositive ? 'var(--cw-green)' : 'var(--cw-red)';
+        text.textContent = `Price alert: ${msg}`;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.setAttribute('aria-label', 'Close alert');
+        close.className = 'cursor-pointer text-gray-400';
+        close.style.cssText = 'margin-left:12px;font-size:18px;line-height:1';
+        close.textContent = '\u00d7';
+        close.addEventListener('click', () => el.remove());
+        el.append(text, close);
+        document.getElementById('toast-container').appendChild(el);
+        playAlertBeep();
+    }
+
+    // sw.js hands a price-alert push to the visible page instead of showing a system one.
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('message', (event) => {
+            if (event.data?.type !== 'cw-price-alert' || !document.getElementById('toast-container')) return;
+            showAlertPopup(event.data.body, !/fell/.test(event.data.body));
+            event.ports[0]?.postMessage('shown');
+        });
+    }
+
     function checkPriceAlerts(asset) {
         const alerts = priceAlerts[asset.id];
         if (!alerts || alerts.length === 0) return;
@@ -180,11 +217,12 @@
                 a.triggered = true;
                 changed = true;
                 const isPositive = a.direction === 'above' || a.direction === 'pct_up';
-                showToast(msg, isPositive ? 'success' : 'error');
-                playAlertBeep();
+                showAlertPopup(msg, isPositive);
                 const historyId = logAlertHistory(asset, describeAlert(a));
-                if ('Notification' in window && Notification.permission === 'granted') {
-                    new Notification('CryptoBolt Alert', { body: msg });
+                // System notification only when the visitor isn't looking at the site;
+                // otherwise the popup above is enough.
+                if (document.visibilityState !== 'visible' && 'Notification' in window && Notification.permission === 'granted') {
+                    try { new Notification('CryptoBolt Alert', { body: msg }); } catch (e) { /* Android needs the service worker's push instead */ }
                 }
                 // Fire-and-forget — the alert has already done its job above regardless of
                 // whether this resolves, fails, or is skipped entirely (see the function).

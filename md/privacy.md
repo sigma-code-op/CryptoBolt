@@ -31,7 +31,7 @@ Accounts are run on [Supabase](https://supabase.com/privacy), which provides our
 - **Invites:** who invited you, or whom you invited, so both of you can receive the virtual cash bonus.
 - **Receipt log:** any crypto purchases you choose to record on your account page.
 - **Trading Course Pro:** whether you have access, your lesson progress, quiz scores, notes and course trade journal.
-- **Alert delivery:** if you turn them on, your browser's push notification subscription and your Telegram chat ID.
+- **Alert delivery:** if you turn them on, your browser's push notification subscription, whether you asked for product update notifications, and your Telegram chat ID.
 - **Email updates:** whether you opted in, and when (see below).
 
 Database rules let only you read or change your private account data. The exceptions are your username and leaderboard figures, which are public. We keep your data for as long as you have an account. When your account is deleted, all of the data above is deleted with it.
@@ -66,7 +66,7 @@ When you order an ebook or Trading Course Pro, we use the name and email address
 - **Get a copy or correct your data:** email [info@cryptobolt.io](mailto:info@cryptobolt.io) from your account's email address.
 - **Delete your account:** email [info@cryptobolt.io](mailto:info@cryptobolt.io) from your account's email address, and we'll delete your account and everything linked to it.
 - **Stop emails:** use the unsubscribe link in any email, or turn off Email updates on your [account page](https://cryptobolt.io/account.html).
-- **Stop alerts:** turn off push or Telegram alerts on your account page.
+- **Stop alerts:** turn off push or Telegram alerts on your account page. Product update notifications are a separate switch there, off unless you turn it on.
 - **Data in your browser:** clear your browser's site data for cryptobolt.io.
 
 ## Third-party services this app talks to

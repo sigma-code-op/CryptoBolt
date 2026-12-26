@@ -31,16 +31,47 @@ self.addEventListener('push', (event) => {
     // Non-JSON payload (shouldn't happen — push.js always sends JSON) — fall back to defaults.
   }
 
-  event.waitUntil(
+  const show = () =>
     self.registration.showNotification(data.title, {
       body: data.body,
       icon: '/assets/apple-touch-icon.png',
       badge: '/assets/favicon-48.png',
       data: { url: data.url || '/' },
-      tag: 'cryptobolt-price-alert',
-    })
+      // Product updates send their own tag so they don't replace a price alert.
+      tag: data.tag || 'cryptobolt-price-alert',
+    });
+
+  event.waitUntil(
+    (async () => {
+      // A price alert (no tag) goes to the page as a popup when the site is on screen.
+      // Only Chrome-family browsers: Safari expects a system notification for every push.
+      if (!data.tag && /Chrome|Chromium/.test(self.navigator.userAgent) && (await showInPage(data.body))) return;
+      await show();
+    })()
   );
 });
+
+// Resolves true only if a visible CryptoBolt page confirms it showed the popup.
+async function showInPage(body) {
+  const pages = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  const answers = pages
+    .filter((page) => page.visibilityState === 'visible')
+    .map(
+      (page) =>
+        new Promise((resolve) => {
+          const channel = new MessageChannel();
+          const finish = (shownInPage) => {
+            clearTimeout(timer);
+            channel.port1.close();
+            resolve(shownInPage);
+          };
+          const timer = setTimeout(() => finish(false), 1500);
+          channel.port1.onmessage = () => finish(true);
+          page.postMessage({ type: 'cw-price-alert', body }, [channel.port2]);
+        })
+    );
+  return (await Promise.all(answers)).includes(true);
+}
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();

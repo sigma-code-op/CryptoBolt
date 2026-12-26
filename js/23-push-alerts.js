@@ -149,7 +149,7 @@
 
     window.cwPushAlerts = {
         isSupported: supported,
-        enable: () => subscribeToPush({ silent: false }),
+        enable: ({ silent = false } = {}) => subscribeToPush({ silent }),
         disable: unsubscribeFromPush,
         isEnabledOnThisBrowser: () => {
             try { return localStorage.getItem(ENABLED_FLAG_KEY) === '1'; } catch { return false; }
