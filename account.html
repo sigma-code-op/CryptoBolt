@@ -164,12 +164,16 @@
                 <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <span class="text-[10px] text-gray-500 block uppercase font-bold tracking-wider mb-1">Product Updates</span>
-                        <span class="text-[11px] text-gray-500">A browser notification when we add or improve something. Off unless you turn it on, and you can turn it off here any time.</span>
+                        <span class="text-[11px] text-gray-500">A browser notification when we add or improve something. On when you allow notifications, and you can turn it off here any time.</span>
                     </div>
                     <label for="updates-toggle" class="flex items-center gap-2 cursor-pointer select-none text-[12px] font-bold text-gray-300 whitespace-nowrap">
                         <input id="updates-toggle" type="checkbox" class="shrink-0 cursor-pointer" style="width:16px;height:16px;accent-color:#14d38a;">
                         <span>Notify me</span>
                     </label>
+                </div>
+                <div id="updates-allow-row" class="hidden px-6 pb-3 text-[11px] text-gray-400">
+                    One more step: your browser needs your OK.
+                    <button id="updates-allow" type="button" class="ml-2 font-bold text-[#14d38a] underline cursor-pointer">Allow notifications</button>
                 </div>
                 <div id="updates-msg" class="hidden text-[11px] px-6 pb-3"></div>
             </div>
@@ -445,7 +449,7 @@
             </div>
         </footer>
 
-    <script src="js/dist/bundle-account.js?v=20261226"></script>
+    <script src="js/dist/bundle-account.js?v=20261226b"></script>
     <script src="js/cookie-consent.js?v=20261215" defer></script>
     <script src="js/shadcn-ui.js?v=20260823" defer></script>
 <script defer src="js/webmcp.js?v=20261101"></script>

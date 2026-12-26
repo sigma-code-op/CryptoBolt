@@ -1,11 +1,13 @@
 // ---------- Product update notifications (js/29-updates.js, account.html) ----------
-// A separate opt-in on top of web push (js/23-push-alerts.js), plus the send box
+// A separate switch on top of web push (js/23-push-alerts.js), ticked by default, plus the send box
 // that only the site owner gets. The server decides who the owner is (ADMIN_EMAIL).
 (function () {
     const card = document.getElementById('updates-card');
     const toggle = document.getElementById('updates-toggle');
     const adminCard = document.getElementById('announce-card');
-    if (!card || !toggle || !window.cwAuth || !window.cwPushAlerts || !window.cwPushAlerts.isSupported()) return;
+    const allowRow = document.getElementById('updates-allow-row');
+    const allowButton = document.getElementById('updates-allow');
+    if (!card || !toggle || !allowRow || !allowButton || !window.cwAuth || !window.cwPushAlerts || !window.cwPushAlerts.isSupported()) return;
 
     const base = (typeof CW_CONFIG !== 'undefined' && CW_CONFIG.apiBaseUrl ? CW_CONFIG.apiBaseUrl : '').replace(/\/$/, '');
 
@@ -46,7 +48,10 @@
             const endpoint = await currentEndpoint();
             // Also proves the server has this feature; the card stays hidden if not.
             const state = await api('/api/push/updates', { endpoint: endpoint || 'none' });
-            toggle.checked = state.enabled;
+            // Not asked yet: show the box ticked, with a button to get the browser's permission.
+            const notAsked = Notification.permission === 'default' && !updatesOff();
+            toggle.checked = state.enabled || notAsked;
+            allowRow.classList.toggle('hidden', !notAsked);
             card.classList.remove('hidden');
             await showDeviceCount();
         } catch (err) {
@@ -54,8 +59,25 @@
         }
     }
 
+    function updatesOff() {
+        try { return localStorage.getItem('cw_updates_off') === '1'; } catch { return false; }
+    }
+
+    function rememberChoice(wanted) {
+        try {
+            if (wanted) localStorage.removeItem('cw_updates_off');
+            else localStorage.setItem('cw_updates_off', '1');
+        } catch { /* storage unavailable */ }
+    }
+
+    allowButton.addEventListener('click', () => {
+        toggle.checked = true;
+        toggle.dispatchEvent(new Event('change'));
+    });
+
     toggle.addEventListener('change', async () => {
         const wanted = toggle.checked;
+        rememberChoice(wanted);
         toggle.disabled = true;
         try {
             if (wanted && !(await window.cwPushAlerts.enable({ silent: true }))) {
@@ -63,10 +85,13 @@
             }
             const endpoint = await currentEndpoint();
             if (endpoint) await api('/api/push/updates', { endpoint, enabled: wanted });
+            allowRow.classList.add('hidden');
             say('updates-msg', wanted ? 'Done. You will get updates on this device.' : 'Updates are off on this device.');
             await showDeviceCount();
         } catch (err) {
             toggle.checked = !wanted;
+            rememberChoice(!wanted);
+            if (Notification.permission !== 'default') allowRow.classList.add('hidden');
             say('updates-msg', err.message, true);
         } finally {
             toggle.disabled = false;

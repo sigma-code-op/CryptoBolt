@@ -66,7 +66,7 @@ When you order an ebook or Trading Course Pro, we use the name and email address
 - **Get a copy or correct your data:** email [info@cryptobolt.io](mailto:info@cryptobolt.io) from your account's email address.
 - **Delete your account:** email [info@cryptobolt.io](mailto:info@cryptobolt.io) from your account's email address, and we'll delete your account and everything linked to it.
 - **Stop emails:** use the unsubscribe link in any email, or turn off Email updates on your [account page](https://cryptobolt.io/account.html).
-- **Stop alerts:** turn off push or Telegram alerts on your account page. Product update notifications are a separate switch there, off unless you turn it on.
+- **Stop alerts:** turn off push or Telegram alerts on your account page. Product update notifications are a separate switch there. It is on when you allow notifications, including for price alerts, until you turn it off.
 - **Data in your browser:** clear your browser's site data for cryptobolt.io.
 
 ## Third-party services this app talks to

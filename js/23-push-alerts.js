@@ -121,7 +121,19 @@
         }
 
         try { localStorage.setItem(ENABLED_FLAG_KEY, '1'); } catch { /* storage full/unavailable — not critical */ }
-        if (!silent) showToast('Alerts will now reach you even with this tab closed.', 'success');
+
+        // Product updates are on by default for a new subscription. Keep them off if this
+        // browser's visitor unticked the box before subscribing.
+        let updatesOff = false;
+        try { updatesOff = localStorage.getItem('cw_updates_off') === '1'; } catch { /* ignore */ }
+        if (updatesOff) {
+            await fetch(resolveApiUrl('/api/push/updates'), {
+                method: 'POST',
+                headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+                body: JSON.stringify({ endpoint: subscription.endpoint, enabled: false }),
+            }).catch(() => {});
+        }
+        if (!silent) showToast('Alerts will now reach you even with this tab closed. Product updates can be turned off on your account page.', 'success');
         return true;
     }
 
