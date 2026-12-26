@@ -20,10 +20,20 @@ const router = Router();
 
 const pushLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 20,
+  max: 60,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many push subscription requests. Please wait and try again.' },
+});
+
+// The owner's update box has its own count, so loading the account page (which calls the
+// routes above) can't use up the requests needed to send an update.
+const adminLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many requests. Please wait a few minutes and try again.' },
 });
 
 async function requireUser(req, res) {
@@ -126,7 +136,7 @@ router.post('/api/push/unsubscribe', pushLimiter, async (req, res) => {
 
 // =========================================================
 // Product update notifications (js/29-updates.js on account.html).
-// Separate opt-in from price alerts: push_subscriptions.updates, off by default.
+// Separate switch from price alerts: push_subscriptions.updates, on for new subscriptions.
 // Only the account whose email matches ADMIN_EMAIL can send one.
 // =========================================================
 function isAdmin(user) {
@@ -163,7 +173,7 @@ router.post('/api/push/updates', pushLimiter, async (req, res) => {
 });
 
 // GET /api/push/admin  -> { admin, devices }
-router.get('/api/push/admin', pushLimiter, async (req, res) => {
+router.get('/api/push/admin', adminLimiter, async (req, res) => {
   const user = await requireUser(req, res);
   if (!user) return;
   if (!isAdmin(user)) return res.json({ admin: false });
@@ -180,7 +190,7 @@ router.get('/api/push/admin', pushLimiter, async (req, res) => {
 });
 
 // POST /api/push/announce  body: { title, body, url }  -> { sent, failed }
-router.post('/api/push/announce', pushLimiter, async (req, res) => {
+router.post('/api/push/announce', adminLimiter, async (req, res) => {
   const user = await requireUser(req, res);
   if (!user) return;
   if (!isAdmin(user)) return res.status(403).json({ error: 'Only the site owner can send updates.' });
