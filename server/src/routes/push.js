@@ -14,6 +14,7 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { getSupabaseAdmin, SUPABASE_ADMIN_CONFIGURED } from '../lib/supabase-admin.js';
 import { getVapidPublicKey, PUSH_CONFIGURED } from '../lib/push.js';
+import { sendToSubscribers } from '../lib/announce.js';
 
 const router = Router();
 
@@ -121,6 +122,87 @@ router.post('/api/push/unsubscribe', pushLimiter, async (req, res) => {
     return res.status(500).json({ error: 'Could not remove push subscription.' });
   }
   return res.json({ ok: true });
+});
+
+// =========================================================
+// Product update notifications (js/29-updates.js on account.html).
+// Separate opt-in from price alerts: push_subscriptions.updates, off by default.
+// Only the account whose email matches ADMIN_EMAIL can send one.
+// =========================================================
+function isAdmin(user) {
+  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  return Boolean(
+    adminEmail && user?.email_confirmed_at && String(user.email || '').toLowerCase() === adminEmail
+  );
+}
+
+// POST /api/push/updates  body: { endpoint, enabled? }  -> { enabled }
+router.post('/api/push/updates', pushLimiter, async (req, res) => {
+  const user = await requireUser(req, res);
+  if (!user) return;
+
+  const { endpoint, enabled } = req.body || {};
+  if (typeof endpoint !== 'string' || !endpoint || endpoint.length >= 2000) {
+    return res.status(400).json({ error: 'Missing endpoint.' });
+  }
+
+  const supabase = getSupabaseAdmin();
+  const table = supabase.from('push_subscriptions');
+  const query =
+    typeof enabled === 'boolean' ? table.update({ updates: enabled }).select('updates') : table.select('updates');
+  const { data, error } = await query.eq('endpoint', endpoint).eq('user_id', user.id);
+
+  if (error) {
+    console.error('[cryptobolt-server] push updates setting failed:', error.message);
+    return res.status(500).json({ error: 'Could not save your choice.' });
+  }
+  if (enabled === true && !data?.length) {
+    return res.status(404).json({ error: 'This browser is not subscribed yet. Please try again.' });
+  }
+  return res.json({ enabled: Boolean(data?.[0]?.updates) });
+});
+
+// GET /api/push/admin  -> { admin, devices }
+router.get('/api/push/admin', pushLimiter, async (req, res) => {
+  const user = await requireUser(req, res);
+  if (!user) return;
+  if (!isAdmin(user)) return res.json({ admin: false });
+
+  const { count, error } = await getSupabaseAdmin()
+    .from('push_subscriptions')
+    .select('id', { count: 'exact', head: true })
+    .eq('updates', true);
+  if (error) {
+    console.error('[cryptobolt-server] push device count failed:', error.message);
+    return res.status(500).json({ error: 'Could not count devices.' });
+  }
+  return res.json({ admin: true, devices: count || 0 });
+});
+
+// POST /api/push/announce  body: { title, body, url }  -> { sent, failed }
+router.post('/api/push/announce', pushLimiter, async (req, res) => {
+  const user = await requireUser(req, res);
+  if (!user) return;
+  if (!isAdmin(user)) return res.status(403).json({ error: 'Only the site owner can send updates.' });
+  if (!PUSH_CONFIGURED) return res.status(503).json({ error: "Push isn't set up on this deployment." });
+
+  const title = String(req.body?.title || '').trim();
+  const body = String(req.body?.body || '').trim();
+  const url = String(req.body?.url || '/').trim();
+  if (!title || title.length > 60 || !body || body.length > 160) {
+    return res.status(400).json({ error: 'Title (up to 60 characters) and message (up to 160) are required.' });
+  }
+  // A path on this site only, such as /chrome-extension.
+  if (!/^\/(?![/\\])[^\s\\]{0,200}$/.test(url)) {
+    return res.status(400).json({ error: 'The link must be a page on your site, starting with /.' });
+  }
+
+  try {
+    return res.json(await sendToSubscribers({ title, body, url }));
+  } catch (err) {
+    console.error('[cryptobolt-server] push announce failed:', err.message);
+    return res.status(500).json({ error: 'Could not read the list of devices.' });
+  }
 });
 
 export default router;

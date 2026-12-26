@@ -1,6 +1,7 @@
 import { PORT, GROQ_MODEL } from './config.js';
 import { app } from './server.js';
 import { startAlertChecker } from './lib/alert-checker.js';
+import { startReleaseWatcher } from './lib/release-watcher.js';
 
 app.listen(PORT, () => {
   console.log(
@@ -9,3 +10,4 @@ app.listen(PORT, () => {
 });
 
 startAlertChecker();
+startReleaseWatcher();
